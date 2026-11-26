@@ -11,11 +11,10 @@
      ====================================================================== */
   var CONFIG = {
     /* ---- Forms (Web3Forms — same service as Sofi Home Buyers) ----------
-       TODO: create an Ace access key at https://web3forms.com (enter the
-       inbox that should receive Ace leads) and paste it here. The key is
+       Ace's own access key (set up at https://web3forms.com). The key is
        public by design: it only says which inbox to email; it can't read
        anything. All four forms (seller, agent, wholesaler, contact) use it. */
-    WEB3FORMS_ACCESS_KEY: 'YOUR-ACE-WEB3FORMS-ACCESS-KEY',
+    WEB3FORMS_ACCESS_KEY: '8423baf0-d574-4f84-aa54-c4b9a386eaa3',
     WEB3FORMS_ENDPOINT: 'https://api.web3forms.com/submit',
     FROM_NAME: 'Ace Home Buyers website',
 
