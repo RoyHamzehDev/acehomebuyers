@@ -674,7 +674,7 @@
           .then(function (d) {
             if (d && d.success) { form.reset(); showDone(form); return; }
             // Service answered with an error: show it, don't loop into a fallback
-            setStatus(form, 'error', 'We could not send that' + (d && d.message ? ' (' + d.message + ')' : '') + '. Please try again, or email <a href="mailto:info@acehomebuyers.co">info@acehomebuyers.co</a>.');
+            setStatus(form, 'error', 'We could not send that' + (d && d.message ? ' (' + d.message + ')' : '') + '. Please try again, or email <a href="mailto:info@AceHomeBuyersUSA.com">info@AceHomeBuyersUSA.com</a>.');
           })
           .catch(function () {
             // Network/CORS failure: fall back to a normal POST that returns here (same as Sofi)

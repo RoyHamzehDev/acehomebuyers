@@ -31,7 +31,7 @@ inbox to email, and it is designed to sit in public page code (Sofi's does too).
 
 **In the Web3Forms dashboard (https://web3forms.com):**
 1. Create a **new access key** for Ace. Do not reuse Sofi's key, or Ace leads will land in the Sofi inbox.
-   Enter the inbox that should receive Ace leads (e.g. `info@acehomebuyers.co` once that mailbox exists).
+   Enter the inbox that should receive Ace leads: `info@AceHomeBuyersUSA.com`.
 2. Open the key's settings and set the form name to "Ace Home Buyers" and confirm the recipient email.
 3. If your plan offers domain restriction / allowed domains, add `acehomebuyers.co` (and your
    `*.onrender.com` URL while testing) so the key only works from your site.
@@ -114,8 +114,8 @@ page then returns status 200 instead of 404.
 - `[Town], NJ`, `$XXX,XXX`, `[X] bd · [X] ba`: deals, properties, before/after captions, testimonials
 - `[Name]`, `[Role]`, `[North / Central / South Jersey]`, `[Short bio…]`: team cards in `index.html`
 - `[Seller name]`, `[Testimonial quote]`: testimonial cards (also the `data-name` / `data-place` attributes)
-- `(000) 000-0000` / `tel:+10000000000`: phone, in header menu, offer section, contact page, footer
-- `Mon–Sat, [8am–8pm] ET`: hours (footer, contact page, and `openingHoursSpecification` in the JSON-LD)
+- `Mon–Sat, [8am–8pm] ET`: hours (footer, contact page, and `openingHoursSpecification` in the JSON-LD).
+  Phone (201) 694-9663 and email info@AceHomeBuyersUSA.com are already filled in on every page and in the JSON-LD.
 - Buy box tables on `agents.html` and `wholesalers.html` ("New Jersey only: [counties you cover]")
 - `[REVIEW WITH ATTORNEY]`, `[Month DD, YYYY]`, `[Mailing address]`: privacy + terms (Terms are governed by NJ law; the privacy page flags the NJ Data Privacy Act for your attorney)
 - JSON-LD in `index.html` and `contact.html`: `telephone`, hours, and a street address/town/ZIP if you have a public office (`areaServed` is already New Jersey)
