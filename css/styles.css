@@ -104,7 +104,6 @@ h1, h2, h3, h4 {
 h1 { font-size: var(--step-5); font-weight: 700; letter-spacing: -0.02em; }
 h2 { font-size: var(--step-4); }
 h3 { font-size: var(--step-2); line-height: 1.25; }
-p { text-wrap: pretty; }
 strong { font-weight: 600; }
 
 :focus-visible { outline: none; box-shadow: var(--focus); border-radius: 4px; }
@@ -125,6 +124,10 @@ strong { font-weight: 600; }
 /* ---------- 3. Layout helpers ------------------------------------------- */
 .container { width: 100%; max-width: calc(var(--container) + 2 * var(--gutter)); margin-inline: auto; padding-inline: var(--gutter); }
 .section { padding-block: var(--section-y); }
+/* Skip layout/paint for off-screen sections until they're near the viewport (big win on phones).
+   contain-intrinsic-size keeps the scrollbar and #anchor jumps stable. */
+main > .section { content-visibility: auto; contain-intrinsic-size: auto 900px; }
+.cv-off main > .section { content-visibility: visible; }  /* set by JS before in-page jumps */
 .section--cream { background: var(--cream); }
 .section--navy { background: var(--navy); color: var(--on-navy); }
 .section--navy h2, .section--navy h3 { color: var(--white); }

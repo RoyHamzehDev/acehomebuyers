@@ -102,18 +102,59 @@
     if (mq.addEventListener) mq.addEventListener('change', onMq); else mq.addListener(onMq);
   }
 
+  /* Off-screen sections use content-visibility:auto (fast first paint on phones),
+     so their heights are estimates until rendered. Before any in-page jump we
+     render everything once, so the jump lands exactly on its target. */
+  function renderAllSections() { document.documentElement.classList.add('cv-off'); }
+
+  function initAnchors() {
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[href*="#"]');
+      if (!a) return;
+      var url = new URL(a.href, location.href);
+      if (url.pathname === location.pathname && url.hash) renderAllSections();
+    }, true);
+    // Arrived with a hash (e.g. index.html#offer from another page): re-aim after full render
+    if (location.hash.length > 1) {
+      renderAllSections();
+      var target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+      if (target) requestAnimationFrame(function () { target.scrollIntoView(); });
+    }
+  }
+
   function initAddressJump() {
     $$('[data-address-jump]').forEach(function (form) {
       form.addEventListener('submit', function (e) {
         var target = $('#offer');
         if (!target) return; // no offer form on this page → GET goes to index.html?address=…#offer
         e.preventDefault();
+        renderAllSections();
         var value = form.elements.address.value.trim();
         var field = $('#offer [name="address"]');
         if (field && value) field.value = value;
-        target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' });
         var next = $('#offer [name="name"]') || field;
-        if (next) setTimeout(function () { next.focus({ preventScroll: true }); }, reduceMotion ? 0 : 600);
+        var pad = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+        // When the scroll ends: snap into place if anything shifted (late font swap, etc.), then focus.
+        // Focusing mid-scroll would cancel a smooth scroll in Chrome, so this waits for the end.
+        var done = false;
+        var finish = function () {
+          if (done) return; done = true;
+          window.removeEventListener('scrollend', finish);
+          if (Math.abs(target.getBoundingClientRect().top - pad) > 8) window.scrollTo(0, window.scrollY + target.getBoundingClientRect().top - pad);
+          if (next) next.focus({ preventScroll: true });
+        };
+        var go = function () {
+          // two frames: lets the newly rendered sections report real heights before the target is computed
+          requestAnimationFrame(function () {
+            requestAnimationFrame(function () {
+              if ('onscrollend' in window && !reduceMotion) window.addEventListener('scrollend', finish);
+              setTimeout(finish, reduceMotion ? 0 : 1800); // fallback for browsers without scrollend
+              target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' });
+            });
+          });
+        };
+        // Don't aim before web fonts have swapped in (they change text heights)
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(go, go); else go();
       });
     });
     var addr = new URLSearchParams(location.search).get('address');
@@ -592,6 +633,7 @@
      ====================================================================== */
   initHeader();
   initMobileMenu();
+  initAnchors();
   initAddressJump();
   initYear();
   initStats();
