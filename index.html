@@ -132,12 +132,10 @@
   <!-- ===== 2. HERO ===================================================== -->
   <section class="hero" aria-labelledby="hero-title">
     <div class="media media--dark hero__bg" aria-hidden="true">
-      <div class="media__ph">
-        <svg class="icon"><use href="#i-video"/></svg>
-        <span>Hero video: assets/hero.mp4</span>
-      </div>
-      <!-- TODO: hero poster still. Drop assets/hero-poster.jpg (1920×1080) in and it appears. -->
-      <img src="assets/hero-poster.jpg" alt="" width="1920" height="1080" fetchpriority="high">
+      <!-- Illustrated NJ street scene: shows until a real poster/video is added -->
+      <img class="media__illo" src="assets/illustrations/hero-street.svg" alt="" width="1600" height="900" fetchpriority="high">
+      <!-- TODO (optional): a real hero still. Drop assets/hero-poster.jpg (1920×1080) in and it covers the illustration. -->
+      <img src="assets/hero-poster.jpg" alt="" width="1920" height="1080">
       <!-- TODO: when assets/hero.mp4 exists, uncomment this (muted, 10–20s loop, under ~4 MB):
       <video autoplay muted loop playsinline preload="metadata" poster="assets/hero-poster.jpg">
         <source src="assets/hero.mp4" type="video/mp4">
@@ -187,7 +185,7 @@
       <ul class="deals reveal" tabindex="0" aria-label="Recent deals (scrolls sideways on small screens)">
         <li><article class="card deal">
           <div class="media"><span class="status status--sold">Sold</span>
-            <div class="media__ph"><svg class="icon" aria-hidden="true"><use href="#i-camera"/></svg><span>Deal 1 photo</span></div>
+            <img class="media__illo" src="assets/illustrations/house-colonial.svg" alt="" width="600" height="400" loading="lazy" draggable="false">
             <img src="assets/deal-1.jpg" alt="[Describe deal 1 photo]" width="900" height="600" loading="lazy">
           </div>
           <div class="deal__body">
@@ -197,7 +195,7 @@
         </article></li>
         <li><article class="card deal">
           <div class="media"><span class="status status--fast">Closed in [X] days</span>
-            <div class="media__ph"><svg class="icon" aria-hidden="true"><use href="#i-camera"/></svg><span>Deal 2 photo</span></div>
+            <img class="media__illo" src="assets/illustrations/house-cape.svg" alt="" width="600" height="400" loading="lazy" draggable="false">
             <img src="assets/deal-2.jpg" alt="[Describe deal 2 photo]" width="900" height="600" loading="lazy">
           </div>
           <div class="deal__body">
@@ -207,7 +205,7 @@
         </article></li>
         <li><article class="card deal">
           <div class="media"><span class="status status--reno">Renovating</span>
-            <div class="media__ph"><svg class="icon" aria-hidden="true"><use href="#i-camera"/></svg><span>Deal 3 photo</span></div>
+            <img class="media__illo" src="assets/illustrations/house-split.svg" alt="" width="600" height="400" loading="lazy" draggable="false">
             <img src="assets/deal-3.jpg" alt="[Describe deal 3 photo]" width="900" height="600" loading="lazy">
           </div>
           <div class="deal__body">
@@ -217,7 +215,7 @@
         </article></li>
         <li><article class="card deal">
           <div class="media"><span class="status status--sold">Sold</span>
-            <div class="media__ph"><svg class="icon" aria-hidden="true"><use href="#i-camera"/></svg><span>Deal 4 photo</span></div>
+            <img class="media__illo" src="assets/illustrations/house-twofamily.svg" alt="" width="600" height="400" loading="lazy" draggable="false">
             <img src="assets/deal-4.jpg" alt="[Describe deal 4 photo]" width="900" height="600" loading="lazy">
           </div>
           <div class="deal__body">
@@ -227,7 +225,7 @@
         </article></li>
         <li><article class="card deal">
           <div class="media"><span class="status status--fast">Closed in [X] days</span>
-            <div class="media__ph"><svg class="icon" aria-hidden="true"><use href="#i-camera"/></svg><span>Deal 5 photo</span></div>
+            <img class="media__illo" src="assets/illustrations/house-bungalow.svg" alt="" width="600" height="400" loading="lazy" draggable="false">
             <img src="assets/deal-5.jpg" alt="[Describe deal 5 photo]" width="900" height="600" loading="lazy">
           </div>
           <div class="deal__body">
@@ -237,7 +235,7 @@
         </article></li>
         <li><article class="card deal">
           <div class="media"><span class="status status--reno">Renovating</span>
-            <div class="media__ph"><svg class="icon" aria-hidden="true"><use href="#i-camera"/></svg><span>Deal 6 photo</span></div>
+            <img class="media__illo" src="assets/illustrations/house-ranch.svg" alt="" width="600" height="400" loading="lazy" draggable="false">
             <img src="assets/deal-6.jpg" alt="[Describe deal 6 photo]" width="900" height="600" loading="lazy">
           </div>
           <div class="deal__body">
@@ -261,12 +259,15 @@
         <a class="btn btn--navy" href="#offer">Get my cash offer <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
       </div>
       <!-- TODO: real numbers go in CONFIG.stats in js/main.js. Until then each tile shows "XX". -->
-      <ul class="stats reveal" aria-label="Ace Home Buyers by the numbers">
+      <div class="about__side reveal">
+      <img class="about__art" src="assets/illustrations/what-we-do.svg" alt="" width="360" height="240" loading="lazy">
+      <ul class="stats" aria-label="Ace Home Buyers by the numbers">
         <li class="stat"><svg class="icon" aria-hidden="true"><use href="#i-home"/></svg><span class="stat__value" data-stat="homes">XX</span><span class="stat__label">Homes purchased</span></li>
         <li class="stat"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg><span class="stat__value" data-stat="days">XX</span><span class="stat__label">Average days to close</span></li>
         <li class="stat"><svg class="icon" aria-hidden="true"><use href="#i-percent"/></svg><span class="stat__value" data-stat="fees">XX</span><span class="stat__label">Fees or commissions to you</span></li>
         <li class="stat"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg><span class="stat__value" data-stat="counties">XX</span><span class="stat__label">NJ counties we buy in</span></li>
       </ul>
+      </div>
     </div>
   </section>
 
@@ -282,9 +283,9 @@
         <!-- TODO: assets/before-1.jpg + assets/after-1.jpg (same framing, 4:3) -->
         <figure class="reveal">
           <div class="compare">
-            <div class="media"><div class="media__ph"><svg class="icon" aria-hidden="true"><use href="#i-camera"/></svg><span>Kitchen – after</span></div>
+            <div class="media"><img class="media__illo" src="assets/illustrations/kitchen-after.svg" alt="" width="800" height="600" loading="lazy" draggable="false">
               <img src="assets/after-1.jpg" alt="Kitchen after renovation" width="1200" height="900" loading="lazy" draggable="false"></div>
-            <div class="media media--dark compare__before"><div class="media__ph"><svg class="icon" aria-hidden="true"><use href="#i-camera"/></svg><span>Kitchen – before</span></div>
+            <div class="media compare__before"><img class="media__illo" src="assets/illustrations/kitchen-before.svg" alt="" width="800" height="600" loading="lazy" draggable="false">
               <img src="assets/before-1.jpg" alt="Kitchen before renovation" width="1200" height="900" loading="lazy" draggable="false"></div>
             <span class="compare__label compare__label--before" aria-hidden="true">Before</span>
             <span class="compare__label compare__label--after" aria-hidden="true">After</span>
@@ -296,9 +297,9 @@
         <!-- TODO: assets/before-2.jpg + assets/after-2.jpg -->
         <figure class="reveal">
           <div class="compare">
-            <div class="media"><div class="media__ph"><svg class="icon" aria-hidden="true"><use href="#i-camera"/></svg><span>Bathroom – after</span></div>
+            <div class="media"><img class="media__illo" src="assets/illustrations/bath-after.svg" alt="" width="800" height="600" loading="lazy" draggable="false">
               <img src="assets/after-2.jpg" alt="Bathroom after renovation" width="1200" height="900" loading="lazy" draggable="false"></div>
-            <div class="media media--dark compare__before"><div class="media__ph"><svg class="icon" aria-hidden="true"><use href="#i-camera"/></svg><span>Bathroom – before</span></div>
+            <div class="media compare__before"><img class="media__illo" src="assets/illustrations/bath-before.svg" alt="" width="800" height="600" loading="lazy" draggable="false">
               <img src="assets/before-2.jpg" alt="Bathroom before renovation" width="1200" height="900" loading="lazy" draggable="false"></div>
             <span class="compare__label compare__label--before" aria-hidden="true">Before</span>
             <span class="compare__label compare__label--after" aria-hidden="true">After</span>
@@ -399,16 +400,16 @@
         <h2 id="how-title">Four steps. You set the pace.</h2>
       </div>
       <ol class="steps">
-        <li class="step reveal"><span class="step__num" aria-hidden="true">1</span>
+        <li class="step reveal"><div class="step__art"><img src="assets/illustrations/step-address.svg" alt="" width="240" height="180" loading="lazy"></div><span class="step__num" aria-hidden="true">1</span>
           <h3>Send the address</h3>
           <p>Online or by phone, about a minute. Tell us what you know about the house. No paperwork yet.</p></li>
-        <li class="step reveal"><span class="step__num" aria-hidden="true">2</span>
+        <li class="step reveal"><div class="step__art"><img src="assets/illustrations/step-review.svg" alt="" width="240" height="180" loading="lazy"></div><span class="step__num" aria-hidden="true">2</span>
           <h3>We run the numbers</h3>
           <p>We pull recent sales nearby, then do one walkthrough at a time that suits you. One visit, not a parade of buyers.</p></li>
-        <li class="step reveal"><span class="step__num" aria-hidden="true">3</span>
+        <li class="step reveal"><div class="step__art"><img src="assets/illustrations/step-offer.svg" alt="" width="240" height="180" loading="lazy"></div><span class="step__num" aria-hidden="true">3</span>
           <h3>Get one firm offer</h3>
           <p>A written cash number, usually within [X] hours of the walkthrough. We don't haggle it down later.</p></li>
-        <li class="step reveal"><span class="step__num" aria-hidden="true">4</span>
+        <li class="step reveal"><div class="step__art"><img src="assets/illustrations/step-close.svg" alt="" width="240" height="180" loading="lazy"></div><span class="step__num" aria-hidden="true">4</span>
           <h3>Close on your date</h3>
           <p>Pick the day. We close at a New Jersey title company, with your attorney if you use one, and you leave with a wire or a check.</p></li>
       </ol>
@@ -442,7 +443,55 @@
       </div>
       <div class="markets">
         <div class="panel map-card reveal">
-          <div id="nj-map"><noscript><p>We buy houses throughout New Jersey.</p></noscript></div>
+          <!-- 3D county map. The SVG between the markers is generated by scripts/build-nj-map.mjs (real Census county lines). -->
+          <div class="nj3d" id="nj-map">
+            <div class="nj3d__stage">
+  <!-- NJ-MAP:START -->
+  <svg class="njmap" viewBox="0 0 440 640" role="group" aria-labelledby="njmap-title njmap-desc">
+    <title id="njmap-title">New Jersey county map</title>
+    <desc id="njmap-desc">Counties shaded sky blue are where Ace Home Buyers is buying now. Use arrow keys to move between counties; press Enter to highlight one in the list.</desc>
+    <defs>
+      <path id="nj-outline" d="M103,400.6L113.6,392.2L128.4,390.2L138.2,386.7L150.6,381.6L152.5,365.8L164.2,358.6L179,345.8L198.7,338.2L206.1,328.5L212.2,330L222,323.3L214.1,308.9L201.8,301L197.6,291L184.8,280.6L180.6,267.6L165.3,263.9L162.9,255.2L164.2,237L158.2,229.9L147.8,230.8L143,224.6L141.8,220.7L141.3,212.1L145.6,206.4L140.7,202.1L146.3,183L153,184L167.1,162.4L159.3,150.4L155.7,140.4L153.3,135.8L171.5,124.6L181.2,112.4L177,112.9L189.1,102.6L195.8,93.2L204.3,69.5L217.6,56.3L227.2,53.8L282,88.1L304.4,101.6L308.6,103.7L360.2,133.7L362,133.9L358.5,151.6L355.5,159.7L347.2,178.1L343,185.8L340.6,198.3L337,202.6L332.8,209.1L317.6,212.8L310.3,215.9L310.4,224.4L308,232.1L302.5,235.2L300.7,244.8L300.8,253L306.9,255.7L322.1,254.8L336.8,263.2L345.4,264.9L347.7,256.4L350.3,273.6L348.6,294.2L340.3,329.2L340.3,334.1L332.6,376.6L329.7,409.8L305.2,456.1L292.9,468.7L294.8,473.3L288.6,483.8L267.6,503.2L253.4,513.2L236.6,530.9L223.5,553.5L209.8,582.1L197.3,593.6L185.5,596.2L178.6,593.5L182.4,576.6L191.8,558L193.7,544.8L188.8,540.6L169.5,536.9L165.8,532L154.6,532.6L150.2,539.4L144.7,534.8L143.5,525.8L132.4,518.6L130.6,512.8L124.3,515.1L115.1,502L110.8,503.5L104,494.4L99.7,492.2L93.6,481.4L81.9,476.5L85.9,449.7L78.6,444.1L78,438.7L86.8,426.3L92.4,420.2L95.6,408.6L103.6,402.3Z"/>
+      <filter id="nj-soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="9"/></filter>
+    </defs>
+    <use class="njmap__shadow" href="#nj-outline" transform="translate(16 34)" filter="url(#nj-soft)"/>
+    <g class="njmap__extrude"><use href="#nj-outline" y="12"/><use href="#nj-outline" y="10"/><use href="#nj-outline" y="8"/><use href="#nj-outline" y="6"/><use href="#nj-outline" y="4"/><use href="#nj-outline" y="2"/></g>
+    <g class="njmap__counties">
+      <path class="njmap__county" d="M195.3,444.3L220,417.3L232.9,430.9L232.9,439.4L239.7,440.3L255.2,453L264.5,457L274.3,455.9L281.2,468.9L292.9,468.7L294.8,473.3L288.6,483.8L267.6,503.2L253.4,513.2L245.3,510.9L240.3,514.8L226.1,515.7L198.2,507.8L198.9,485.6L176.7,465.1Z" data-county="Atlantic" tabindex="0" role="button" aria-label="Atlantic County"/>
+      <path class="njmap__county" d="M308.6,103.7L360.2,133.7L362,133.9L358.5,151.6L355.5,159.7L347.2,178.1L341.7,172.8L327.8,183.4L319.9,181.2L322.3,173.7L324.1,165L320.3,140.9L302.1,135.4L298.5,128.9Z" data-county="Bergen" tabindex="-1" role="button" aria-label="Bergen County"/>
+      <path class="njmap__county" d="M179,345.8L198.7,338.2L206.1,328.5L212.2,330L222,323.3L224.5,316.4L239.1,325.1L245.3,326L251.4,339.3L279.2,407.5L279.3,447.2L274.3,455.9L264.5,457L255.2,453L239.7,440.3L232.9,439.4L232.9,430.9L220,417.3L205.3,404.2L191.1,403.6L186.2,382.3L178.9,370.6L172.2,368.6L172.8,361.3L164.2,358.6Z" data-county="Burlington" tabindex="-1" role="button" aria-label="Burlington County"/>
+      <path class="njmap__county" d="M164.2,358.6L172.8,361.3L172.2,368.6L178.9,370.6L186.2,382.3L191.1,403.6L205.3,404.2L220,417.3L195.3,444.3L184.2,424.1L176.8,422.4L159.1,398.1L160.4,392.4L150.6,381.6L152.5,365.8Z" data-county="Camden" tabindex="-1" role="button" aria-label="Camden County"/>
+      <path class="njmap__county" d="M188.8,540.6L187.6,530L191.9,527.7L194.4,511.2L198.2,507.8L226.1,515.7L240.3,514.8L245.3,510.9L253.4,513.2L236.6,530.9L223.5,553.5L209.8,582.1L197.3,593.6L185.5,596.2L178.6,593.5L182.4,576.6L191.8,558L193.7,544.8Z" data-county="Cape May" tabindex="-1" role="button" aria-label="Cape May County"/>
+      <path class="njmap__county" d="M163.7,453L176.7,465.1L198.9,485.6L198.2,507.8L194.4,511.2L191.9,527.7L187.6,530L188.8,540.6L169.5,536.9L165.8,532L154.6,532.6L150.2,539.4L144.7,534.8L143.5,525.8L132.4,518.6L130.6,512.8L124.3,515.1L115.1,502L110.8,503.5L104,494.4L103,478.5L111,477.8L133.4,455.1L159.9,477.9L161.2,458.5Z" data-county="Cumberland" tabindex="-1" role="button" aria-label="Cumberland County"/>
+      <path class="njmap__county" d="M298.6,156.5L322.3,173.7L319.9,181.2L316.3,189.8L324.2,191.1L325.5,199.8L321.9,206.1L309.1,202.5L307.2,198.9L296.3,195.7L289.6,196.8L281.7,191.7L282.3,179.8L287.7,175.2L289.5,154.1Z" data-county="Essex" tabindex="-1" role="button" aria-label="Essex County"/>
+      <path class="njmap__county" d="M103,400.6L113.6,392.2L128.4,390.2L138.2,386.7L150.6,381.6L160.4,392.4L159.1,398.1L176.8,422.4L184.2,424.1L195.3,444.3L176.7,465.1L163.7,453L139.8,431L118.2,425.6L109.7,417.5L103.6,402.3Z" data-county="Gloucester" tabindex="-1" role="button" aria-label="Gloucester County"/>
+      <path class="njmap__county" d="M319.9,181.2L327.8,183.4L341.7,172.8L347.2,178.1L343,185.8L340.6,198.3L337,202.6L332.8,209.1L317.6,212.8L321.9,206.1L325.5,199.8L324.2,191.1L316.3,189.8Z" data-county="Hudson" tabindex="-1" role="button" aria-label="Hudson County"/>
+      <path class="njmap__county" d="M143,224.6L150.4,216.4L157.1,213.9L172.3,201.7L180.9,198.1L194.3,180.9L205.2,191.1L222.2,196.3L221.5,215.7L225.8,218.2L224,226.6L213.6,244.5L209.3,241.8L217.8,262.3L207.4,263.8L208.6,270.9L197,272.6L199.5,279.5L184.8,280.6L180.6,267.6L165.3,263.9L162.9,255.2L164.2,237L158.2,229.9L147.8,230.8Z" data-county="Hunterdon" tabindex="-1" role="button" aria-label="Hunterdon County"/>
+      <path class="njmap__county" d="M184.8,280.6L199.5,279.5L197,272.6L208.6,270.9L207.4,263.8L217.8,262.3L222.7,273.2L234.3,269.6L239.8,273.5L239.2,284.4L263,295.9L263,300.3L252.6,308.6L249.6,314.5L240.4,316.2L245.3,326L239.1,325.1L224.5,316.4L222,323.3L214.1,308.9L201.8,301L197.6,291Z" data-county="Mercer" tabindex="-1" role="button" aria-label="Mercer County"/>
+      <path class="njmap__county" d="M239.8,273.5L245.9,263.7L255,258.5L267.2,246.2L255.6,232L258,227L266.6,223.2L293.3,221L295.8,224.6L308.5,221.9L310.4,224.4L308,232.1L302.5,235.2L300.7,244.8L300.8,253L306.9,255.7L303.2,265.9L285,284.3L278.3,294.5L263,300.3L263,295.9L239.2,284.4Z" data-county="Middlesex" tabindex="-1" role="button" aria-label="Middlesex County"/>
+      <path class="njmap__county" d="M263,300.3L278.3,294.5L285,284.3L303.2,265.9L306.9,255.7L322.1,254.8L336.8,263.2L345.4,264.9L347.7,256.4L350.3,273.6L348.6,294.2L340.3,329.2L340.3,334.1L333.6,336.9L327.4,326.2L319.5,334.5L304.1,331.1L301,319.6L275.9,318.5L251.4,339.3L245.3,326L240.4,316.2L249.6,314.5L252.6,308.6Z" data-county="Monmouth" tabindex="-1" role="button" aria-label="Monmouth County"/>
+      <path class="njmap__county" d="M214.4,153.5L221,151.2L224.7,156.2L234.3,151.3L236.2,141.7L259.7,114.4L259.8,124.2L268.8,121.5L278.5,130.9L293.6,133.7L297.3,139.5L298.6,156.5L289.5,154.1L287.7,175.2L282.3,179.8L281.7,191.7L266.5,206.5L256.2,212.1L258,201.1L250.7,187.7L222.2,196.3L205.2,191.1L194.3,180.9L206.4,170L208.3,160Z" data-county="Morris" tabindex="-1" role="button" aria-label="Morris County"/>
+      <path class="njmap__county" d="M340.3,334.1L332.6,376.6L329.7,409.8L305.2,456.1L292.9,468.7L281.2,468.9L274.3,455.9L279.3,447.2L279.2,407.5L251.4,339.3L275.9,318.5L301,319.6L304.1,331.1L319.5,334.5L327.4,326.2L333.6,336.9Z" data-county="Ocean" tabindex="-1" role="button" aria-label="Ocean County"/>
+      <path class="njmap__county" d="M259.7,114.4L282,88.1L304.4,101.6L308.6,103.7L298.5,128.9L302.1,135.4L320.3,140.9L324.1,165L322.3,173.7L298.6,156.5L297.3,139.5L293.6,133.7L278.5,130.9L268.8,121.5L259.8,124.2Z" data-county="Passaic" tabindex="-1" role="button" aria-label="Passaic County"/>
+      <path class="njmap__county" d="M78,438.7L86.8,426.3L92.4,420.2L95.6,408.6L103.6,402.3L109.7,417.5L118.2,425.6L139.8,431L163.7,453L161.2,458.5L159.9,477.9L133.4,455.1L111,477.8L103,478.5L104,494.4L99.7,492.2L93.6,481.4L81.9,476.5L85.9,449.7L78.6,444.1Z" data-county="Salem" tabindex="-1" role="button" aria-label="Salem County"/>
+      <path class="njmap__county" d="M222.2,196.3L250.7,187.7L258,201.1L256.2,212.1L266.5,206.5L268.4,210.9L276.3,208L272.6,218.6L266.6,223.2L258,227L255.6,232L267.2,246.2L255,258.5L245.9,263.7L239.8,273.5L234.3,269.6L222.7,273.2L217.8,262.3L209.3,241.8L213.6,244.5L224,226.6L225.8,218.2L221.5,215.7Z" data-county="Somerset" tabindex="-1" role="button" aria-label="Somerset County"/>
+      <path class="njmap__county" d="M177,112.9L189.1,102.6L195.8,93.2L204.3,69.5L217.6,56.3L227.2,53.8L282,88.1L259.7,114.4L236.2,141.7L234.3,151.3L224.7,156.2L221,151.2L214.4,153.5L181.2,112.4Z" data-county="Sussex" tabindex="-1" role="button" aria-label="Sussex County"/>
+      <path class="njmap__county" d="M266.6,223.2L272.6,218.6L276.3,208L268.4,210.9L266.5,206.5L281.7,191.7L289.6,196.8L296.3,195.7L307.2,198.9L309.1,202.5L321.9,206.1L317.6,212.8L310.3,215.9L310.4,224.4L308.5,221.9L295.8,224.6L293.3,221Z" data-county="Union" tabindex="-1" role="button" aria-label="Union County"/>
+      <path class="njmap__county" d="M155.7,140.4L153.3,135.8L171.5,124.6L181.2,112.4L214.4,153.5L208.3,160L206.4,170L194.3,180.9L180.9,198.1L172.3,201.7L157.1,213.9L150.4,216.4L143,224.6L141.8,220.7L141.3,212.1L145.6,206.4L140.7,202.1L146.3,183L153,184L167.1,162.4L159.3,150.4Z" data-county="Warren" tabindex="-1" role="button" aria-label="Warren County"/>
+    </g>
+    <g class="njmap__lift" aria-hidden="true"></g>
+    <g class="njmap__labels" aria-hidden="true">
+      <text class="njmap__label" x="294.1" y="72.7" transform="rotate(29.9 294.1 72.7)">NEW YORK</text>
+      <text class="njmap__label njmap__label--water" x="140.4" y="332.7" transform="rotate(-48.9 140.4 332.7)">DELAWARE RIVER</text>
+      <text class="njmap__label njmap__label--water" x="338.1" y="444.5" transform="rotate(-63.2 338.1 444.5)">ATLANTIC OCEAN</text>
+      <text class="njmap__label" x="104.5" y="182.1">PA</text>
+    </g>
+  </svg>
+  <!-- NJ-MAP:END -->
+            </div>
+            <div class="nj3d__tip" aria-hidden="true" hidden></div>
+          </div>
+          <p class="sr-only" id="county-status" role="status" aria-live="polite"></p>
           <div class="map-legend" aria-hidden="true"><span><i></i>Buying now</span><span><i class="off"></i>Call us</span></div>
           <div class="county-list" id="county-list"></div>
         </div>
@@ -451,17 +500,17 @@
           <!-- TODO: assets/property-1.jpg … property-3.jpg + real details -->
           <ul class="property-list">
             <li class="card property">
-              <div class="media"><div class="media__ph"><svg class="icon" aria-hidden="true"><use href="#i-camera"/></svg><span>Property 1</span></div>
+              <div class="media"><img class="media__illo" src="assets/illustrations/house-bungalow.svg" alt="" width="600" height="400" loading="lazy" draggable="false">
                 <img src="assets/property-1.jpg" alt="[Describe property 1]" width="400" height="400" loading="lazy"></div>
               <div class="property__body"><span class="status status--reno">Just acquired</span><p class="property__place">[Town], NJ</p><p class="property__meta">[X] bd · [X] ba · $XXX,XXX</p></div>
             </li>
             <li class="card property">
-              <div class="media"><div class="media__ph"><svg class="icon" aria-hidden="true"><use href="#i-camera"/></svg><span>Property 2</span></div>
+              <div class="media"><img class="media__illo" src="assets/illustrations/house-split.svg" alt="" width="600" height="400" loading="lazy" draggable="false">
                 <img src="assets/property-2.jpg" alt="[Describe property 2]" width="400" height="400" loading="lazy"></div>
               <div class="property__body"><span class="status status--reno">Renovating</span><p class="property__place">[Town], NJ</p><p class="property__meta">[X] bd · [X] ba · $XXX,XXX</p></div>
             </li>
             <li class="card property">
-              <div class="media"><div class="media__ph"><svg class="icon" aria-hidden="true"><use href="#i-camera"/></svg><span>Property 3</span></div>
+              <div class="media"><img class="media__illo" src="assets/illustrations/house-colonial.svg" alt="" width="600" height="400" loading="lazy" draggable="false">
                 <img src="assets/property-3.jpg" alt="[Describe property 3]" width="400" height="400" loading="lazy"></div>
               <div class="property__body"><span class="status status--sold">Sold</span><p class="property__place">[Town], NJ</p><p class="property__meta">[X] bd · [X] ba · $XXX,XXX</p></div>
             </li>
@@ -703,8 +752,7 @@
             <p class="note">No obligation. We never sell your information.</p>
           </div>
         </form>
-        <div class="form-done" hidden tabindex="-1">
-          <svg class="icon" aria-hidden="true"><use href="#i-check-circle"/></svg>
+        <div class="form-done" hidden tabindex="-1"><img class="form-done__art" src="assets/illustrations/success-mailbox.svg" alt="" width="240" height="180" loading="lazy">
           <h3>Got it. Thank you.</h3>
           <p>We'll call you within [X] business hours. Want to talk sooner? Call <a href="tel:+10000000000">(000) 000-0000</a>.</p>
         </div>

@@ -320,18 +320,12 @@
   }
 
   /* ======================================================================
-     New Jersey county tile map — highlighted from CONFIG.counties
-     Tiles sit roughly where each county is: north at the top, shore on the right.
+     3D New Jersey county map (SVG is pre-built by scripts/build-nj-map.mjs)
+     - counties in CONFIG.counties are sky blue, the rest muted
+     - hover/focus lifts a county + shows its name; click/tap/Enter highlights it in the list
+     - arrow keys move between counties (one tab stop for the whole map)
+     - gentle mouse-follow tilt on desktop only, off with reduced motion
      ====================================================================== */
-  var NJ_TILES = [
-    ['Sussex',2,0], ['Passaic',3,0], ['Bergen',4,0],
-    ['Warren',1,1], ['Morris',2,1], ['Essex',3,1], ['Hudson',4,1],
-    ['Hunterdon',1,2], ['Somerset',2,2], ['Union',3,2],
-    ['Mercer',2,3], ['Middlesex',3,3],
-    ['Camden',1,4], ['Burlington',2,4], ['Monmouth',3,4],
-    ['Salem',0,5], ['Gloucester',1,5], ['Atlantic',2,5], ['Ocean',3,5],
-    ['Cumberland',1,6], ['Cape May',2,6]
-  ];
   var NJ_REGIONS = [
     ['North Jersey', ['Bergen', 'Essex', 'Hudson', 'Morris', 'Passaic', 'Sussex', 'Union', 'Warren']],
     ['Central Jersey', ['Hunterdon', 'Mercer', 'Middlesex', 'Monmouth', 'Ocean', 'Somerset']],
@@ -341,40 +335,107 @@
   function initMap() {
     var host = $('#nj-map');
     if (!host) return;
+    var svg = $('svg', host), stage = $('.nj3d__stage', host), tip = $('.nj3d__tip', host);
+    var lift = $('.njmap__lift', host), status = $('#county-status');
+    var paths = $$('.njmap__county', host);
+    if (!svg || !paths.length) return;
+    var NS = 'http://www.w3.org/2000/svg';
     var norm = function (c) { return String(c).toLowerCase().replace(/\s+county$/, '').trim(); };
     var active = CONFIG.counties.map(norm);
     var isOn = function (c) { return active.indexOf(norm(c)) > -1; };
-    var W = 100, H = 50, G = 6, NS = 'http://www.w3.org/2000/svg';
-    var svg = document.createElementNS(NS, 'svg');
-    svg.setAttribute('viewBox', '0 0 ' + (5 * (W + G) - G) + ' ' + (7 * (H + G) - G));
-    svg.setAttribute('class', 'tilemap');
-    svg.setAttribute('role', 'img');
-    var on = NJ_TILES.filter(function (t) { return isOn(t[0]); }).map(function (t) { return t[0]; });
-    svg.setAttribute('aria-label', 'Map of New Jersey counties. ' + (on.length === NJ_TILES.length ? 'We buy in all 21 counties.' : 'We buy in ' + (on.join(', ') || 'none listed yet') + ' county.'));
-    NJ_TILES.forEach(function (t) {
-      var g = document.createElementNS(NS, 'g');
-      if (isOn(t[0])) g.setAttribute('class', 'is-active');
-      var r = document.createElementNS(NS, 'rect');
-      r.setAttribute('x', t[1] * (W + G)); r.setAttribute('y', t[2] * (H + G));
-      r.setAttribute('width', W); r.setAttribute('height', H); r.setAttribute('rx', 8);
-      var tx = document.createElementNS(NS, 'text');
-      tx.setAttribute('x', t[1] * (W + G) + W / 2); tx.setAttribute('y', t[2] * (H + G) + H / 2);
-      tx.setAttribute('aria-hidden', 'true');
-      tx.textContent = t[0];
-      g.appendChild(r); g.appendChild(tx); svg.appendChild(g);
-    });
-    host.innerHTML = '';
-    host.appendChild(svg);
-    // No grey tiles → the "Call us" legend item would explain nothing
-    var offKey = $('.map-legend .off');
-    if (offKey && on.length === NJ_TILES.length) offKey.parentNode.hidden = true;
 
+    paths.forEach(function (p) {
+      var name = p.getAttribute('data-county'), on = isOn(name);
+      p.classList.toggle('is-active', on);
+      p.setAttribute('aria-label', name + ' County: ' + (on ? 'buying now' : 'call us'));
+    });
+    var onCount = paths.filter(function (p) { return p.classList.contains('is-active'); }).length;
+    var offKey = $('.map-legend .off');
+    if (offKey) offKey.parentNode.hidden = onCount === paths.length;   // no grey counties → hide "Call us"
+
+    // County list under the map, grouped by region
     var list = $('#county-list');
-    if (!list) return;
-    list.innerHTML = NJ_REGIONS.map(function (reg) {
-      var mine = reg[1].filter(isOn);
-      return '<div><h4>' + reg[0] + '</h4><p>' + (mine.length ? mine.join(' · ') : 'Call us') + '</p></div>';
-    }).join('');
+    if (list) {
+      list.innerHTML = NJ_REGIONS.map(function (reg) {
+        var mine = reg[1].filter(isOn);
+        return '<div><h3>' + reg[0] + '</h3><p>' + (mine.length
+          ? mine.map(function (c) { return '<span class="county" data-county="' + c + '">' + c + '</span>'; }).join(' · ')
+          : 'Call us') + '</p></div>';
+      }).join('');
+    }
+
+    // Lift + tooltip
+    function raise(p) {
+      lift.innerHTML = '';
+      var ghost = document.createElementNS(NS, 'path'), up = document.createElementNS(NS, 'path');
+      ghost.setAttribute('d', p.getAttribute('d')); ghost.setAttribute('class', 'ghost');
+      up.setAttribute('d', p.getAttribute('d')); up.setAttribute('class', 'raised');
+      up.style.fill = getComputedStyle(p).fill;
+      lift.appendChild(ghost); lift.appendChild(up);
+      var name = p.getAttribute('data-county');
+      tip.innerHTML = name + ' County' + (isOn(name) ? '' : ' <small>· call us</small>');
+      var r = p.getBoundingClientRect(), h = host.getBoundingClientRect();
+      tip.style.left = (r.left + r.width / 2 - h.left) + 'px';
+      tip.style.top = (r.top - h.top) + 'px';
+      tip.hidden = false;
+    }
+    function lower() { lift.innerHTML = ''; tip.hidden = true; }
+
+    function select(p) {
+      var name = p.getAttribute('data-county'), already = p.classList.contains('is-selected');
+      paths.forEach(function (x) { x.classList.remove('is-selected'); });
+      $$('.county', list || document).forEach(function (x) { x.classList.remove('is-selected'); });
+      if (already) { if (status) status.textContent = ''; return; }
+      p.classList.add('is-selected');
+      var item = list && $('.county[data-county="' + name + '"]', list);
+      if (item) item.classList.add('is-selected');
+      if (status) status.textContent = name + ' County: ' + (isOn(name) ? 'we are buying here.' : 'call us, we may still be able to help.');
+      raise(p);
+    }
+
+    svg.addEventListener('pointerover', function (e) { if (e.target.classList.contains('njmap__county')) raise(e.target); });
+    svg.addEventListener('pointerleave', function () { if (!svg.contains(document.activeElement)) lower(); });
+    svg.addEventListener('click', function (e) { if (e.target.classList.contains('njmap__county')) select(e.target); });
+    paths.forEach(function (p) {
+      p.addEventListener('focus', function () { raise(p); });
+      p.addEventListener('blur', function () { setTimeout(function () { if (!svg.contains(document.activeElement)) lower(); }, 0); });
+    });
+    // One tab stop; arrows move through counties (alphabetical), Enter/Space selects, Esc clears
+    svg.addEventListener('keydown', function (e) {
+      var i = paths.indexOf(document.activeElement);
+      if (i < 0) return;
+      var next = null;
+      if (e.key === 'ArrowRight' || e.key === 'ArrowDown') next = paths[(i + 1) % paths.length];
+      else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') next = paths[(i - 1 + paths.length) % paths.length];
+      else if (e.key === 'Home') next = paths[0];
+      else if (e.key === 'End') next = paths[paths.length - 1];
+      else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); select(paths[i]); return; }
+      else if (e.key === 'Escape') { paths.forEach(function (x) { x.classList.remove('is-selected'); }); $$('.county').forEach(function (x) { x.classList.remove('is-selected'); }); lower(); return; }
+      if (next) {
+        e.preventDefault();
+        paths[i].setAttribute('tabindex', '-1'); next.setAttribute('tabindex', '0'); next.focus();
+      }
+    });
+
+    // Desktop only: tilt follows the mouse a few degrees
+    var fine = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    var card = host.closest('.map-card') || host;
+    if (fine && !reduceMotion && stage) {
+      var raf = 0, rx = 40, ry = 0;
+      card.addEventListener('pointermove', function (e) {
+        var r = card.getBoundingClientRect();
+        var dx = (e.clientX - r.left) / r.width - 0.5, dy = (e.clientY - r.top) / r.height - 0.5;
+        rx = 40 - dy * 6; ry = dx * 6;                     // ±3°
+        if (!raf) raf = requestAnimationFrame(function () {
+          raf = 0;
+          stage.style.setProperty('--rx', rx.toFixed(2) + 'deg');
+          stage.style.setProperty('--ry', ry.toFixed(2) + 'deg');
+        });
+      });
+      card.addEventListener('pointerleave', function () {
+        stage.style.removeProperty('--rx'); stage.style.removeProperty('--ry');
+      });
+    }
   }
 
   /* ======================================================================

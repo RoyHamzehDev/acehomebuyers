@@ -529,20 +529,51 @@ input[type="range"].range:focus-visible::-moz-range-thumb { box-shadow: 0 0 0 3p
 @media (min-width: 64em) { .markets { grid-template-columns: 1.25fr .75fr; gap: var(--space-5); } }
 .map-card { padding: var(--space-2); }
 @media (min-width: 48em) { .map-card { padding: var(--space-4); } }
-.tilemap { width: 100%; height: auto; }
-.tilemap rect { fill: #e7e9f2; }
-.tilemap text { font-family: var(--font-head); font-size: 13px; font-weight: 600; fill: #5d6187; text-anchor: middle; dominant-baseline: central; }
-.tilemap .is-active rect { fill: var(--navy); }
-.tilemap .is-active text { fill: var(--white); }
+
 .map-legend { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-3); margin-top: var(--space-2); font-size: var(--step--1); color: var(--ink-muted); }
 .map-legend span { display: inline-flex; align-items: center; gap: .5rem; }
 .map-legend i { width: .875rem; height: .875rem; border-radius: 3px; background: var(--navy); }
-.map-legend i.off { background: #e7e9f2; }
-#nj-map { max-width: 30rem; margin-inline: auto; }
+.map-legend i { background: var(--sky); }
+.map-legend i.off { background: #d9dcec; }
+/* 3D county map: flat SVG tilted with CSS perspective; thickness = stacked outline copies */
+.nj3d { position: relative; max-width: 25rem; margin: calc(-1 * var(--space-3)) auto calc(-1 * var(--space-4)); perspective: 1100px; }
+.nj3d__stage {
+  --rx: 40deg; --ry: 0deg;
+  transform: rotateX(var(--rx)) rotateY(var(--ry)) rotateZ(-3deg);
+  transform-origin: 50% 58%; transition: transform .5s var(--ease); will-change: transform;
+}
+@media (max-width: 29.99em) { .nj3d__stage { --rx: 34deg; } }
+.njmap { display: block; width: 100%; height: auto; overflow: visible; }
+.njmap__shadow { fill: #171a3d; opacity: .28; }
+.njmap__extrude use { fill: #171a3d; }
+.njmap__extrude use:last-child { fill: #31367a; }            /* lit top edge, light from the upper left */
+.njmap__county {
+  fill: #d9dcec; stroke: var(--cream); stroke-width: 1; stroke-linejoin: round;
+  cursor: pointer; transition: fill .2s var(--ease);
+}
+.njmap__county.is-active { fill: var(--sky); }
+.njmap__county.is-selected { fill: var(--sky-ink); }
+.njmap__county:hover, .njmap__county:focus { fill: #7fbde6; outline: none; }
+.njmap__county:not(.is-active):hover, .njmap__county:not(.is-active):focus { fill: #c4c8e0; }
+.njmap__lift { pointer-events: none; }
+.njmap__lift .ghost { fill: #171a3d; opacity: .3; }
+.njmap__lift .raised { stroke: #fff; stroke-width: 1.5; stroke-linejoin: round; animation: nj-raise .22s var(--ease) forwards; }
+@keyframes nj-raise { from { transform: translateY(0); } to { transform: translateY(-7px); } }
+.njmap__label { font-family: var(--font-body); font-size: 10px; font-weight: 600; letter-spacing: .16em; fill: var(--ink-muted); text-anchor: middle; }
+.njmap__label--water { fill: var(--sky-ink); font-style: italic; letter-spacing: .2em; }
+.nj3d__tip {
+  position: absolute; z-index: 3; left: 0; top: 0; transform: translate(-50%, calc(-100% - 6px));
+  padding: .25rem .75rem; border-radius: var(--radius-pill); background: var(--navy); color: var(--white);
+  font-size: .8125rem; font-weight: 600; white-space: nowrap; pointer-events: none; box-shadow: var(--shadow);
+}
+.nj3d__tip[hidden] { display: none; }
+.nj3d__tip small { font-weight: 500; color: var(--on-navy-muted); }
 .county-list { margin-top: var(--space-3); padding-top: var(--space-3); border-top: 1px solid var(--line); display: grid; gap: var(--space-2); font-size: var(--step--1); }
 @media (min-width: 36em) { .county-list { grid-template-columns: repeat(3, 1fr); } }
-.county-list h4 { font-size: var(--step--1); font-weight: 600; color: var(--navy); margin-bottom: .25rem; }
-.county-list p { color: var(--ink-muted); line-height: 1.5; }
+.markets .county-list h3 { font-size: var(--step--1); font-weight: 600; color: var(--navy); margin-bottom: .25rem; }
+.county-list p { color: var(--ink-muted); line-height: 1.7; }
+.county { white-space: nowrap; border-radius: 4px; padding: 0 .125rem; transition: background-color .2s, color .2s; }
+.county.is-selected { background: var(--sky); color: var(--navy); font-weight: 600; }
 .markets h3 { margin-bottom: var(--space-2); }
 .property-list { list-style: none; padding: 0; display: grid; gap: var(--space-2); }
 .property { display: grid; grid-template-columns: 7.5rem 1fr; }
@@ -789,8 +820,30 @@ html:not(.js) .faq__a { grid-template-rows: 1fr; visibility: visible; }
   .segmented { display: grid; width: 100%; }
   .segmented label { padding: 0 .5rem; }
 }
-.tilemap text { font-size: 16px; }
 .map-legend [hidden] { display: none; }
+
+/* ---------- Illustrations ---------------------------------------------- */
+/* Illustrations sit in the same .media boxes as photos; a real photo dropped into /assets layers on top. */
+.media > .media__illo { object-fit: cover; object-position: 50% 100%; }
+.hero__bg > .media__illo { object-position: 74% 100%; }
+@media (max-width: 47.99em) {
+  .hero::before { background: linear-gradient(180deg, rgba(23,26,61,.9) 0%, rgba(23,26,61,.78) 55%, rgba(23,26,61,.35) 100%); }
+}
+.property .media > .media__illo { object-position: 50% 80%; }
+.step__art {
+  display: grid; place-items: center; margin: calc(-1 * var(--space-3)) calc(-1 * var(--space-3)) var(--space-3);
+  padding: var(--space-2) var(--space-3) 0; background: var(--sky-50); border-radius: var(--radius) var(--radius) 0 0;
+}
+.step__art img { width: 100%; max-width: 12rem; height: auto; }
+.about__side { display: grid; gap: var(--space-3); }
+.about__art { width: 100%; max-width: 22rem; height: auto; justify-self: center; }
+.form-done__art { width: 10rem; height: auto; margin: 0 auto var(--space-2); }
+.not-found { text-align: center; max-width: 36rem; margin-inline: auto; }
+.not-found img { width: 100%; max-width: 22rem; height: auto; margin: 0 auto var(--space-4); }
+.not-found h1 { font-size: var(--step-4); }
+.not-found p { margin-top: var(--space-2); color: var(--ink-muted); font-size: var(--step-1); }
+.not-found .hero__actions { justify-content: center; margin-top: var(--space-4); }
+.not-found .hero__link { color: var(--navy); }
 
 /* ---------- 9. Scroll reveal (subtle, opt-in by JS) --------------------- */
 .js .reveal { opacity: 0; transform: translateY(16px); transition: opacity .6s var(--ease), transform .6s var(--ease); }

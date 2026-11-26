@@ -1,0 +1,15 @@
+{
+  "name": "ace-site-build-scripts",
+  "private": true,
+  "description": "One-off build helpers for acehomebuyers.co. The site itself has no build step; these regenerate static assets that are committed to the repo.",
+  "type": "module",
+  "scripts": {
+    "map": "node build-nj-map.mjs",
+    "illustrations": "node build-illustrations.mjs"
+  },
+  "devDependencies": {
+    "d3-geo": "3.1.1",
+    "topojson-client": "3.1.0",
+    "us-atlas": "3.0.1"
+  }
+}
