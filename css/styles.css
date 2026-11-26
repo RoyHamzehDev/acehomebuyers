@@ -826,6 +826,12 @@ html:not(.js) .faq__a { grid-template-rows: 1fr; visibility: visible; }
 /* Illustrations sit in the same .media boxes as photos; a real photo dropped into /assets layers on top. */
 .media > .media__illo { object-fit: cover; object-position: 50% 100%; }
 .hero__bg > .media__illo { object-position: 74% 100%; }
+/* Background video: partly desaturated, then tinted navy → sky so any footage sits in the brand palette */
+.hero__bg > .hero__video { object-fit: cover; filter: grayscale(.8) contrast(1.05) brightness(.95); }
+.hero__tint {
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg, rgba(35,37,98,.82) 0%, rgba(35,37,98,.62) 50%, rgba(38,114,166,.45) 100%);
+}
 @media (max-width: 47.99em) {
   .hero::before { background: linear-gradient(180deg, rgba(23,26,61,.9) 0%, rgba(23,26,61,.78) 55%, rgba(23,26,61,.35) 100%); }
 }

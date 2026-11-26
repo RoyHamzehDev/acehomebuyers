@@ -178,6 +178,32 @@
     items.forEach(function (el) { io.observe(el); });
   }
 
+  /* ---------- Hero background video ----------------------------------
+     Starts after the page has loaded (never competes with first paint),
+     pauses when the hero is off screen, and is skipped entirely for
+     reduced-motion or data-saver visitors (they keep the still poster). */
+  function initHeroVideo() {
+    var v = $('[data-hero-video]');
+    if (!v) return;
+    var saveData = navigator.connection && navigator.connection.saveData;
+    if (reduceMotion || saveData) return;
+    var play = function () { var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); };
+    var start = function () {
+      // lighter file on phones
+      v.src = (window.innerWidth < 768 && v.getAttribute('data-src-mobile')) || v.getAttribute('data-src');
+      v.preload = 'auto';
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) { if (e.isIntersecting) play(); else v.pause(); });
+        }, { threshold: 0.1 }).observe(v.closest('.hero') || v);
+      } else play();
+    };
+    // wait until the page has loaded and the browser is idle, so the video never competes with startup
+    var whenIdle = function () { if ('requestIdleCallback' in window) requestIdleCallback(start, { timeout: 3000 }); else setTimeout(start, 1500); };
+    if (document.readyState === 'complete') whenIdle();
+    else window.addEventListener('load', whenIdle);
+  }
+
   function initYear() { $$('[data-year]').forEach(function (el) { el.textContent = new Date().getFullYear(); }); }
 
   /* ======================================================================
@@ -712,6 +738,7 @@
   initAnchors();
   initAddressJump();
   initYear();
+  initHeroVideo();
   initStats();
   initCompare();
   initNetSheet();

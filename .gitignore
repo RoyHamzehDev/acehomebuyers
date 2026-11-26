@@ -15,3 +15,6 @@ desktop.ini
 node_modules/
 .claude/
 *.log
+
+# Source footage (too big for the repo; the site uses the compressed hero.mp4 / hero-mobile.mp4)
+assets/ace-bg-vid-1.mp4

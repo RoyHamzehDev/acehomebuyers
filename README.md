@@ -69,8 +69,7 @@ Real photos are optional: the illustrated site is launch-ready as is.
 
 | File | What goes there | Size / ratio |
 |---|---|---|
-| `hero-poster.jpg` | Hero background still (also the video poster) | 1920×1080 |
-| `hero.mp4` | Hero background loop. **Also uncomment the `<video>` tag in the hero in `index.html`** | 10–20s, muted, < 4 MB |
+| `hero.mp4`, `hero-mobile.mp4`, `hero-poster.jpg` | **Done.** Made from your `ace-bg-vid-1.mp4` (see "Hero video" below) | 720p / 540p / still |
 | `deal-1.jpg` … `deal-6.jpg` | Recent deals photos | 3:2, ~900×600 |
 | `before-1.jpg` / `after-1.jpg` | Kitchen before/after (same framing) | 4:3, ~1200×900 |
 | `before-2.jpg` / `after-2.jpg` | Bathroom before/after | 4:3 |
@@ -100,6 +99,20 @@ npm run map              # rewrites the NJ county SVG between <!-- NJ-MAP:START/
   Cape Cod, split-level, two-family, shore bungalow, raised ranch. Every file is under 15 KB.
 - **Map**: real county lines from the U.S. Census (via `us-atlas`), projected once. Which counties are
   sky blue still comes from `CONFIG.counties` in `js/main.js`; you don't need to rerun anything for that.
+
+### Hero video
+The hero plays `hero.mp4` (720p, 2.4 MB) on desktop and `hero-mobile.mp4` (540p, 0.9 MB) on phones, with
+`hero-poster.jpg` shown instantly before it starts. All three were made from `ace-bg-vid-1.mp4` (1080p60,
+20 MB), which is kept out of git. The footage is desaturated and tinted navy → sky in CSS (`.hero__video`,
+`.hero__tint` in styles.css), so any clip you swap in will match the site. The video starts once the page is
+idle, pauses when scrolled away, and is skipped for reduced-motion and data-saver visitors.
+
+To swap in a new clip, with ffmpeg installed:
+```
+ffmpeg -i NEW.mp4 -an -vf "scale=1280:-2,fps=30" -c:v libx264 -preset slow -crf 27 -movflags +faststart assets/hero.mp4
+ffmpeg -i NEW.mp4 -an -vf "scale=960:-2,fps=30"  -c:v libx264 -preset slow -crf 30 -movflags +faststart assets/hero-mobile.mp4
+ffmpeg -ss 1 -i NEW.mp4 -frames:v 1 -vf "scale=1280:-2" -q:v 10 assets/hero-poster.jpg
+```
 
 ### 404 page
 `404.html` uses root-relative links (`/css/styles.css`) so it renders at any missing URL. Render's docs

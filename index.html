@@ -26,6 +26,7 @@
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Outfit:wght@500;600;700&amp;display=swap">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Outfit:wght@500;600;700&amp;display=swap" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="css/styles.css">
+  <link rel="preload" as="image" href="assets/hero-poster.jpg" fetchpriority="high">
 
   <!-- Placeholder guard: if an image file isn't in /assets yet, remove the <img> so the styled placeholder shows (never a broken icon). -->
   <script>document.documentElement.classList.add('js');addEventListener('error',function(e){var t=e.target;if(t.tagName==='IMG'&&t.closest&&t.closest('.media'))t.remove();},true);</script>
@@ -131,15 +132,13 @@
   <!-- ===== 2. HERO ===================================================== -->
   <section class="hero" aria-labelledby="hero-title">
     <div class="media media--dark hero__bg" aria-hidden="true">
-      <!-- Illustrated NJ street scene: shows until a real poster/video is added -->
-      <img class="media__illo" src="assets/illustrations/hero-street.svg" alt="" width="1600" height="900" fetchpriority="high">
-      <!-- TODO (optional): a real hero still. Drop assets/hero-poster.jpg (1920×1080) in and it covers the illustration. -->
-      <img src="assets/hero-poster.jpg" alt="" width="1920" height="1080">
-      <!-- TODO: when assets/hero.mp4 exists, uncomment this (muted, 10–20s loop, under ~4 MB):
-      <video autoplay muted loop playsinline preload="metadata" poster="assets/hero-poster.jpg">
-        <source src="assets/hero.mp4" type="video/mp4">
-      </video>
-      -->
+      <!-- Background video. hero.mp4 (720p) / hero-mobile.mp4 (540p) are web-compressed copies of ace-bg-vid-1.mp4.
+           The poster shows instantly; JS picks the right file and starts it once the page is idle.
+           Reduced-motion / data-saver visitors (and no-JS) keep the still poster. -->
+      <video class="hero__video" muted loop playsinline preload="none" poster="assets/hero-poster.jpg" width="1280" height="720"
+             data-hero-video data-src="assets/hero.mp4" data-src-mobile="assets/hero-mobile.mp4"></video>
+      <!-- Brand tint over the footage: navy fading to sky, so any clip matches the site -->
+      <div class="hero__tint"></div>
     </div>
 
     <div class="container hero__inner">
