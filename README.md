@@ -1,0 +1,139 @@
+# Ace Home Buyers — acehomebuyers.co
+
+Static marketing site. Plain HTML + one CSS file + one JS file. No framework, no build step.
+Open `index.html` directly in a browser, or deploy the folder as-is to any static host (Render below).
+
+```
+index.html          Home (sellers): hero, deals, stats, before/after, net sheet, how it works,
+                    where we buy, team, partners, video testimonials, FAQ, offer form
+agents.html         Agent page + deal submission form
+wholesalers.html    Wholesaler page + deal submission form
+contact.html        General contact form (reads ?as=seller|agent|wholesaler)
+privacy.html        Privacy policy template (SMS section)  — [REVIEW WITH ATTORNEY]
+terms.html          Terms template (SMS terms)             — [REVIEW WITH ATTORNEY]
+css/styles.css      All styles. Design tokens (colors, type scale, spacing) at the top in :root
+js/main.js          All behavior. Everything editable is in the CONFIG object at the top
+assets/             Logo, favicons, OG image, and every photo/video slot (see below)
+robots.txt, sitemap.xml
+```
+
+All paths are relative, so the site works from `file://`, on the Render URL, and on acehomebuyers.co.
+
+---
+
+## 1. Connect the forms (Web3Forms — same setup as Sofi Home Buyers)
+
+All four forms (seller offer, agent, wholesaler, contact) post to **Web3Forms**, which emails each
+submission to you. There is no backend and no secret: a Web3Forms access key only tells Web3Forms which
+inbox to email, and it is designed to sit in public page code (Sofi's does too). That's why there is no `.env`.
+
+**In the Web3Forms dashboard (https://web3forms.com):**
+1. Create a **new access key** for Ace. Do not reuse Sofi's key, or Ace leads will land in the Sofi inbox.
+   Enter the inbox that should receive Ace leads (e.g. `info@acehomebuyers.co` once that mailbox exists).
+2. Open the key's settings and set the form name to "Ace Home Buyers" and confirm the recipient email.
+3. If your plan offers domain restriction / allowed domains, add `acehomebuyers.co` (and your
+   `*.onrender.com` URL while testing) so the key only works from your site.
+4. Add `notify@web3forms.com` to your contacts / safe senders so lead emails don't go to spam.
+
+**In the code:** open `js/main.js` and paste the key:
+
+```js
+WEB3FORMS_ACCESS_KEY: 'YOUR-ACE-WEB3FORMS-ACCESS-KEY',   // ← replace
+```
+
+Until it's set, forms validate normally but show "This form is not connected yet" instead of sending.
+
+**What every submission contains**
+- `form_type`: `seller` | `agent` | `wholesaler` | `contact`
+- `source_page`: page + form id, e.g. `index.html#offer-form`, plus `Page URL`
+- Every visible field, labeled (e.g. "Property address", "Condition", "Assignment fee")
+- `email` (Web3Forms uses it as Reply-To, so you can reply straight to the lead)
+- `SMS/call consent`: "Yes, checked at <ISO timestamp>" and `Consent wording shown`: the exact
+  text the person agreed to. Keep these emails; they are your TCPA consent record.
+- Subject line: `New Seller lead: <address> (acehomebuyers.co)`
+
+**Spam / reliability:** hidden `botcheck` honeypot (Web3Forms' own), client-side validation, phone
+auto-formatting, a 20s timeout, and the same fallback as Sofi: if the background request fails, the form
+does a normal POST and Web3Forms redirects back with `?sent=<type>` so the success message still shows.
+
+---
+
+## 2. Placeholders to replace
+
+Drop files into `/assets` with these exact names and they appear automatically. Until a file exists,
+a styled placeholder block shows instead (never a broken-image icon).
+
+| File | What goes there | Size / ratio |
+|---|---|---|
+| `hero-poster.jpg` | Hero background still (also the video poster) | 1920×1080 |
+| `hero.mp4` | Hero background loop. **Also uncomment the `<video>` tag in the hero in `index.html`** | 10–20s, muted, < 4 MB |
+| `deal-1.jpg` … `deal-6.jpg` | Recent deals photos | 3:2, ~900×600 |
+| `before-1.jpg` / `after-1.jpg` | Kitchen before/after (same framing) | 4:3, ~1200×900 |
+| `before-2.jpg` / `after-2.jpg` | Bathroom before/after | 4:3 |
+| `property-1.jpg` … `property-3.jpg` | "Latest acquisitions" cards next to the map | square, ~400×400 |
+| `team-1.jpg` … `team-4.jpg` | Team portraits | 4:5, ~600×750 |
+| `testimonial-1.mp4` … `testimonial-6.mp4` | Seller video testimonials (play in the modal) | 16:9 MP4 (H.264) |
+| `testimonial-1.jpg` … `testimonial-6.jpg` | Poster frame for each testimonial card | 16:9, ~1280×720 |
+
+Already generated from your logo (`ace-logo.jpg` is the untouched original):
+`logo-mark.png` (header), `logo.png` (transparent), `logo-reverse.png` (footer, white text),
+`favicon-32.png`, `apple-touch-icon.png`, `icon-512.png`, `og-image.png` (social share card).
+
+**Text placeholders.** Search the project for these. Every one is also next to a `TODO` comment.
+- `[X]`: numbers to confirm (days to close, hours to call back, etc.) in FAQ, steps, partner pages
+- `[City, ST]`, `$XXX,XXX`, `[X] bd · [X] ba`: deals, properties, before/after captions
+- `[Name]`, `[Role]`, `[Region]`, `[Short bio…]`: team cards in `index.html`
+- `[Seller name]`, `[Testimonial quote]`: testimonial cards (also the `data-name` / `data-place` attributes)
+- `(000) 000-0000` / `tel:+10000000000`: phone, in header menu, offer section, contact page, footer
+- `Mon–Sat, [8am–8pm] [TZ]`: hours (footer, contact page, and `openingHoursSpecification` in the JSON-LD)
+- Buy box tables on `agents.html` and `wholesalers.html`
+- `[REVIEW WITH ATTORNEY]`, `[Month DD, YYYY]`, `[State]`, `[Mailing address]`: privacy + terms
+- JSON-LD in `index.html` and `contact.html`: `telephone`, `areaServed`, hours
+
+Header and footer are repeated in each HTML page, so update the phone/hours in all six.
+
+---
+
+## 3. Edit numbers without touching HTML (`js/main.js` → `CONFIG`)
+
+```js
+stats: {                       // "What we do" tiles. null shows "XX"
+  homes:  { value: null, prefix: '',  suffix: '+' },   // e.g. value: 140
+  days:   { value: null, ... },                        // average days to close
+  fees:   { value: null, prefix: '$' },                // e.g. 0  → "$0"
+  states: { value: null, ... }
+},
+states: ['TX', 'FL', 'GA', 'NC', 'OH'],   // PLACEHOLDER: two-letter codes highlighted on the map
+netSheet: { price: 350000, payoff: 150000, agentPct: 5.5, closingPct: 1.5, prepPct: 1,
+            concessionsPct: 2, carrying: 6000, repairs: 15000, offerPct: 80, ... },
+earnings: { agent: {...}, wholesaler: {...} }          // partner estimator defaults
+```
+
+Stat numbers render immediately (they never show 0) and count up when scrolled into view
+(instantly for visitors with reduced motion turned on). Also update `areaServed` in the JSON-LD when
+you change `states`.
+
+Colors, type scale and spacing are CSS custom properties at the top of `css/styles.css`.
+Navy `#232562` and sky `#4ea4dc` were sampled from the logo. `--sky-ink` (`#2672a6`) is a darker shade
+of the same blue, used only for sky-colored text on white (the logo sky fails AA contrast as small text).
+
+---
+
+## 4. Deploy on Render (Static Site)
+
+1. Render dashboard → **New → Static Site** → connect `RoyHamzehDev/acehomebuyers`.
+2. Branch: `main`. **Build command:** leave empty. **Publish directory:** `.` (repo root).
+3. Create. Every push to `main` redeploys.
+4. **Custom domain:** Settings → Custom Domains → add `acehomebuyers.co` and `www.acehomebuyers.co`,
+   then add the DNS records Render shows at your registrar. Render issues HTTPS automatically.
+5. After the domain works, submit `https://acehomebuyers.co/sitemap.xml` in Google Search Console.
+
+---
+
+## 5. Before launch checklist
+- [ ] Web3Forms key pasted; one test submission from each form arrives in the inbox
+- [ ] All `[X]`, phone, hours and buy-box placeholders replaced
+- [ ] Real photos/videos in `/assets`; hero `<video>` uncommented if using `hero.mp4`
+- [ ] `CONFIG.stats` and `CONFIG.states` set to real values (and JSON-LD `areaServed` updated)
+- [ ] Privacy + Terms reviewed by an attorney and the red `[REVIEW WITH ATTORNEY]` banners removed
+- [ ] SMS consent wording reviewed with whoever runs your texting platform (A2P 10DLC registration)
