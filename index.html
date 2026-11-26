@@ -4,32 +4,32 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Sell Your House for Cash, As-Is | Ace Home Buyers</title>
-  <meta name="description" content="Get a firm cash offer on your house. Sell as-is: no repairs, no showings, no commissions. We cover standard closing costs and you pick the closing date.">
+  <meta name="description" content="Get one firm cash offer on your house. Sell as-is: no repairs, no showings, no commissions. We cover standard closing costs and you pick the closing date.">
   <link rel="canonical" href="https://acehomebuyers.co/">
-  <meta name="theme-color" content="#262a5e">
+  <meta name="theme-color" content="#232562">
 
-  <!-- Open Graph / social -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Ace Home Buyers">
   <meta property="og:title" content="Sell Your House for Cash, As-Is | Ace Home Buyers">
   <meta property="og:description" content="One firm cash offer. No repairs, no showings, no commissions. You pick the closing date.">
   <meta property="og:url" content="https://acehomebuyers.co/">
-  <meta property="og:image" content="https://acehomebuyers.co/assets/og-image.jpg"><!-- TODO: add assets/og-image.jpg (1200x630) -->
+  <meta property="og:image" content="https://acehomebuyers.co/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
 
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;600;700&display=swap">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Outfit:wght@500;600;700&amp;display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Outfit:wght@500;600;700&amp;display=swap" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="css/styles.css">
 
-  <!-- Placeholder guard: hides any <img> whose file isn't in /assets yet, so the styled placeholder shows instead of a broken icon. -->
-  <script>document.documentElement.classList.add('js');addEventListener('error',function(e){var t=e.target;if(t.tagName!=='IMG'||!t.closest)return;var b=t.closest('.brand');if(b){b.classList.add('no-logo');t.remove();}else if(t.closest('.media')){t.remove();}},true);</script>
-
-  <!-- TODO: confirm every field (phone, email, area served) before launch -->
+  <!-- Placeholder guard: if an image file isn't in /assets yet, remove the <img> so the styled placeholder shows (never a broken icon). -->
+  <script>document.documentElement.classList.add('js');addEventListener('error',function(e){var t=e.target;if(t.tagName==='IMG'&&t.closest&&t.closest('.media'))t.remove();},true);</script>
+  <!-- TODO: confirm phone, hours and areaServed before launch -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -37,17 +37,18 @@
     "@id": "https://acehomebuyers.co/#business",
     "name": "Ace Home Buyers",
     "url": "https://acehomebuyers.co/",
-    "logo": "https://acehomebuyers.co/assets/logo.jpg",
-    "image": "https://acehomebuyers.co/assets/og-image.jpg",
+    "logo": "https://acehomebuyers.co/assets/logo.png",
+    "image": "https://acehomebuyers.co/assets/og-image.png",
     "description": "Direct cash home buyer. We buy houses as-is, cover standard closing costs, and close on the seller's timeline.",
     "email": "info@acehomebuyers.co",
     "telephone": "+1-000-000-0000",
     "priceRange": "$$",
-    "areaServed": "United States",
+    "areaServed": ["Texas", "Florida", "Georgia", "North Carolina", "Ohio"],
     "openingHoursSpecification": [{
       "@type": "OpeningHoursSpecification",
-      "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],
-      "opens": "08:00", "closes": "20:00"
+      "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+      "opens": "08:00",
+      "closes": "20:00"
     }]
   }
   </script>
@@ -84,17 +85,19 @@
   <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l2.5 2.5M14.5 8.5l2 2"/></symbol>
   <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 5.2a3.5 3.5 0 0 1 0 6.6M18 14.2A6.5 6.5 0 0 1 21.5 20"/></symbol>
   <symbol id="i-handcash" viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 9.5v.01M18 14.5v.01"/></symbol>
+  <symbol id="i-arrows-h" viewBox="0 0 24 24"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.6v.01"/></symbol>
 </svg>
 
-<header class="site-header" id="top">
+<header class="site-header">
   <div class="container nav">
     <a class="brand" href="index.html" aria-label="Ace Home Buyers home">
-      <img src="assets/logo.jpg" alt="Ace Home Buyers" width="180" height="56">
-      <span class="brand__fallback" aria-hidden="true"><svg class="spade"><use href="#i-spade"/></svg>Ace Home Buyers</span>
+      <img src="assets/logo-mark.png" alt="" width="58" height="41">
+      <span class="brand__word" aria-hidden="true"><b>Ace</b> Home Buyers</span>
     </a>
     <nav aria-label="Primary">
       <ul class="nav__links">
-        <li><a href="#how-it-works">Sellers</a></li>
+        <li><a href="#sellers">Sellers</a></li>
         <li><a href="agents.html">Agents</a></li>
         <li><a href="wholesalers.html">Wholesalers</a></li>
         <li><a href="#reviews">Reviews</a></li>
@@ -107,10 +110,10 @@
       <svg class="icon icon-close" aria-hidden="true"><use href="#i-close"/></svg>
     </button>
   </div>
-  <div class="mobile-menu" id="mobile-menu" aria-label="Mobile">
+  <div class="mobile-menu" id="mobile-menu">
     <nav aria-label="Mobile">
       <ul>
-        <li><a href="#how-it-works">Sellers <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></li>
+        <li><a href="#sellers">Sellers <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></li>
         <li><a href="agents.html">Agents <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></li>
         <li><a href="wholesalers.html">Wholesalers <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></li>
         <li><a href="#reviews">Reviews <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></li>
@@ -118,7 +121,7 @@
       </ul>
       <a class="btn btn--primary btn--lg btn--block" href="#offer">Get my cash offer</a>
       <!-- TODO: real phone number -->
-      <p class="mobile-menu__meta">Prefer to talk? Call <a href="tel:+10000000000">(000) 000-0000</a></p>
+      <p class="mobile-menu__meta">Rather talk? Call <a href="tel:+10000000000">(000) 000-0000</a></p>
     </nav>
   </div>
 </header>
@@ -130,11 +133,11 @@
     <div class="media media--dark hero__bg" aria-hidden="true">
       <div class="media__ph">
         <svg class="icon"><use href="#i-video"/></svg>
-        <span>Hero video — assets/hero.mp4</span>
+        <span>Hero video: assets/hero.mp4</span>
       </div>
-      <!-- TODO: hero poster still. Drop assets/hero-poster.jpg in and it appears. -->
+      <!-- TODO: hero poster still. Drop assets/hero-poster.jpg (1920×1080) in and it appears. -->
       <img src="assets/hero-poster.jpg" alt="" width="1920" height="1080" fetchpriority="high">
-      <!-- TODO: when assets/hero.mp4 exists, uncomment this (keep it muted + short, under ~4 MB):
+      <!-- TODO: when assets/hero.mp4 exists, uncomment this (muted, 10–20s loop, under ~4 MB):
       <video autoplay muted loop playsinline preload="metadata" poster="assets/hero-poster.jpg">
         <source src="assets/hero.mp4" type="video/mp4">
       </video>
@@ -170,9 +173,592 @@
     </div>
   </section>
 
-  <!-- STAGE 2+: remaining sections go here -->
+  <!-- ===== 3. RECENT DEALS ============================================= -->
+  <!-- TODO: replace each card with a real closing: photo (assets/deal-N.jpg), city/state, price, status. -->
+  <section class="section" id="deals" aria-labelledby="deals-title">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow"><svg class="spade" aria-hidden="true"><use href="#i-spade"/></svg>Recent deals</p>
+        <h2 id="deals-title">Houses we bought lately.</h2>
+        <p>Every one closed at a licensed title company. Ask us for references on any of them.</p>
+      </div>
+
+      <ul class="deals reveal" tabindex="0" aria-label="Recent deals (scrolls sideways on small screens)">
+        <li><article class="card deal">
+          <div class="media"><span class="status status--sold">Sold</span>
+            <div class="media__ph"><svg class="icon" aria-hidden="true"><use href="#i-camera"/></svg><span>Deal 1 photo</span></div>
+            <img src="assets/deal-1.jpg" alt="[Describe deal 1 photo]" width="900" height="600" loading="lazy">
+          </div>
+          <div class="deal__body">
+            <p class="deal__place"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>[City, ST]</p>
+            <p class="deal__price"><small>Purchase price</small><strong>$XXX,XXX</strong></p>
+          </div>
+        </article></li>
+        <li><article class="card deal">
+          <div class="media"><span class="status status--fast">Closed in [X] days</span>
+            <div class="media__ph"><svg class="icon" aria-hidden="true"><use href="#i-camera"/></svg><span>Deal 2 photo</span></div>
+            <img src="assets/deal-2.jpg" alt="[Describe deal 2 photo]" width="900" height="600" loading="lazy">
+          </div>
+          <div class="deal__body">
+            <p class="deal__place"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>[City, ST]</p>
+            <p class="deal__price"><small>Purchase price</small><strong>$XXX,XXX</strong></p>
+          </div>
+        </article></li>
+        <li><article class="card deal">
+          <div class="media"><span class="status status--reno">Renovating</span>
+            <div class="media__ph"><svg class="icon" aria-hidden="true"><use href="#i-camera"/></svg><span>Deal 3 photo</span></div>
+            <img src="assets/deal-3.jpg" alt="[Describe deal 3 photo]" width="900" height="600" loading="lazy">
+          </div>
+          <div class="deal__body">
+            <p class="deal__place"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>[City, ST]</p>
+            <p class="deal__price"><small>Purchase price</small><strong>$XXX,XXX</strong></p>
+          </div>
+        </article></li>
+        <li><article class="card deal">
+          <div class="media"><span class="status status--sold">Sold</span>
+            <div class="media__ph"><svg class="icon" aria-hidden="true"><use href="#i-camera"/></svg><span>Deal 4 photo</span></div>
+            <img src="assets/deal-4.jpg" alt="[Describe deal 4 photo]" width="900" height="600" loading="lazy">
+          </div>
+          <div class="deal__body">
+            <p class="deal__place"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>[City, ST]</p>
+            <p class="deal__price"><small>Purchase price</small><strong>$XXX,XXX</strong></p>
+          </div>
+        </article></li>
+        <li><article class="card deal">
+          <div class="media"><span class="status status--fast">Closed in [X] days</span>
+            <div class="media__ph"><svg class="icon" aria-hidden="true"><use href="#i-camera"/></svg><span>Deal 5 photo</span></div>
+            <img src="assets/deal-5.jpg" alt="[Describe deal 5 photo]" width="900" height="600" loading="lazy">
+          </div>
+          <div class="deal__body">
+            <p class="deal__place"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>[City, ST]</p>
+            <p class="deal__price"><small>Purchase price</small><strong>$XXX,XXX</strong></p>
+          </div>
+        </article></li>
+        <li><article class="card deal">
+          <div class="media"><span class="status status--reno">Renovating</span>
+            <div class="media__ph"><svg class="icon" aria-hidden="true"><use href="#i-camera"/></svg><span>Deal 6 photo</span></div>
+            <img src="assets/deal-6.jpg" alt="[Describe deal 6 photo]" width="900" height="600" loading="lazy">
+          </div>
+          <div class="deal__body">
+            <p class="deal__place"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>[City, ST]</p>
+            <p class="deal__price"><small>Purchase price</small><strong>$XXX,XXX</strong></p>
+          </div>
+        </article></li>
+      </ul>
+      <p class="swipe-hint" aria-hidden="true">Swipe for more <svg class="icon"><use href="#i-arrow-right"/></svg></p>
+    </div>
+  </section>
+
+  <!-- ===== 4. WHAT WE DO + STATS ======================================= -->
+  <section class="section section--cream" id="sellers" aria-labelledby="about-title">
+    <div class="container about">
+      <div class="about__copy reveal">
+        <p class="eyebrow"><svg class="spade" aria-hidden="true"><use href="#i-spade"/></svg>What we do</p>
+        <h2 id="about-title">We buy the house. You skip the listing.</h2>
+        <p class="lead">Ace Home Buyers is the buyer, not a middleman. We make the decision in-house, pay cash, and close through a licensed local title company.</p>
+        <p>Needs a roof? Has tenants? Hasn't been updated since it was built? That's a normal week for us. You don't fix, clean or stage anything. You tell us the date, and we show up with the money.</p>
+        <a class="btn btn--navy" href="#offer">Get my cash offer <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+      </div>
+      <!-- TODO: real numbers go in CONFIG.stats in js/main.js. Until then each tile shows "XX". -->
+      <ul class="stats reveal" aria-label="Ace Home Buyers by the numbers">
+        <li class="stat"><svg class="icon" aria-hidden="true"><use href="#i-home"/></svg><span class="stat__value" data-stat="homes">XX</span><span class="stat__label">Homes purchased</span></li>
+        <li class="stat"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg><span class="stat__value" data-stat="days">XX</span><span class="stat__label">Average days to close</span></li>
+        <li class="stat"><svg class="icon" aria-hidden="true"><use href="#i-percent"/></svg><span class="stat__value" data-stat="fees">XX</span><span class="stat__label">Fees or commissions to you</span></li>
+        <li class="stat"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg><span class="stat__value" data-stat="states">XX</span><span class="stat__label">States we buy in</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===== 5. BEFORE / AFTER =========================================== -->
+  <section class="section" id="before-after" aria-labelledby="ba-title">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow"><svg class="spade" aria-hidden="true"><use href="#i-spade"/></svg>Before &amp; after</p>
+        <h2 id="ba-title">We buy the rough ones.</h2>
+        <p>Water damage, dated kitchens, a house full of stuff. Leave it the way it is. The renovation is our job, not yours.</p>
+      </div>
+      <div class="grid grid--2">
+        <!-- TODO: assets/before-1.jpg + assets/after-1.jpg (same framing, 4:3) -->
+        <figure class="reveal">
+          <div class="compare">
+            <div class="media"><div class="media__ph"><svg class="icon" aria-hidden="true"><use href="#i-camera"/></svg><span>Kitchen – after</span></div>
+              <img src="assets/after-1.jpg" alt="Kitchen after renovation" width="1200" height="900" loading="lazy" draggable="false"></div>
+            <div class="media media--dark compare__before"><div class="media__ph"><svg class="icon" aria-hidden="true"><use href="#i-camera"/></svg><span>Kitchen – before</span></div>
+              <img src="assets/before-1.jpg" alt="Kitchen before renovation" width="1200" height="900" loading="lazy" draggable="false"></div>
+            <span class="compare__label compare__label--before" aria-hidden="true">Before</span>
+            <span class="compare__label compare__label--after" aria-hidden="true">After</span>
+            <div class="compare__handle" aria-hidden="true"><span class="compare__knob"><svg class="icon"><use href="#i-arrows-h"/></svg></span></div>
+            <input type="range" min="0" max="100" value="50" step="1" aria-label="Kitchen: drag or use arrow keys to compare before and after">
+          </div>
+          <figcaption class="compare-title">Kitchen <span>· [City, ST]</span></figcaption>
+        </figure>
+        <!-- TODO: assets/before-2.jpg + assets/after-2.jpg -->
+        <figure class="reveal">
+          <div class="compare">
+            <div class="media"><div class="media__ph"><svg class="icon" aria-hidden="true"><use href="#i-camera"/></svg><span>Bathroom – after</span></div>
+              <img src="assets/after-2.jpg" alt="Bathroom after renovation" width="1200" height="900" loading="lazy" draggable="false"></div>
+            <div class="media media--dark compare__before"><div class="media__ph"><svg class="icon" aria-hidden="true"><use href="#i-camera"/></svg><span>Bathroom – before</span></div>
+              <img src="assets/before-2.jpg" alt="Bathroom before renovation" width="1200" height="900" loading="lazy" draggable="false"></div>
+            <span class="compare__label compare__label--before" aria-hidden="true">Before</span>
+            <span class="compare__label compare__label--after" aria-hidden="true">After</span>
+            <div class="compare__handle" aria-hidden="true"><span class="compare__knob"><svg class="icon"><use href="#i-arrows-h"/></svg></span></div>
+            <input type="range" min="0" max="100" value="50" step="1" aria-label="Bathroom: drag or use arrow keys to compare before and after">
+          </div>
+          <figcaption class="compare-title">Bathroom <span>· [City, ST]</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 6. NET SHEET CALCULATOR ===================================== -->
+  <!-- Defaults live in CONFIG.netSheet in js/main.js -->
+  <section class="section section--cream" id="net-sheet" aria-labelledby="ns-title">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow"><svg class="spade" aria-hidden="true"><use href="#i-spade"/></svg>Net sheet</p>
+        <h2 id="ns-title">What you actually walk away with.</h2>
+        <p>The list price isn't what you take home. Plug in your numbers and compare a traditional listing with a cash sale to us, line by line.</p>
+      </div>
+
+      <div class="netsheet">
+        <form class="panel reveal" id="netsheet-form" aria-label="Net sheet inputs">
+          <fieldset class="field-group">
+            <legend>Your house</legend>
+            <div class="price-field">
+              <label for="ns-price">Expected sale price <output id="ns-price-out" for="ns-price">$350,000</output></label>
+              <input class="range" type="range" id="ns-price" name="price" min="75000" max="1500000" step="5000" value="350000">
+              <div class="range-scale" aria-hidden="true"><span id="ns-min">$75,000</span><span id="ns-max">$1,500,000</span></div>
+            </div>
+            <div class="calc-grid" style="margin-top:var(--space-2)">
+              <div class="calc-field"><label for="ns-payoff">Mortgage payoff</label>
+                <div class="affix"><span class="pre">$</span><input id="ns-payoff" name="payoff" type="number" inputmode="numeric" min="0" step="1000"></div></div>
+            </div>
+          </fieldset>
+
+          <fieldset class="field-group">
+            <legend>Traditional listing costs</legend>
+            <div class="calc-grid calc-grid--3">
+              <div class="calc-field"><label for="ns-agent">Agent fees</label>
+                <div class="affix affix--pct"><input id="ns-agent" name="agentPct" type="number" inputmode="decimal" min="0" max="10" step="0.25"><span class="post">%</span></div></div>
+              <div class="calc-field"><label for="ns-closing">Closing &amp; title</label>
+                <div class="affix affix--pct"><input id="ns-closing" name="closingPct" type="number" inputmode="decimal" min="0" max="10" step="0.25"><span class="post">%</span></div></div>
+              <div class="calc-field"><label for="ns-prep">Prep &amp; staging</label>
+                <div class="affix affix--pct"><input id="ns-prep" name="prepPct" type="number" inputmode="decimal" min="0" max="10" step="0.25"><span class="post">%</span></div></div>
+              <div class="calc-field"><label for="ns-conc">Buyer concessions</label>
+                <div class="affix affix--pct"><input id="ns-conc" name="concessionsPct" type="number" inputmode="decimal" min="0" max="10" step="0.25"><span class="post">%</span></div></div>
+              <div class="calc-field"><label for="ns-carry">Carrying costs</label>
+                <div class="affix"><span class="pre">$</span><input id="ns-carry" name="carrying" type="number" inputmode="numeric" min="0" step="500"></div></div>
+              <div class="calc-field"><label for="ns-rep">Repairs</label>
+                <div class="affix"><span class="pre">$</span><input id="ns-rep" name="repairs" type="number" inputmode="numeric" min="0" step="1000"></div></div>
+            </div>
+          </fieldset>
+
+          <fieldset class="field-group">
+            <legend>Ace cash offer</legend>
+            <div class="calc-grid">
+              <div class="calc-field"><label for="ns-offer">Offer as % of sale price</label>
+                <div class="affix affix--pct"><input id="ns-offer" name="offerPct" type="number" inputmode="decimal" min="40" max="100" step="1"><span class="post">%</span></div></div>
+            </div>
+          </fieldset>
+        </form>
+
+        <div class="panel results reveal" aria-live="polite">
+          <div class="results__cols">
+            <div class="result-col"><h3 class="sr-only">Traditional listing</h3><h4 aria-hidden="true">Traditional listing</h4><span class="result-col__net" id="t-net-big">$0</span><small>estimated net</small></div>
+            <div class="result-col result-col--ace"><h3 class="sr-only">Ace cash offer</h3><h4 aria-hidden="true">Ace cash offer</h4><span class="result-col__net" id="a-net-big">$0</span><small>estimated net</small></div>
+          </div>
+          <div class="difference"><strong id="ns-diff">—</strong><p id="ns-diff-note"></p></div>
+
+          <table class="breakdown">
+            <caption class="sr-only">Line-by-line comparison</caption>
+            <thead><tr><th scope="col"><span class="sr-only">Item</span></th><th scope="col">Listing</th><th scope="col">Ace</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Sale price</th><td id="t-price"></td><td id="a-price"></td></tr>
+              <tr><th scope="row">Agent fees</th><td id="t-agent"></td><td>$0</td></tr>
+              <tr><th scope="row">Closing &amp; title</th><td id="t-closing"></td><td>$0</td></tr>
+              <tr><th scope="row">Prep &amp; staging</th><td id="t-prep"></td><td>$0</td></tr>
+              <tr><th scope="row">Concessions</th><td id="t-conc"></td><td>$0</td></tr>
+              <tr><th scope="row">Carrying costs</th><td id="t-carry"></td><td>$0</td></tr>
+              <tr><th scope="row">Repairs</th><td id="t-rep"></td><td>$0</td></tr>
+              <tr><th scope="row">Mortgage payoff</th><td id="t-pay"></td><td id="a-pay"></td></tr>
+              <tr class="total"><th scope="row">You walk away with</th><td id="t-net"></td><td id="a-net"></td></tr>
+            </tbody>
+          </table>
+          <p class="disclaimer"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><span><strong>Estimate only, not an offer.</strong> Real numbers depend on the property, the title search and a walkthrough. Your written offer will show every line.</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 7. HOW IT WORKS ============================================= -->
+  <section class="section" id="how-it-works" aria-labelledby="how-title">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow"><svg class="spade" aria-hidden="true"><use href="#i-spade"/></svg>How it works</p>
+        <h2 id="how-title">Four steps. You set the pace.</h2>
+      </div>
+      <ol class="steps">
+        <li class="step reveal"><span class="step__num" aria-hidden="true">1</span>
+          <h3>Send the address</h3>
+          <p>Online or by phone, about a minute. Tell us what you know about the house. No paperwork yet.</p></li>
+        <li class="step reveal"><span class="step__num" aria-hidden="true">2</span>
+          <h3>We run the numbers</h3>
+          <p>We pull recent sales nearby, then do one walkthrough at a time that suits you. One visit, not a parade of buyers.</p></li>
+        <li class="step reveal"><span class="step__num" aria-hidden="true">3</span>
+          <h3>Get one firm offer</h3>
+          <p>A written cash number, usually within [X] hours of the walkthrough. We don't haggle it down later.</p></li>
+        <li class="step reveal"><span class="step__num" aria-hidden="true">4</span>
+          <h3>Close on your date</h3>
+          <p>Pick the day. We close at a licensed local title company and you leave with a wire or a check.</p></li>
+      </ol>
+
+      <div class="benefits reveal">
+        <div>
+          <h3>What you don't have to do</h3>
+          <p>The parts of selling everyone dreads are on us.</p>
+          <a class="btn btn--primary" href="#offer">Get my cash offer</a>
+        </div>
+        <ul class="checklist">
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check-circle"/></svg>No repairs or cleaning</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check-circle"/></svg>No showings or open houses</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check-circle"/></svg>No agent commissions</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check-circle"/></svg>We pay standard closing costs</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check-circle"/></svg>No financing contingencies</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check-circle"/></svg>You pick the closing date</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 8. WHERE WE BUY ============================================= -->
+  <!-- Highlighted states come from CONFIG.states in js/main.js -->
+  <section class="section section--cream" id="where-we-buy" aria-labelledby="where-title">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow"><svg class="spade" aria-hidden="true"><use href="#i-spade"/></svg>Where we buy</p>
+        <h2 id="where-title">Markets we're buying in now.</h2>
+        <p>Don't see your state? Send the address anyway. We often buy outside these markets with a local partner.</p>
+      </div>
+      <div class="markets">
+        <div class="panel map-card reveal">
+          <div id="us-map"><noscript><p>We buy in the states listed below.</p></noscript></div>
+          <div class="map-legend" aria-hidden="true"><span><i></i>Buying now</span><span><i class="off"></i>Ask us</span></div>
+          <p class="state-list" id="state-list"></p>
+        </div>
+        <div class="reveal">
+          <h3>Latest acquisitions</h3>
+          <!-- TODO: assets/property-1.jpg … property-3.jpg + real details -->
+          <ul class="property-list">
+            <li class="card property">
+              <div class="media"><div class="media__ph"><svg class="icon" aria-hidden="true"><use href="#i-camera"/></svg><span>Property 1</span></div>
+                <img src="assets/property-1.jpg" alt="[Describe property 1]" width="400" height="400" loading="lazy"></div>
+              <div class="property__body"><span class="status status--reno">Just acquired</span><p class="property__place">[City, ST]</p><p class="property__meta">[X] bd · [X] ba · $XXX,XXX</p></div>
+            </li>
+            <li class="card property">
+              <div class="media"><div class="media__ph"><svg class="icon" aria-hidden="true"><use href="#i-camera"/></svg><span>Property 2</span></div>
+                <img src="assets/property-2.jpg" alt="[Describe property 2]" width="400" height="400" loading="lazy"></div>
+              <div class="property__body"><span class="status status--reno">Renovating</span><p class="property__place">[City, ST]</p><p class="property__meta">[X] bd · [X] ba · $XXX,XXX</p></div>
+            </li>
+            <li class="card property">
+              <div class="media"><div class="media__ph"><svg class="icon" aria-hidden="true"><use href="#i-camera"/></svg><span>Property 3</span></div>
+                <img src="assets/property-3.jpg" alt="[Describe property 3]" width="400" height="400" loading="lazy"></div>
+              <div class="property__body"><span class="status status--sold">Sold</span><p class="property__place">[City, ST]</p><p class="property__meta">[X] bd · [X] ba · $XXX,XXX</p></div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 9. TEAM ===================================================== -->
+  <!-- TODO: assets/team-1.jpg … team-4.jpg (4:5 portrait), names, roles, regions, bios -->
+  <section class="section" id="team" aria-labelledby="team-title">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow"><svg class="spade" aria-hidden="true"><use href="#i-spade"/></svg>The team</p>
+        <h2 id="team-title">You talk to the people who buy.</h2>
+        <p>No call center. The person who walks your house makes the offer and sees it through to closing.</p>
+      </div>
+      <ul class="grid grid--4" style="list-style:none;padding:0">
+        <li class="team-card reveal">
+          <div class="media"><div class="media__ph"><svg class="icon" aria-hidden="true"><use href="#i-camera"/></svg><span>Team photo 1</span></div>
+            <img src="assets/team-1.jpg" alt="Portrait of [Name]" width="600" height="750" loading="lazy">
+            <div class="team-card__bio" id="bio-1"><strong>[Name]</strong><p>[Short bio: 2–3 sentences. Where they're from, what they handle, how long they've been buying houses.]</p></div></div>
+          <div class="team-card__info"><div><p class="team-card__name">[Name]</p><p class="team-card__role">[Role] · [Region]</p></div>
+            <button class="team-card__toggle" type="button" aria-expanded="false" aria-controls="bio-1">Bio <svg class="icon" aria-hidden="true"><use href="#i-chevron-down"/></svg></button></div>
+        </li>
+        <li class="team-card reveal">
+          <div class="media"><div class="media__ph"><svg class="icon" aria-hidden="true"><use href="#i-camera"/></svg><span>Team photo 2</span></div>
+            <img src="assets/team-2.jpg" alt="Portrait of [Name]" width="600" height="750" loading="lazy">
+            <div class="team-card__bio" id="bio-2"><strong>[Name]</strong><p>[Short bio: 2–3 sentences.]</p></div></div>
+          <div class="team-card__info"><div><p class="team-card__name">[Name]</p><p class="team-card__role">[Role] · [Region]</p></div>
+            <button class="team-card__toggle" type="button" aria-expanded="false" aria-controls="bio-2">Bio <svg class="icon" aria-hidden="true"><use href="#i-chevron-down"/></svg></button></div>
+        </li>
+        <li class="team-card reveal">
+          <div class="media"><div class="media__ph"><svg class="icon" aria-hidden="true"><use href="#i-camera"/></svg><span>Team photo 3</span></div>
+            <img src="assets/team-3.jpg" alt="Portrait of [Name]" width="600" height="750" loading="lazy">
+            <div class="team-card__bio" id="bio-3"><strong>[Name]</strong><p>[Short bio: 2–3 sentences.]</p></div></div>
+          <div class="team-card__info"><div><p class="team-card__name">[Name]</p><p class="team-card__role">[Role] · [Region]</p></div>
+            <button class="team-card__toggle" type="button" aria-expanded="false" aria-controls="bio-3">Bio <svg class="icon" aria-hidden="true"><use href="#i-chevron-down"/></svg></button></div>
+        </li>
+        <li class="team-card reveal">
+          <div class="media"><div class="media__ph"><svg class="icon" aria-hidden="true"><use href="#i-camera"/></svg><span>Team photo 4</span></div>
+            <img src="assets/team-4.jpg" alt="Portrait of [Name]" width="600" height="750" loading="lazy">
+            <div class="team-card__bio" id="bio-4"><strong>[Name]</strong><p>[Short bio: 2–3 sentences.]</p></div></div>
+          <div class="team-card__info"><div><p class="team-card__name">[Name]</p><p class="team-card__role">[Role] · [Region]</p></div>
+            <button class="team-card__toggle" type="button" aria-expanded="false" aria-controls="bio-4">Bio <svg class="icon" aria-hidden="true"><use href="#i-chevron-down"/></svg></button></div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===== 10. PARTNERS ================================================ -->
+  <section class="section section--navy on-navy" id="partners" aria-labelledby="partners-title">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow"><svg class="spade" aria-hidden="true"><use href="#i-spade"/></svg>Agents &amp; wholesalers</p>
+        <h2 id="partners-title">Bring us deals. Get paid at closing.</h2>
+        <p>We close what we sign and we don't renegotiate after inspection. Your fee is on the settlement statement.</p>
+      </div>
+      <div class="partners">
+        <!-- Defaults live in CONFIG.earnings in js/main.js -->
+        <form class="estimator reveal" id="earnings-form" aria-labelledby="earn-title">
+          <h3 id="earn-title">Earnings estimator</h3>
+          <fieldset class="segmented">
+            <legend class="sr-only">I am</legend>
+            <input type="radio" name="role" id="role-agent" value="agent" checked><label for="role-agent">I'm an agent</label>
+            <input type="radio" name="role" id="role-wholesaler" value="wholesaler"><label for="role-wholesaler">I'm a wholesaler</label>
+          </fieldset>
+          <div class="price-field">
+            <label for="earn-value">Average home value <output id="earn-value-out" for="earn-value">$300,000</output></label>
+            <input class="range" type="range" id="earn-value" name="value" min="75000" max="1500000" step="5000" value="300000">
+          </div>
+          <div class="calc-grid">
+            <div class="calc-field"><label for="earn-deals">Deals per year</label>
+              <input id="earn-deals" name="deals" type="number" inputmode="numeric" min="1" max="200" step="1"></div>
+            <div class="calc-field"><label for="earn-pct" id="earn-pct-label">Your commission (% of price)</label>
+              <div class="affix affix--pct"><input id="earn-pct" name="pct" type="number" inputmode="decimal" min="0" max="20" step="0.25"><span class="post">%</span></div></div>
+          </div>
+          <div class="earnings" aria-live="polite">
+            <div><small>Per deal</small><output id="earn-per">$0</output></div>
+            <div><small>Per year</small><output id="earn-year">$0</output></div>
+          </div>
+          <p class="disclaimer"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><span>Estimate for illustration only. Actual fees are agreed in writing on each deal.</span></p>
+        </form>
+
+        <div class="partner-cards reveal">
+          <a class="partner-card" href="agents.html">
+            <h3>For agents <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></h3>
+            <p>Got a listing that won't show well, or a seller who needs speed? Send it over.</p>
+            <ul class="spade-list"><li>Commission paid at closing</li><li>Fast yes or no</li><li>No retrades after the walkthrough</li></ul>
+          </a>
+          <a class="partner-card" href="wholesalers.html">
+            <h3>For wholesalers <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></h3>
+            <p>Send the contract. We'll tell you fast whether we're in, and then we close.</p>
+            <ul class="spade-list"><li>Proof of funds on request</li><li>Decisions in [X] hours</li><li>We close on time</li></ul>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 11. VIDEO TESTIMONIALS ====================================== -->
+  <!-- TODO: assets/testimonial-N.mp4 + assets/testimonial-N.jpg (16:9 poster); update data-name / data-place and the visible text. -->
+  <section class="section" id="reviews" aria-labelledby="reviews-title">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow"><svg class="spade" aria-hidden="true"><use href="#i-spade"/></svg>Seller stories</p>
+        <h2 id="reviews-title">Hear it from the people who sold.</h2>
+        <p>Real sellers, on camera, in their own words.</p>
+      </div>
+      <ul class="grid grid--3" style="list-style:none;padding:0">
+        <li class="reveal"><button class="testimonial" type="button" data-video="assets/testimonial-1.mp4" data-poster="assets/testimonial-1.jpg" data-name="[Seller name]" data-place="[City, ST]">
+          <span class="media media--dark"><span class="media__ph"><svg class="icon" aria-hidden="true"><use href="#i-video"/></svg><span>Testimonial 1</span></span>
+            <img src="assets/testimonial-1.jpg" alt="" width="1280" height="720" loading="lazy"><span class="play" aria-hidden="true"><svg><use href="#i-play"/></svg></span></span>
+          <span class="testimonial__meta"><span class="testimonial__quote">"[Testimonial quote]"</span><span class="testimonial__who" style="display:block"><strong>[Seller name]</strong> · [City, ST]</span></span>
+          <span class="sr-only">Play video</span></button></li>
+        <li class="reveal"><button class="testimonial" type="button" data-video="assets/testimonial-2.mp4" data-poster="assets/testimonial-2.jpg" data-name="[Seller name]" data-place="[City, ST]">
+          <span class="media media--dark"><span class="media__ph"><svg class="icon" aria-hidden="true"><use href="#i-video"/></svg><span>Testimonial 2</span></span>
+            <img src="assets/testimonial-2.jpg" alt="" width="1280" height="720" loading="lazy"><span class="play" aria-hidden="true"><svg><use href="#i-play"/></svg></span></span>
+          <span class="testimonial__meta"><span class="testimonial__quote">"[Testimonial quote]"</span><span class="testimonial__who" style="display:block"><strong>[Seller name]</strong> · [City, ST]</span></span>
+          <span class="sr-only">Play video</span></button></li>
+        <li class="reveal"><button class="testimonial" type="button" data-video="assets/testimonial-3.mp4" data-poster="assets/testimonial-3.jpg" data-name="[Seller name]" data-place="[City, ST]">
+          <span class="media media--dark"><span class="media__ph"><svg class="icon" aria-hidden="true"><use href="#i-video"/></svg><span>Testimonial 3</span></span>
+            <img src="assets/testimonial-3.jpg" alt="" width="1280" height="720" loading="lazy"><span class="play" aria-hidden="true"><svg><use href="#i-play"/></svg></span></span>
+          <span class="testimonial__meta"><span class="testimonial__quote">"[Testimonial quote]"</span><span class="testimonial__who" style="display:block"><strong>[Seller name]</strong> · [City, ST]</span></span>
+          <span class="sr-only">Play video</span></button></li>
+        <li class="reveal"><button class="testimonial" type="button" data-video="assets/testimonial-4.mp4" data-poster="assets/testimonial-4.jpg" data-name="[Seller name]" data-place="[City, ST]">
+          <span class="media media--dark"><span class="media__ph"><svg class="icon" aria-hidden="true"><use href="#i-video"/></svg><span>Testimonial 4</span></span>
+            <img src="assets/testimonial-4.jpg" alt="" width="1280" height="720" loading="lazy"><span class="play" aria-hidden="true"><svg><use href="#i-play"/></svg></span></span>
+          <span class="testimonial__meta"><span class="testimonial__quote">"[Testimonial quote]"</span><span class="testimonial__who" style="display:block"><strong>[Seller name]</strong> · [City, ST]</span></span>
+          <span class="sr-only">Play video</span></button></li>
+        <li class="reveal"><button class="testimonial" type="button" data-video="assets/testimonial-5.mp4" data-poster="assets/testimonial-5.jpg" data-name="[Seller name]" data-place="[City, ST]">
+          <span class="media media--dark"><span class="media__ph"><svg class="icon" aria-hidden="true"><use href="#i-video"/></svg><span>Testimonial 5</span></span>
+            <img src="assets/testimonial-5.jpg" alt="" width="1280" height="720" loading="lazy"><span class="play" aria-hidden="true"><svg><use href="#i-play"/></svg></span></span>
+          <span class="testimonial__meta"><span class="testimonial__quote">"[Testimonial quote]"</span><span class="testimonial__who" style="display:block"><strong>[Seller name]</strong> · [City, ST]</span></span>
+          <span class="sr-only">Play video</span></button></li>
+        <li class="reveal"><button class="testimonial" type="button" data-video="assets/testimonial-6.mp4" data-poster="assets/testimonial-6.jpg" data-name="[Seller name]" data-place="[City, ST]">
+          <span class="media media--dark"><span class="media__ph"><svg class="icon" aria-hidden="true"><use href="#i-video"/></svg><span>Testimonial 6</span></span>
+            <img src="assets/testimonial-6.jpg" alt="" width="1280" height="720" loading="lazy"><span class="play" aria-hidden="true"><svg><use href="#i-play"/></svg></span></span>
+          <span class="testimonial__meta"><span class="testimonial__quote">"[Testimonial quote]"</span><span class="testimonial__who" style="display:block"><strong>[Seller name]</strong> · [City, ST]</span></span>
+          <span class="sr-only">Play video</span></button></li>
+      </ul>
+    </div>
+
+    <dialog class="modal" id="video-modal" aria-labelledby="video-modal-title">
+      <button class="modal__close" type="button" aria-label="Close video"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+      <div class="modal__media">
+        <div class="modal__missing" hidden><svg class="icon" aria-hidden="true"><use href="#i-video"/></svg><p>This video hasn't been added yet.</p></div>
+      </div>
+      <div class="modal__caption"><h2 id="video-modal-title">[Seller name]</h2><p id="video-modal-place">[City, ST]</p></div>
+    </dialog>
+  </section>
+
+  <!-- ===== 12. FAQ ===================================================== -->
+  <!-- TODO: confirm every [X] before launch -->
+  <section class="section section--cream" id="faq" aria-labelledby="faq-title">
+    <div class="container">
+      <div class="section-head section-head--center reveal">
+        <p class="eyebrow"><svg class="spade" aria-hidden="true"><use href="#i-spade"/></svg>FAQ</p>
+        <h2 id="faq-title">Straight answers.</h2>
+      </div>
+      <div class="faq reveal">
+        <div class="faq__item"><h3 class="faq__q"><button class="faq__btn" type="button" aria-expanded="false" aria-controls="faq-1" id="faq-1-btn">How fast can you close?<span class="faq__icon" aria-hidden="true"><svg class="icon"><use href="#i-chevron-down"/></svg></span></button></h3>
+          <div class="faq__a" id="faq-1" role="region" aria-labelledby="faq-1-btn"><div><p>As fast as [X] days when the title is clean. That's usually the title company's limit, not ours. Need more time? Take it. You pick the date, and you can move it if your plans change.</p></div></div></div>
+        <div class="faq__item"><h3 class="faq__q"><button class="faq__btn" type="button" aria-expanded="false" aria-controls="faq-2" id="faq-2-btn">Is it really cash?<span class="faq__icon" aria-hidden="true"><svg class="icon"><use href="#i-chevron-down"/></svg></span></button></h3>
+          <div class="faq__a" id="faq-2" role="region" aria-labelledby="faq-2-btn"><div><p>Yes. There's no bank loan behind our offer, so no lender approval and no appraisal that can sink the deal a week before closing. Ask for proof of funds and we'll send it.</p></div></div></div>
+        <div class="faq__item"><h3 class="faq__q"><button class="faq__btn" type="button" aria-expanded="false" aria-controls="faq-3" id="faq-3-btn">Do I need to make repairs or clean out the house?<span class="faq__icon" aria-hidden="true"><svg class="icon"><use href="#i-chevron-down"/></svg></span></button></h3>
+          <div class="faq__a" id="faq-3" role="region" aria-labelledby="faq-3-btn"><div><p>No. Don't fix, paint or clean anything. Take what you want and leave the rest. The cost of the work is already in our offer, so spending money on it first just costs you twice.</p></div></div></div>
+        <div class="faq__item"><h3 class="faq__q"><button class="faq__btn" type="button" aria-expanded="false" aria-controls="faq-4" id="faq-4-btn">How do you calculate the offer?<span class="faq__icon" aria-hidden="true"><svg class="icon"><use href="#i-chevron-down"/></svg></span></button></h3>
+          <div class="faq__a" id="faq-4" role="region" aria-labelledby="faq-4-btn"><div><p>We start with what the house would sell for fully fixed up, based on recent nearby sales. Then we subtract the repair cost, our holding and resale costs, and our margin. We'll walk you through each number. Nothing about it is a secret.</p></div></div></div>
+        <div class="faq__item"><h3 class="faq__q"><button class="faq__btn" type="button" aria-expanded="false" aria-controls="faq-5" id="faq-5-btn">Are there any fees or commissions?<span class="faq__icon" aria-hidden="true"><svg class="icon"><use href="#i-chevron-down"/></svg></span></button></h3>
+          <div class="faq__a" id="faq-5" role="region" aria-labelledby="faq-5-btn"><div><p>No. We're the buyer, not an agent, so there's no commission. We also pay standard closing costs. Any mortgage or liens are paid off from your proceeds at closing, the same as in any sale.</p></div></div></div>
+        <div class="faq__item"><h3 class="faq__q"><button class="faq__btn" type="button" aria-expanded="false" aria-controls="faq-6" id="faq-6-btn">Who will I actually deal with?<span class="faq__icon" aria-hidden="true"><svg class="icon"><use href="#i-chevron-down"/></svg></span></button></h3>
+          <div class="faq__a" id="faq-6" role="region" aria-labelledby="faq-6-btn"><div><p>One person, start to finish. The same person who walks your house writes the offer and stays with you through closing, with their direct number. No call center and no hand-offs.</p></div></div></div>
+        <div class="faq__item"><h3 class="faq__q"><button class="faq__btn" type="button" aria-expanded="false" aria-controls="faq-7" id="faq-7-btn">What kinds of homes do you buy?<span class="faq__icon" aria-hidden="true"><svg class="icon"><use href="#i-chevron-down"/></svg></span></button></h3>
+          <div class="faq__a" id="faq-7" role="region" aria-labelledby="faq-7-btn"><div><p>Single-family houses, townhomes, condos and small multifamily (2–4 units) [confirm property types]. Any condition: dated, damaged, code violations, foundation issues or full of belongings. Inherited and vacant houses too.</p></div></div></div>
+        <div class="faq__item"><h3 class="faq__q"><button class="faq__btn" type="button" aria-expanded="false" aria-controls="faq-8" id="faq-8-btn">What if I have a mortgage, liens or tenants?<span class="faq__icon" aria-hidden="true"><svg class="icon"><use href="#i-chevron-down"/></svg></span></button></h3>
+          <div class="faq__a" id="faq-8" role="region" aria-labelledby="faq-8-btn"><div><p>That's common, and it's fine. The title company pays off your mortgage and any liens from the sale at closing. Behind on payments or facing a foreclosure date? Tell us early so we can close before it. Tenants can stay. We'll take over the lease or work out a move-out plan with you.</p></div></div></div>
+        <div class="faq__item"><h3 class="faq__q"><button class="faq__btn" type="button" aria-expanded="false" aria-controls="faq-9" id="faq-9-btn">What happens after I submit the form?<span class="faq__icon" aria-hidden="true"><svg class="icon"><use href="#i-chevron-down"/></svg></span></button></h3>
+          <div class="faq__a" id="faq-9" role="region" aria-labelledby="faq-9-btn"><div><p>We call within [X] business hours to ask a few questions about the house. Then we book one walkthrough, and you get a written offer within [X] hours of it. You're under no obligation at any point.</p></div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 13. FINAL CTA / OFFER FORM ================================== -->
+  <section class="section section--navy on-navy" id="offer" aria-labelledby="offer-title">
+    <div class="container offer">
+      <div class="offer__copy reveal">
+        <p class="eyebrow"><svg class="spade" aria-hidden="true"><use href="#i-spade"/></svg>No obligation</p>
+        <h2 id="offer-title">Get your cash offer.</h2>
+        <p class="lead">About a minute to fill out. We'll call with a few questions, then book one walkthrough.</p>
+        <ul class="checklist">
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check-circle"/></svg>A real person calls you back, usually within [X] hours</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check-circle"/></svg>One firm, written offer</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check-circle"/></svg>We pay standard closing costs</li>
+        </ul>
+        <!-- TODO: real phone number -->
+        <p class="call">Rather talk now? Call <a href="tel:+10000000000">(000) 000-0000</a></p>
+      </div>
+
+      <div class="form-card reveal">
+        <form id="offer-form" data-lead-form="seller" action="https://api.web3forms.com/submit" method="POST">
+          <h3>Tell us about the property</h3>
+          <input class="hp" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <div class="form-grid">
+            <div class="field span-2"><label for="o-address">Property address</label>
+              <input id="o-address" name="address" data-label="Property address" autocomplete="street-address" placeholder="Street, city, ZIP" required></div>
+            <div class="field span-2"><label for="o-name">Full name</label>
+              <input id="o-name" name="name" data-label="Name" autocomplete="name" required></div>
+            <div class="field"><label for="o-phone">Phone</label>
+              <input id="o-phone" name="phone" data-label="Phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="(555) 555-5555" required></div>
+            <div class="field"><label for="o-email">Email</label>
+              <input id="o-email" name="email" data-label="Email" type="email" autocomplete="email" required></div>
+            <div class="field"><label for="o-condition">Property condition</label>
+              <select id="o-condition" name="condition" data-label="Condition" required>
+                <option value="">Choose one</option>
+                <option>Move-in ready</option>
+                <option>Needs cosmetic updates</option>
+                <option>Needs major repairs</option>
+                <option>Not livable right now</option>
+                <option>Not sure</option>
+              </select></div>
+            <div class="field"><label for="o-timeline">When do you want to sell?</label>
+              <select id="o-timeline" name="timeline" data-label="Timeline" required>
+                <option value="">Choose one</option>
+                <option>As soon as possible</option>
+                <option>Within 30 days</option>
+                <option>1 to 3 months</option>
+                <option>3+ months</option>
+                <option>Just exploring</option>
+              </select></div>
+            <div class="consent span-2">
+              <input id="o-consent" name="consent" type="checkbox" required>
+              <label for="o-consent">By checking this box, I agree to receive calls and text messages from Ace Home Buyers at the number I provided, including messages sent with automated technology, about my property and offers. Consent is not a condition of purchase. Msg frequency varies. Msg &amp; data rates may apply. Reply STOP to opt out, HELP for help. See our <a href="privacy.html">Privacy Policy</a> and <a href="terms.html">Terms</a>.</label>
+            </div>
+          </div>
+          <div class="form-actions">
+            <button class="btn btn--primary btn--lg btn--block" type="submit">Get my cash offer</button>
+            <p class="note">No obligation. We never sell your information.</p>
+          </div>
+        </form>
+        <div class="form-done" hidden tabindex="-1">
+          <svg class="icon" aria-hidden="true"><use href="#i-check-circle"/></svg>
+          <h3>Got it. Thank you.</h3>
+          <p>We'll call you within [X] business hours. Want to talk sooner? Call <a href="tel:+10000000000">(000) 000-0000</a>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
 
 </main>
+
+<footer class="site-footer on-navy">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <img src="assets/logo-reverse.png" alt="Ace Home Buyers" width="480" height="231" loading="lazy">
+        <p>We buy houses for cash, as-is, on the seller's schedule. One firm offer, no fees, and a closing date you choose.</p>
+        <p class="disclaim">Ace Home Buyers buys homes directly and is not a licensed real estate brokerage.</p>
+      </div>
+      <div>
+        <h2>Sellers</h2>
+        <ul>
+          <li><a href="#offer">Get a cash offer</a></li>
+          <li><a href="#how-it-works">How it works</a></li>
+          <li><a href="#net-sheet">Net sheet calculator</a></li>
+          <li><a href="#reviews">Seller stories</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Partners</h2>
+        <ul>
+          <li><a href="agents.html">For agents</a></li>
+          <li><a href="wholesalers.html">For wholesalers</a></li>
+          <li><a href="agents.html#submit-deal">Submit a deal</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Get in touch</h2>
+        <!-- TODO: real phone, email and hours -->
+        <ul class="footer-contact">
+          <li><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg><a href="tel:+10000000000">(000) 000-0000</a></li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg><a href="mailto:info@acehomebuyers.co">info@acehomebuyers.co</a></li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg><span>Mon–Sat, [8am–8pm] [TZ]<br>Closed Sunday</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; <span data-year>2026</span> Ace Home Buyers. All rights reserved.</p>
+      <ul>
+        <li><a href="privacy.html">Privacy Policy</a></li>
+        <li><a href="terms.html">Terms of Use</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
 
 <script src="js/main.js" defer></script>
 </body>
