@@ -1,4 +1,10 @@
+# TODO (LAUNCH): pre-launch block. At launch, delete the two lines below and uncomment the real rules,
+# and remove the noindex meta tag from every page.
 User-agent: *
-Allow: /
+Disallow: /
 
-Sitemap: https://acehomebuyers.co/sitemap.xml
+# --- real rules for launch ---
+# User-agent: *
+# Allow: /
+#
+# Sitemap: https://acehomebuyers.co/sitemap.xml

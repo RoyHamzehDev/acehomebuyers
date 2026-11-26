@@ -177,6 +177,10 @@ of the same blue, used only for sky-colored text on white (the logo sky fails AA
 ---
 
 ## 5. Before launch checklist
+- [ ] **Unblock search engines** (the site is hidden from Google while it's being built):
+      remove the `<meta name="robots" content="noindex, nofollow">` line (marked `TODO (LAUNCH)`) from
+      index, agents, wholesalers, contact, privacy and terms; then in `robots.txt` delete the
+      `Disallow: /` block and uncomment the real rules. Keep the noindex on `404.html`.
 - [ ] Web3Forms key pasted; one test submission from each form arrives in the inbox
 - [ ] All `[X]`, phone, hours and buy-box placeholders replaced
 - [ ] Real photos/videos in `/assets`; hero `<video>` uncommented if using `hero.mp4`
