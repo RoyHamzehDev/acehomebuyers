@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Contact Ace Home Buyers</title>
-  <meta name="description" content="Questions about selling your house for cash, or a deal to send? Contact the Ace Home Buyers team by form, phone or email.">
+  <meta name="description" content="Questions about selling your New Jersey house for cash, or a deal to send? Contact the Ace Home Buyers team by form, phone or email.">
   <link rel="canonical" href="https://acehomebuyers.co/contact.html">
   <meta name="theme-color" content="#232562">
 
@@ -29,7 +29,7 @@
 
   <!-- Placeholder guard: if an image file isn't in /assets yet, remove the <img> so the styled placeholder shows (never a broken icon). -->
   <script>document.documentElement.classList.add('js');addEventListener('error',function(e){var t=e.target;if(t.tagName==='IMG'&&t.closest&&t.closest('.media'))t.remove();},true);</script>
-  <!-- TODO: confirm phone, hours and areaServed before launch -->
+  <!-- TODO: confirm phone and hours; add streetAddress/addressLocality/postalCode if you have a public office -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -43,7 +43,8 @@
     "email": "info@acehomebuyers.co",
     "telephone": "+1-000-000-0000",
     "priceRange": "$$",
-    "areaServed": ["Texas", "Florida", "Georgia", "North Carolina", "Ohio"],
+    "areaServed": { "@type": "State", "name": "New Jersey" },
+    "address": { "@type": "PostalAddress", "addressRegion": "NJ", "addressCountry": "US" },
     "openingHoursSpecification": [{
       "@type": "OpeningHoursSpecification",
       "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
@@ -144,7 +145,7 @@
         <ul class="checklist">
           <li><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg><span>Call or text <a href="tel:+10000000000">(000) 000-0000</a></span></li>
           <li><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg><span><a href="mailto:info@acehomebuyers.co">info@acehomebuyers.co</a></span></li>
-          <li><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg><span>Mon–Sat, [8am–8pm] [TZ]</span></li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg><span>Mon–Sat, [8am–8pm] ET</span></li>
         </ul>
         <p class="note" style="margin-top:var(--space-4)">Selling a house? The <a href="index.html#offer">cash offer form</a> is the fastest way to get a number.</p>
       </div>
@@ -185,7 +186,7 @@
     <div class="footer-grid">
       <div class="footer-brand">
         <img src="assets/logo-reverse.png" alt="Ace Home Buyers" width="480" height="231" loading="lazy">
-        <p>We buy houses for cash, as-is, on the seller's schedule. One firm offer, no fees, and a closing date you choose.</p>
+        <p>We buy New Jersey houses for cash, as-is, on the seller's schedule. One firm offer, no fees, and a closing date you choose.</p>
         <p class="disclaim">Ace Home Buyers buys homes directly and is not a licensed real estate brokerage.</p>
       </div>
       <div>
@@ -213,7 +214,7 @@
         <ul class="footer-contact">
           <li><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg><a href="tel:+10000000000">(000) 000-0000</a></li>
           <li><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg><a href="mailto:info@acehomebuyers.co">info@acehomebuyers.co</a></li>
-          <li><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg><span>Mon–Sat, [8am–8pm] [TZ]<br>Closed Sunday</span></li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg><span>Mon–Sat, [8am–8pm] ET<br>Closed Sunday</span></li>
         </ul>
       </div>
     </div>

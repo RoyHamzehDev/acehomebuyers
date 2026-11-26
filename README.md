@@ -1,5 +1,7 @@
 # Ace Home Buyers — acehomebuyers.co
 
+New Jersey only. Ace buys houses in NJ and nowhere else; the copy, map, schema and legal pages all say so.
+
 Static marketing site. Plain HTML + one CSS file + one JS file. No framework, no build step.
 Open `index.html` directly in a browser, or deploy the folder as-is to any static host (Render below).
 
@@ -81,14 +83,14 @@ Already generated from your logo (`ace-logo.jpg` is the untouched original):
 
 **Text placeholders.** Search the project for these. Every one is also next to a `TODO` comment.
 - `[X]`: numbers to confirm (days to close, hours to call back, etc.) in FAQ, steps, partner pages
-- `[City, ST]`, `$XXX,XXX`, `[X] bd · [X] ba`: deals, properties, before/after captions
-- `[Name]`, `[Role]`, `[Region]`, `[Short bio…]`: team cards in `index.html`
+- `[Town], NJ`, `$XXX,XXX`, `[X] bd · [X] ba`: deals, properties, before/after captions, testimonials
+- `[Name]`, `[Role]`, `[North / Central / South Jersey]`, `[Short bio…]`: team cards in `index.html`
 - `[Seller name]`, `[Testimonial quote]`: testimonial cards (also the `data-name` / `data-place` attributes)
 - `(000) 000-0000` / `tel:+10000000000`: phone, in header menu, offer section, contact page, footer
-- `Mon–Sat, [8am–8pm] [TZ]`: hours (footer, contact page, and `openingHoursSpecification` in the JSON-LD)
-- Buy box tables on `agents.html` and `wholesalers.html`
-- `[REVIEW WITH ATTORNEY]`, `[Month DD, YYYY]`, `[State]`, `[Mailing address]`: privacy + terms
-- JSON-LD in `index.html` and `contact.html`: `telephone`, `areaServed`, hours
+- `Mon–Sat, [8am–8pm] ET`: hours (footer, contact page, and `openingHoursSpecification` in the JSON-LD)
+- Buy box tables on `agents.html` and `wholesalers.html` ("New Jersey only: [counties you cover]")
+- `[REVIEW WITH ATTORNEY]`, `[Month DD, YYYY]`, `[Mailing address]`: privacy + terms (Terms are governed by NJ law; the privacy page flags the NJ Data Privacy Act for your attorney)
+- JSON-LD in `index.html` and `contact.html`: `telephone`, hours, and a street address/town/ZIP if you have a public office (`areaServed` is already New Jersey)
 
 Header and footer are repeated in each HTML page, so update the phone/hours in all six.
 
@@ -101,17 +103,20 @@ stats: {                       // "What we do" tiles. null shows "XX"
   homes:  { value: null, prefix: '',  suffix: '+' },   // e.g. value: 140
   days:   { value: null, ... },                        // average days to close
   fees:   { value: null, prefix: '$' },                // e.g. 0  → "$0"
-  states: { value: null, ... }
+  counties: { value: null, ... }                       // NJ counties you buy in
 },
-states: ['TX', 'FL', 'GA', 'NC', 'OH'],   // PLACEHOLDER: two-letter codes highlighted on the map
-netSheet: { price: 350000, payoff: 150000, agentPct: 5.5, closingPct: 1.5, prepPct: 1,
+counties: ['Atlantic', 'Bergen', … 'Warren'],          // all 21 NJ counties on by default; delete any you don't buy in
+netSheet: { price: 450000, payoff: 200000, agentPct: 5.5, closingPct: 2, prepPct: 1,
             concessionsPct: 2, carrying: 6000, repairs: 15000, offerPct: 80, ... },
 earnings: { agent: {...}, wholesaler: {...} }          // partner estimator defaults
 ```
 
 Stat numbers render immediately (they never show 0) and count up when scrolled into view
-(instantly for visitors with reduced motion turned on). Also update `areaServed` in the JSON-LD when
-you change `states`.
+(instantly for visitors with reduced motion turned on).
+
+The "Where we buy" map is a tile map of New Jersey's 21 counties (north at the top, the shore on the
+right). Counties in `CONFIG.counties` show navy; the list under the map groups them into North, Central and
+South Jersey. `closingPct` defaults to 2% because NJ sellers pay the realty transfer fee.
 
 Colors, type scale and spacing are CSS custom properties at the top of `css/styles.css`.
 Navy `#232562` and sky `#4ea4dc` were sampled from the logo. `--sky-ink` (`#2672a6`) is a darker shade
@@ -134,6 +139,6 @@ of the same blue, used only for sky-colored text on white (the logo sky fails AA
 - [ ] Web3Forms key pasted; one test submission from each form arrives in the inbox
 - [ ] All `[X]`, phone, hours and buy-box placeholders replaced
 - [ ] Real photos/videos in `/assets`; hero `<video>` uncommented if using `hero.mp4`
-- [ ] `CONFIG.stats` and `CONFIG.states` set to real values (and JSON-LD `areaServed` updated)
+- [ ] `CONFIG.stats` and `CONFIG.counties` set to real values
 - [ ] Privacy + Terms reviewed by an attorney and the red `[REVIEW WITH ATTORNEY]` banners removed
 - [ ] SMS consent wording reviewed with whoever runs your texting platform (A2P 10DLC registration)

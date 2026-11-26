@@ -26,21 +26,23 @@
       homes:  { value: null, prefix: '',  suffix: '+' },  // homes purchased
       days:   { value: null, prefix: '',  suffix: ''  },  // average days to close
       fees:   { value: null, prefix: '$', suffix: ''  },  // fees/commissions charged to sellers
-      states: { value: null, prefix: '',  suffix: ''  }   // states you buy in
+      counties: { value: null, prefix: '', suffix: '' }   // NJ counties you buy in (max 21)
     },
 
-    /* ---- Where we buy ---------------------------------------------------
-       TODO: PLACEHOLDER states — replace with the two-letter codes you
-       actually buy in. The map and the text list both read from this. */
-    states: ['TX', 'FL', 'GA', 'NC', 'OH'],
+    /* ---- Where we buy (New Jersey only) ---------------------------------
+       TODO: all 21 counties are on by default. Delete any you don't buy in;
+       the county map and the list under it both read from this. */
+    counties: ['Atlantic', 'Bergen', 'Burlington', 'Camden', 'Cape May', 'Cumberland', 'Essex',
+               'Gloucester', 'Hudson', 'Hunterdon', 'Mercer', 'Middlesex', 'Monmouth', 'Morris',
+               'Ocean', 'Passaic', 'Salem', 'Somerset', 'Sussex', 'Union', 'Warren'],
 
     /* ---- Net sheet calculator defaults ---------------------------------
-       TODO: sanity-check these against your market. */
+       TODO: sanity-check these against what you see in NJ. */
     netSheet: {
-      price: 350000, priceMin: 75000, priceMax: 1500000, priceStep: 5000,
-      payoff: 150000,          // $ remaining mortgage
+      price: 450000, priceMin: 75000, priceMax: 1500000, priceStep: 5000,
+      payoff: 200000,          // $ remaining mortgage
       agentPct: 5.5,           // % listing + buyer agent commissions
-      closingPct: 1.5,         // % title, escrow, transfer, closing
+      closingPct: 2,           // % NJ realty transfer fee (seller-paid) + attorney, title, closing
       prepPct: 1,              // % prep / staging / photos
       concessionsPct: 2,       // % buyer credits / concessions
       carrying: 6000,          // $ mortgage, taxes, insurance, utilities while listed
@@ -50,8 +52,8 @@
 
     /* ---- Partner earnings estimator defaults --------------------------- */
     earnings: {
-      agent:      { value: 300000, deals: 6, pct: 3, pctLabel: 'Your commission' },
-      wholesaler: { value: 250000, deals: 6, pct: 4, pctLabel: 'Your assignment fee' },
+      agent:      { value: 450000, deals: 6, pct: 2.5, pctLabel: 'Your commission' },
+      wholesaler: { value: 350000, deals: 6, pct: 4,   pctLabel: 'Your assignment fee' },
       valueMin: 75000, valueMax: 1500000, valueStep: 5000
     }
   };
@@ -318,47 +320,61 @@
   }
 
   /* ======================================================================
-     US tile map — highlighted from CONFIG.states
+     New Jersey county tile map — highlighted from CONFIG.counties
+     Tiles sit roughly where each county is: north at the top, shore on the right.
      ====================================================================== */
-  var TILES = [
-    ['AK',0,0],['ME',11,0],
-    ['WI',6,1],['VT',10,1],['NH',11,1],
-    ['WA',1,2],['ID',2,2],['MT',3,2],['ND',4,2],['MN',5,2],['IL',6,2],['MI',7,2],['NY',9,2],['MA',10,2],
-    ['OR',1,3],['NV',2,3],['WY',3,3],['SD',4,3],['IA',5,3],['IN',6,3],['OH',7,3],['PA',8,3],['NJ',9,3],['CT',10,3],['RI',11,3],
-    ['CA',1,4],['UT',2,4],['CO',3,4],['NE',4,4],['MO',5,4],['KY',6,4],['WV',7,4],['VA',8,4],['MD',9,4],['DE',10,4],
-    ['AZ',2,5],['NM',3,5],['KS',4,5],['AR',5,5],['TN',6,5],['NC',7,5],['SC',8,5],['DC',9,5],
-    ['OK',4,6],['LA',5,6],['MS',6,6],['AL',7,6],['GA',8,6],
-    ['HI',0,7],['TX',4,7],['FL',9,7]
+  var NJ_TILES = [
+    ['Sussex',2,0], ['Passaic',3,0], ['Bergen',4,0],
+    ['Warren',1,1], ['Morris',2,1], ['Essex',3,1], ['Hudson',4,1],
+    ['Hunterdon',1,2], ['Somerset',2,2], ['Union',3,2],
+    ['Mercer',2,3], ['Middlesex',3,3],
+    ['Camden',1,4], ['Burlington',2,4], ['Monmouth',3,4],
+    ['Salem',0,5], ['Gloucester',1,5], ['Atlantic',2,5], ['Ocean',3,5],
+    ['Cumberland',1,6], ['Cape May',2,6]
   ];
-  var STATE_NAMES = { AL:'Alabama',AK:'Alaska',AZ:'Arizona',AR:'Arkansas',CA:'California',CO:'Colorado',CT:'Connecticut',DE:'Delaware',DC:'Washington, D.C.',FL:'Florida',GA:'Georgia',HI:'Hawaii',ID:'Idaho',IL:'Illinois',IN:'Indiana',IA:'Iowa',KS:'Kansas',KY:'Kentucky',LA:'Louisiana',ME:'Maine',MD:'Maryland',MA:'Massachusetts',MI:'Michigan',MN:'Minnesota',MS:'Mississippi',MO:'Missouri',MT:'Montana',NE:'Nebraska',NV:'Nevada',NH:'New Hampshire',NJ:'New Jersey',NM:'New Mexico',NY:'New York',NC:'North Carolina',ND:'North Dakota',OH:'Ohio',OK:'Oklahoma',OR:'Oregon',PA:'Pennsylvania',RI:'Rhode Island',SC:'South Carolina',SD:'South Dakota',TN:'Tennessee',TX:'Texas',UT:'Utah',VT:'Vermont',VA:'Virginia',WA:'Washington',WV:'West Virginia',WI:'Wisconsin',WY:'Wyoming' };
+  var NJ_REGIONS = [
+    ['North Jersey', ['Bergen', 'Essex', 'Hudson', 'Morris', 'Passaic', 'Sussex', 'Union', 'Warren']],
+    ['Central Jersey', ['Hunterdon', 'Mercer', 'Middlesex', 'Monmouth', 'Ocean', 'Somerset']],
+    ['South Jersey', ['Atlantic', 'Burlington', 'Camden', 'Cape May', 'Cumberland', 'Gloucester', 'Salem']]
+  ];
 
   function initMap() {
-    var host = $('#us-map');
+    var host = $('#nj-map');
     if (!host) return;
-    var active = CONFIG.states.map(function (s) { return s.toUpperCase(); });
-    var S = 44, G = 4, NS = 'http://www.w3.org/2000/svg';
+    var norm = function (c) { return String(c).toLowerCase().replace(/\s+county$/, '').trim(); };
+    var active = CONFIG.counties.map(norm);
+    var isOn = function (c) { return active.indexOf(norm(c)) > -1; };
+    var W = 100, H = 50, G = 6, NS = 'http://www.w3.org/2000/svg';
     var svg = document.createElementNS(NS, 'svg');
-    svg.setAttribute('viewBox', '0 0 ' + (12 * (S + G)) + ' ' + (8 * (S + G)));
+    svg.setAttribute('viewBox', '0 0 ' + (5 * (W + G) - G) + ' ' + (7 * (H + G) - G));
     svg.setAttribute('class', 'tilemap');
     svg.setAttribute('role', 'img');
-    var names = active.map(function (s) { return STATE_NAMES[s] || s; });
-    svg.setAttribute('aria-label', 'Map of the United States. States where we buy: ' + (names.join(', ') || 'none listed yet') + '.');
-    TILES.forEach(function (t) {
+    var on = NJ_TILES.filter(function (t) { return isOn(t[0]); }).map(function (t) { return t[0]; });
+    svg.setAttribute('aria-label', 'Map of New Jersey counties. ' + (on.length === NJ_TILES.length ? 'We buy in all 21 counties.' : 'We buy in ' + (on.join(', ') || 'none listed yet') + ' county.'));
+    NJ_TILES.forEach(function (t) {
       var g = document.createElementNS(NS, 'g');
-      if (active.indexOf(t[0]) > -1) g.setAttribute('class', 'is-active');
+      if (isOn(t[0])) g.setAttribute('class', 'is-active');
       var r = document.createElementNS(NS, 'rect');
-      r.setAttribute('x', t[1] * (S + G)); r.setAttribute('y', t[2] * (S + G));
-      r.setAttribute('width', S); r.setAttribute('height', S); r.setAttribute('rx', 6);
+      r.setAttribute('x', t[1] * (W + G)); r.setAttribute('y', t[2] * (H + G));
+      r.setAttribute('width', W); r.setAttribute('height', H); r.setAttribute('rx', 8);
       var tx = document.createElementNS(NS, 'text');
-      tx.setAttribute('x', t[1] * (S + G) + S / 2); tx.setAttribute('y', t[2] * (S + G) + S / 2);
+      tx.setAttribute('x', t[1] * (W + G) + W / 2); tx.setAttribute('y', t[2] * (H + G) + H / 2);
       tx.setAttribute('aria-hidden', 'true');
       tx.textContent = t[0];
       g.appendChild(r); g.appendChild(tx); svg.appendChild(g);
     });
     host.innerHTML = '';
     host.appendChild(svg);
-    var list = $('#state-list');
-    if (list) list.innerHTML = '<strong>Buying now:</strong> ' + (names.join(', ') || '—');
+    // No grey tiles → the "Call us" legend item would explain nothing
+    var offKey = $('.map-legend .off');
+    if (offKey && on.length === NJ_TILES.length) offKey.parentNode.hidden = true;
+
+    var list = $('#county-list');
+    if (!list) return;
+    list.innerHTML = NJ_REGIONS.map(function (reg) {
+      var mine = reg[1].filter(isOn);
+      return '<div><h4>' + reg[0] + '</h4><p>' + (mine.length ? mine.join(' · ') : 'Call us') + '</p></div>';
+    }).join('');
   }
 
   /* ======================================================================
