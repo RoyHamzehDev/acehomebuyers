@@ -983,7 +983,12 @@ html:not(.js) .faq__a { grid-template-rows: 1fr; visibility: visible; }
 }
 @media (max-width: 47.99em) { .hero--center::before { background: rgba(23,26,61,.62); } }
 .hero--center .hero__content { max-width: 50rem; margin-inline: auto; text-align: center; }
-.hero--center h1 .accent { display: block; }   /* "Sell your home / for real cash." on two lines, like Nobu */
+.hero--center h1 .accent { display: block; }
+.hero--center h1 {
+  font-family: "Bricolage Grotesque", var(--font-head);
+  font-weight: 800; letter-spacing: -0.022em; line-height: 1.02;
+  font-size: clamp(2.75rem, 1.3rem + 6vw, 6rem);
+}   /* "Sell your home / for real cash." on two lines, like Nobu */
 .hero--center .hero__sub { margin-inline: auto; max-width: 40rem; }
 .hero--center .address-form { margin-inline: auto; }
 .hero--center .hero__actions { justify-content: center; }
