@@ -650,43 +650,53 @@
   <!-- TODO: assets/testimonial-N.mp4 + assets/testimonial-N.jpg (16:9 poster); update data-name / data-place and the visible text. -->
   <section class="section" id="reviews" aria-labelledby="reviews-title">
     <div class="container">
-      <div class="section-head reveal">
+      <div class="section-head section-head--center reveal">
         <p class="eyebrow"><svg class="spade" aria-hidden="true"><use href="#i-spade"/></svg>Seller stories</p>
         <h2 id="reviews-title">[Hundreds of] homeowners, in their own words.</h2>
         <p>These are sellers we bought from, telling you how it went.</p>
       </div>
-      <ul class="grid grid--3" style="list-style:none;padding:0">
-        <li class="reveal"><button class="testimonial" type="button" data-video="assets/testimonial-1.mp4" data-poster="assets/testimonial-1.jpg" data-name="[Seller name]" data-place="[Town], NJ">
+    </div>
+    <!-- Auto-scrolling row of seller videos (same component as Verified closings).
+         data-marquee="clickable": looped copies stay mouse-clickable (they open the same video). -->
+    <div class="marquee marquee--stories reveal" data-marquee="clickable">
+      <ul class="marquee__track" aria-label="Seller video stories">
+        <li><button class="testimonial" type="button" data-video="assets/testimonial-1.mp4" data-poster="assets/testimonial-1.jpg" data-name="[Seller name]" data-place="[Town], NJ">
           <span class="media media--dark"><span class="media__ph"><svg class="icon" aria-hidden="true"><use href="#i-video"/></svg><span>Testimonial 1</span></span>
             <img src="assets/testimonial-1.jpg" alt="" width="1280" height="720" loading="lazy"><span class="play" aria-hidden="true"><svg><use href="#i-play"/></svg></span></span>
           <span class="testimonial__meta"><span class="testimonial__quote">"[Testimonial quote]"</span><span class="testimonial__who" style="display:block"><strong>[Seller name]</strong> · [Town], NJ</span></span>
           <span class="sr-only">Play video</span></button></li>
-        <li class="reveal"><button class="testimonial" type="button" data-video="assets/testimonial-2.mp4" data-poster="assets/testimonial-2.jpg" data-name="[Seller name]" data-place="[Town], NJ">
+        <li><button class="testimonial" type="button" data-video="assets/testimonial-2.mp4" data-poster="assets/testimonial-2.jpg" data-name="[Seller name]" data-place="[Town], NJ">
           <span class="media media--dark"><span class="media__ph"><svg class="icon" aria-hidden="true"><use href="#i-video"/></svg><span>Testimonial 2</span></span>
             <img src="assets/testimonial-2.jpg" alt="" width="1280" height="720" loading="lazy"><span class="play" aria-hidden="true"><svg><use href="#i-play"/></svg></span></span>
           <span class="testimonial__meta"><span class="testimonial__quote">"[Testimonial quote]"</span><span class="testimonial__who" style="display:block"><strong>[Seller name]</strong> · [Town], NJ</span></span>
           <span class="sr-only">Play video</span></button></li>
-        <li class="reveal"><button class="testimonial" type="button" data-video="assets/testimonial-3.mp4" data-poster="assets/testimonial-3.jpg" data-name="[Seller name]" data-place="[Town], NJ">
+        <li><button class="testimonial" type="button" data-video="assets/testimonial-3.mp4" data-poster="assets/testimonial-3.jpg" data-name="[Seller name]" data-place="[Town], NJ">
           <span class="media media--dark"><span class="media__ph"><svg class="icon" aria-hidden="true"><use href="#i-video"/></svg><span>Testimonial 3</span></span>
             <img src="assets/testimonial-3.jpg" alt="" width="1280" height="720" loading="lazy"><span class="play" aria-hidden="true"><svg><use href="#i-play"/></svg></span></span>
           <span class="testimonial__meta"><span class="testimonial__quote">"[Testimonial quote]"</span><span class="testimonial__who" style="display:block"><strong>[Seller name]</strong> · [Town], NJ</span></span>
           <span class="sr-only">Play video</span></button></li>
-        <li class="reveal"><button class="testimonial" type="button" data-video="assets/testimonial-4.mp4" data-poster="assets/testimonial-4.jpg" data-name="[Seller name]" data-place="[Town], NJ">
+        <li><button class="testimonial" type="button" data-video="assets/testimonial-4.mp4" data-poster="assets/testimonial-4.jpg" data-name="[Seller name]" data-place="[Town], NJ">
           <span class="media media--dark"><span class="media__ph"><svg class="icon" aria-hidden="true"><use href="#i-video"/></svg><span>Testimonial 4</span></span>
             <img src="assets/testimonial-4.jpg" alt="" width="1280" height="720" loading="lazy"><span class="play" aria-hidden="true"><svg><use href="#i-play"/></svg></span></span>
           <span class="testimonial__meta"><span class="testimonial__quote">"[Testimonial quote]"</span><span class="testimonial__who" style="display:block"><strong>[Seller name]</strong> · [Town], NJ</span></span>
           <span class="sr-only">Play video</span></button></li>
-        <li class="reveal"><button class="testimonial" type="button" data-video="assets/testimonial-5.mp4" data-poster="assets/testimonial-5.jpg" data-name="[Seller name]" data-place="[Town], NJ">
+        <li><button class="testimonial" type="button" data-video="assets/testimonial-5.mp4" data-poster="assets/testimonial-5.jpg" data-name="[Seller name]" data-place="[Town], NJ">
           <span class="media media--dark"><span class="media__ph"><svg class="icon" aria-hidden="true"><use href="#i-video"/></svg><span>Testimonial 5</span></span>
             <img src="assets/testimonial-5.jpg" alt="" width="1280" height="720" loading="lazy"><span class="play" aria-hidden="true"><svg><use href="#i-play"/></svg></span></span>
           <span class="testimonial__meta"><span class="testimonial__quote">"[Testimonial quote]"</span><span class="testimonial__who" style="display:block"><strong>[Seller name]</strong> · [Town], NJ</span></span>
           <span class="sr-only">Play video</span></button></li>
-        <li class="reveal"><button class="testimonial" type="button" data-video="assets/testimonial-6.mp4" data-poster="assets/testimonial-6.jpg" data-name="[Seller name]" data-place="[Town], NJ">
+        <li><button class="testimonial" type="button" data-video="assets/testimonial-6.mp4" data-poster="assets/testimonial-6.jpg" data-name="[Seller name]" data-place="[Town], NJ">
           <span class="media media--dark"><span class="media__ph"><svg class="icon" aria-hidden="true"><use href="#i-video"/></svg><span>Testimonial 6</span></span>
             <img src="assets/testimonial-6.jpg" alt="" width="1280" height="720" loading="lazy"><span class="play" aria-hidden="true"><svg><use href="#i-play"/></svg></span></span>
           <span class="testimonial__meta"><span class="testimonial__quote">"[Testimonial quote]"</span><span class="testimonial__who" style="display:block"><strong>[Seller name]</strong> · [Town], NJ</span></span>
           <span class="sr-only">Play video</span></button></li>
       </ul>
+    </div>
+    <div class="container marquee__controls">
+      <button class="marquee__toggle" type="button" aria-pressed="false" hidden>
+        <svg class="icon icon-pause" aria-hidden="true"><use href="#i-pause"/></svg><svg class="icon icon-play" aria-hidden="true"><use href="#i-play"/></svg><span>Pause</span>
+      </button>
+      <a class="btn btn--navy" href="#offer">Get my cash offer</a>
     </div>
 
     <dialog class="modal" id="video-modal" aria-labelledby="video-modal-title">

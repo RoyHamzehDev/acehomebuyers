@@ -251,7 +251,8 @@
       $$(':scope > li', track).forEach(function (li) {
         var c = li.cloneNode(true);
         c.setAttribute('aria-hidden', 'true');
-        c.setAttribute('inert', '');
+        // clickable rows (seller videos) keep copies mouse-clickable; others are fully inert
+        if (box.getAttribute('data-marquee') !== 'clickable') c.setAttribute('inert', '');
         $$('a, button, [tabindex]', c).forEach(function (el) { el.setAttribute('tabindex', '-1'); });
         track.appendChild(c);
       });

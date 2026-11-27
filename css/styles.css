@@ -369,6 +369,7 @@ body.menu-open { overflow: hidden; }
   content: ""; position: absolute; left: 0; top: .45em; width: .75rem; height: .75rem; background: var(--sky);
   -webkit-mask: var(--spade-mask) center / contain no-repeat; mask: var(--spade-mask) center / contain no-repeat;
 }
+:root { --emblem-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%2092%22%3E%3Cpath%20fill-rule%3D%22evenodd%22%20d%3D%22M6%2044L50%206L94%2044H86V84H14V44ZM22%2011H30V23.3L22%2030.2ZM2%2087H98V90H2ZM50%2046.93C45.46%2053.25%2036.23%2058.43%2036.23%2065.88A7.13%207.13%200%200%200%2048.54%2070.74L46.44%2080.14H53.56L51.46%2070.74A7.13%207.13%200%200%200%2063.77%2065.88C63.77%2058.43%2054.54%2053.25%2050%2046.93Z%22%2F%3E%3C%2Fsvg%3E"); }
 :root { --spade-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1.5C9.2 5.4 3.5 8.6 3.5 13.2a4.4 4.4 0 0 0 7.6 3L9.8 22h4.4l-1.3-5.8a4.4 4.4 0 0 0 7.6-3c0-4.6-5.7-7.8-8.5-11.7z'/%3E%3C/svg%3E"); }
 
 /* ---------- 3. Recent deals -------------------------------------------- */
@@ -783,8 +784,9 @@ html:not(.js) .faq__a { grid-template-rows: 1fr; visibility: visible; }
 .page-hero h1 { color: var(--white); font-size: clamp(2rem, 1.5rem + 2.6vw, 3.5rem); max-width: 48rem; }
 .page-hero .hero__actions { margin-top: var(--space-4); }
 .page-hero::after {
-  content: ""; position: absolute; z-index: -1; right: -3rem; bottom: -5rem; width: 20rem; height: 20rem; opacity: .07; pointer-events: none; background: var(--sky);
-  -webkit-mask: var(--spade-mask) center / contain no-repeat; mask: var(--spade-mask) center / contain no-repeat;
+  content: ""; position: absolute; z-index: -1; right: -3rem; bottom: -3.5rem; width: clamp(16rem, 34vw, 28rem); aspect-ratio: 100 / 92;
+  opacity: .08; pointer-events: none; background: var(--white); transform: rotate(-6deg);
+  -webkit-mask: var(--emblem-mask) center / contain no-repeat; mask: var(--emblem-mask) center / contain no-repeat;
 }
 .features { list-style: none; padding: 0; display: grid; gap: var(--space-2); }
 @media (min-width: 48em) { .features { grid-template-columns: repeat(2, 1fr); gap: var(--space-3); } }
@@ -1023,6 +1025,26 @@ html:not(.js) .faq__a { grid-template-rows: 1fr; visibility: visible; }
   .footer-grid { grid-template-columns: 1fr 1fr; gap: var(--space-4) var(--space-3); }
   .footer-brand, .footer-grid > div:last-child { grid-column: 1 / -1; }
 }
+
+/* ---------- Ace emblem watermark (house + spade from the logo) -----------
+   Large and faint in a corner of each section, alternating sides, always the
+   inverse of the background: navy on light sections, white on navy ones. */
+.section, .site-footer { position: relative; overflow: clip; }
+.section > :not(dialog), .site-footer > * { position: relative; z-index: 1; }
+.section::after, .site-footer::after {
+  content: ""; position: absolute; z-index: 0; pointer-events: none;
+  width: clamp(14rem, 30vw, 28rem); aspect-ratio: 100 / 92;
+  right: -3.5rem; bottom: -2.5rem; transform: rotate(-6deg);
+  background: var(--navy); opacity: .045;
+  -webkit-mask: var(--emblem-mask) center / contain no-repeat; mask: var(--emblem-mask) center / contain no-repeat;
+}
+main > .section:nth-of-type(even)::after { right: auto; left: -3.5rem; transform: rotate(6deg); }
+.section--navy::after { background: var(--white); opacity: .06; }
+.site-footer::after { width: clamp(12rem, 22vw, 20rem); bottom: -2rem; opacity: .04; }
+@media (max-width: 47.99em) { .section::after { width: 13rem; right: -3rem; bottom: -2rem; } main > .section:nth-of-type(even)::after { left: -3rem; } }
+
+/* Seller stories row: wider cards for 16:9 video */
+.marquee--stories .marquee__track > li { width: min(84vw, 24rem); }
 
 /* ---------- 9. Scroll reveal (subtle, opt-in by JS) --------------------- */
 .js .reveal { opacity: 0; transform: translateY(16px); transition: opacity .6s var(--ease), transform .6s var(--ease); }
