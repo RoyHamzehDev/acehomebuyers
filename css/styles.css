@@ -931,6 +931,50 @@ html:not(.js) .faq__a { grid-template-rows: 1fr; visibility: visible; }
 .promise p { color: var(--ink-muted); }
 .story { margin-top: var(--space-5); max-width: 44rem; }
 
+/* ---------- Verified closings: auto-scrolling row (Nobu style) --------- */
+.marquee { position: relative; overflow-x: auto; scrollbar-width: none; padding-block: var(--space-1) var(--space-3);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+          mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent); }
+.marquee::-webkit-scrollbar { display: none; }
+.marquee__track { list-style: none; margin: 0; padding: 0 var(--gutter); display: flex; width: max-content; }
+.marquee__track > li { flex: none; width: min(80vw, 21rem); margin-right: var(--space-3); }
+.marquee.is-running { overflow: hidden; }
+.marquee.is-running .marquee__track { padding: 0; animation: marquee var(--marquee-duration, 60s) linear infinite; }
+.marquee.is-running:hover .marquee__track,
+.marquee.is-running:focus-within .marquee__track,
+.marquee.is-paused .marquee__track { animation-play-state: paused; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .marquee.is-running .marquee__track { animation: none; } }
+.marquee__controls { margin-top: var(--space-3); display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: var(--space-2) var(--space-3); }
+.marquee__toggle { display: inline-flex; align-items: center; gap: .375rem; min-height: 2.75rem; padding: 0 1rem; border-radius: var(--radius-pill); border: 1px solid var(--line-strong); color: var(--navy); font-size: var(--step--1); font-weight: 600; background: var(--white); }
+.marquee__toggle[hidden] { display: none; }
+.marquee__toggle:hover { border-color: var(--navy); }
+.marquee__toggle .icon { width: 1rem; height: 1rem; }
+.marquee__toggle .icon-play { display: none; fill: currentColor; stroke: none; }
+.marquee__toggle[aria-pressed="true"] .icon-pause { display: none; }
+.marquee__toggle[aria-pressed="true"] .icon-play { display: block; }
+
+/* ---------- What we do: stat band + drawn underline -------------------- */
+.section-head--center .about__art { display: block; width: 100%; max-width: 15rem; height: auto; margin: 0 auto var(--space-3); }
+.draw-underline { position: relative; display: inline-block; }
+.draw-underline::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -.06em; height: 4px; border-radius: 2px; background: var(--sky);
+  transform: scaleX(0); transform-origin: left; transition: transform .9s var(--ease) .35s;
+}
+.is-visible .draw-underline::after, html:not(.js) .draw-underline::after { transform: scaleX(1); }
+@media (prefers-reduced-motion: reduce) { .draw-underline::after { transform: scaleX(1); } }
+.statband {
+  list-style: none; padding: 0; margin: 0 auto; max-width: 56rem;
+  display: grid; gap: 1px; background: var(--line); border: 1px solid var(--line);
+  border-radius: calc(var(--radius) * 1.5); overflow: hidden; box-shadow: var(--shadow-sm);
+}
+@media (min-width: 36em) { .statband { grid-template-columns: repeat(3, 1fr); } }
+.statband li { background: var(--cream); padding: var(--space-4) var(--space-3); text-align: center; }
+.statband .stat__value { color: var(--sky-ink); font-size: clamp(2.25rem, 1.8rem + 2vw, 3.25rem); }
+.statband .stat__label { margin-top: var(--space-1); }
+.subsection { margin-top: var(--space-7); }
+.subsection .section-head h3 { font-size: var(--step-4); }
+
 /* ---------- 9. Scroll reveal (subtle, opt-in by JS) --------------------- */
 .js .reveal { opacity: 0; transform: translateY(16px); transition: opacity .6s var(--ease), transform .6s var(--ease); }
 .js .reveal.is-visible { opacity: 1; transform: none; }

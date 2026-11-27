@@ -249,7 +249,6 @@ const svg = (w, h, body, title) => {
 function dealScene(builder, { x, s = 1, extras = '', wall, door } = {}) {
   const W = 600, H = 400, g = 330;
   let b = flat(0, 0, W, H, C.sky);
-  b += `<circle class="n" cx="248" cy="58" r="24" fill="#ffffff"/>`;            // sun upper left = the light source for all shading
   b += tree(60, g, 34) + tree(560, g, 28, C.treeB);
   b += flat(0, g, W, H - g, C.ground) + flat(0, g + 30, W, 22, C.walk) + line(0, g + 30, W, g + 30, 0.25) + line(0, g + 52, W, g + 52, 0.25);
   b += flat(0, g + 52, W, H - g - 52, C.street);

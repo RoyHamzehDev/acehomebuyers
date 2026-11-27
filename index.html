@@ -72,6 +72,7 @@
   <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
   <symbol id="i-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.8 2.8L16.5 9.5"/></symbol>
   <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8h3l1.5-2h7L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.5"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 5.5v13M15 5.5v13"/></symbol>
   <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5L8 5.5z"/></symbol>
   <symbol id="i-video" viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10.5l5-3v9l-5-3"/></symbol>
   <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h3.5l1.5 4.5-2 1.5a11 11 0 0 0 6 6l1.5-2 4.5 1.5V19a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1z"/></symbol>
@@ -174,15 +175,18 @@
 
   <!-- ===== 3. RECENT DEALS ============================================= -->
   <!-- TODO: replace each card with a real closing: photo (assets/deal-N.jpg), town, price, status. -->
-  <section class="section" id="deals" aria-labelledby="deals-title">
+  <section class="section section--cream" id="deals" aria-labelledby="deals-title">
     <div class="container">
-      <div class="section-head reveal">
+      <div class="section-head section-head--center reveal">
         <p class="eyebrow"><svg class="spade" aria-hidden="true"><use href="#i-spade"/></svg>Verified closings</p>
         <h2 id="deals-title">Don't take our word for it.</h2>
         <p>Sellers we bought from, and the agents who list our finished flips.</p>
       </div>
-
-      <ul class="deals reveal" tabindex="0" aria-label="Recent deals (scrolls sideways on small screens)">
+    </div>
+    <!-- Auto-scrolling row (Nobu style). JS duplicates the cards for a seamless loop;
+         pauses on hover/focus or with the button; static swipeable row for reduced motion / no JS. -->
+    <div class="marquee reveal" data-marquee>
+      <ul class="marquee__track" aria-label="Recent closings">
         <li><article class="card deal">
           <div class="media"><span class="status status--sold">Sold</span>
             <img class="media__illo" src="assets/illustrations/house-colonial.svg" alt="" width="600" height="400" loading="lazy" draggable="false">
@@ -244,42 +248,37 @@
           </div>
         </article></li>
       </ul>
-      <p class="swipe-hint" aria-hidden="true">Swipe for more <svg class="icon"><use href="#i-arrow-right"/></svg></p>
+    </div>
+    <div class="container marquee__controls">
+      <button class="marquee__toggle" type="button" aria-pressed="false" hidden>
+        <svg class="icon icon-pause" aria-hidden="true"><use href="#i-pause"/></svg><svg class="icon icon-play" aria-hidden="true"><use href="#i-play"/></svg><span>Pause</span>
+      </button>
+      <a class="btn btn--navy" href="#offer">Get my cash offer</a>
     </div>
   </section>
 
-  <!-- ===== 4. WHAT WE DO + STATS ======================================= -->
-  <section class="section section--cream" id="sellers" aria-labelledby="about-title">
-    <div class="container about">
-      <div class="about__copy reveal">
-        <p class="eyebrow"><svg class="spade" aria-hidden="true"><use href="#i-spade"/></svg>What we do</p>
-        <h2 id="about-title">Selling your home, handled.</h2>
-        <p class="lead">We handle the entire process for you: comps, paperwork, repairs, and closing.</p>
-        <p>You skip the listing, the showings, and the long wait on a buyer's mortgage. Our operators carry the load.</p>
-        <a class="btn btn--navy" href="#offer">Get my cash offer <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
-      </div>
-      <!-- TODO: real numbers go in CONFIG.stats in js/main.js. Until then each tile shows "XX". -->
-      <div class="about__side reveal">
-      <img class="about__art" src="assets/illustrations/what-we-do.svg" alt="" width="360" height="240" loading="lazy">
-      <ul class="stats" aria-label="Ace Home Buyers by the numbers">
-        <li class="stat"><svg class="icon" aria-hidden="true"><use href="#i-home"/></svg><span class="stat__value" data-stat="homes">XX</span><span class="stat__label">homes purchased</span></li>
-        <li class="stat"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg><span class="stat__value" data-stat="days">XX</span><span class="stat__label">average days to close</span></li>
-        <li class="stat"><svg class="icon" aria-hidden="true"><use href="#i-percent"/></svg><span class="stat__value" data-stat="fees">XX</span><span class="stat__label">in fees or commissions</span></li>
-        <li class="stat"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg><span class="stat__value" data-stat="counties">XX</span><span class="stat__label">New Jersey counties we buy in</span></li>
-      </ul>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== 5. BEFORE / AFTER =========================================== -->
-  <section class="section" id="before-after" aria-labelledby="ba-title">
+  <!-- ===== 4. WHAT WE DO + STATS + BEFORE/AFTER (one section, Nobu flow) === -->
+  <section class="section" id="sellers" aria-labelledby="about-title">
     <div class="container">
-      <div class="section-head reveal">
-        <p class="eyebrow"><svg class="spade" aria-hidden="true"><use href="#i-spade"/></svg>Before &amp; after</p>
-        <h2 id="ba-title">We buy houses in rough shape and bring them back to life.</h2>
-        <p>We're fix-and-flippers. The houses other buyers pass on become homes that families love again. Drag to see the transformation.</p>
+      <div class="section-head section-head--center reveal">
+        <img class="about__art" src="assets/illustrations/what-we-do.svg" alt="" width="360" height="240" loading="lazy">
+        <p class="eyebrow"><svg class="spade" aria-hidden="true"><use href="#i-spade"/></svg>What we do</p>
+        <h2 id="about-title">Selling your home, <span class="draw-underline">handled</span>.</h2>
+        <p>We handle the entire process for you: comps, paperwork, repairs, and closing. You skip the listing, the showings, and the long wait on a buyer's mortgage. Our operators carry the load.</p>
       </div>
-      <div class="grid grid--2">
+      <!-- TODO: real numbers go in CONFIG.stats in js/main.js. Until then the number shows "XX". -->
+      <ul class="statband reveal" aria-label="Ace Home Buyers by the numbers">
+        <li><span class="stat__value" data-stat="homes">XX+</span><span class="stat__label">homes purchased</span></li>
+        <li><span class="stat__value" data-stat="days">XX days</span><span class="stat__label">average time to close</span></li>
+        <li><span class="stat__value" data-stat="fees">$0</span><span class="stat__label">in fees or commissions</span></li>
+      </ul>
+
+      <div class="subsection" id="before-after">
+        <div class="section-head section-head--center reveal">
+          <h3 id="ba-title">We buy houses in rough shape and bring them back to life.</h3>
+          <p>We're fix-and-flippers. The houses other buyers pass on become homes that families love again. Drag to see the transformation.</p>
+        </div>
+        <div class="grid grid--2">
         <!-- TODO: assets/before-1.jpg + assets/after-1.jpg (same framing, 4:3) -->
         <figure class="reveal">
           <div class="compare">
@@ -308,6 +307,8 @@
           </div>
           <figcaption class="compare-title">Worn-out bathroom → Clean, spa-like refresh</figcaption>
         </figure>
+        </div>
+        <div class="section-foot section-foot--center"><a class="btn btn--navy" href="#offer">Get my cash offer <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></div>
       </div>
     </div>
   </section>
@@ -396,7 +397,7 @@
   <!-- ===== 7. HOW IT WORKS ============================================= -->
   <section class="section" id="how-it-works" aria-labelledby="how-title">
     <div class="container">
-      <div class="section-head reveal">
+      <div class="section-head section-head--center reveal">
         <p class="eyebrow"><svg class="spade" aria-hidden="true"><use href="#i-spade"/></svg>How it works</p>
         <h2 id="how-title">Four steps, start to finish.</h2>
       </div>

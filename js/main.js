@@ -23,9 +23,8 @@
        Numbers count up when scrolled into view (instantly with reduced motion). */
     stats: {
       homes:  { value: null, prefix: '',  suffix: '+' },  // homes purchased
-      days:   { value: null, prefix: '',  suffix: ''  },  // average days to close
-      fees:   { value: null, prefix: '$', suffix: ''  },  // fees/commissions charged to sellers
-      counties: { value: null, prefix: '', suffix: '' }   // NJ counties you buy in (max 21)
+      days:   { value: null, prefix: '',  suffix: ' days' },  // average time to close
+      fees:   { value: 0,    prefix: '$', suffix: ''  },  // fees/commissions charged to sellers ($0)
     },
 
     /* ---- Where we buy (New Jersey only) ---------------------------------
@@ -217,6 +216,38 @@
     else window.addEventListener('load', whenIdle);
   }
 
+  /* ---------- Verified closings marquee ---------------------------------
+     Duplicates the cards once (hidden from assistive tech) so the row loops
+     seamlessly. Pauses on hover/focus or with the visible Pause button.
+     Reduced motion / no JS: a normal swipeable row. */
+  function initMarquee() {
+    $$('[data-marquee]').forEach(function (box) {
+      var track = $('.marquee__track', box);
+      var toggle = box.parentNode.querySelector('.marquee__toggle');
+      if (!track || reduceMotion) return;
+      $$(':scope > li', track).forEach(function (li) {
+        var c = li.cloneNode(true);
+        c.setAttribute('aria-hidden', 'true');
+        c.setAttribute('inert', '');
+        $$('a, button, [tabindex]', c).forEach(function (el) { el.setAttribute('tabindex', '-1'); });
+        track.appendChild(c);
+      });
+      var setSpeed = function () { box.style.setProperty('--marquee-duration', Math.max(30, (track.scrollWidth / 2) / 40) + 's'); };
+      setSpeed();
+      window.addEventListener('resize', setSpeed, { passive: true });
+      box.classList.add('is-running');
+      if (toggle) {
+        toggle.hidden = false;
+        toggle.addEventListener('click', function () {
+          var paused = toggle.getAttribute('aria-pressed') !== 'true';
+          toggle.setAttribute('aria-pressed', String(paused));
+          box.classList.toggle('is-paused', paused);
+          toggle.querySelector('span').textContent = paused ? 'Play' : 'Pause';
+        });
+      }
+    });
+  }
+
   function initYear() { $$('[data-year]').forEach(function (el) { el.textContent = new Date().getFullYear(); }); }
 
   /* ======================================================================
@@ -228,7 +259,8 @@
     if (!els.length) return;
     els.forEach(function (el) {
       var s = CONFIG.stats[el.getAttribute('data-stat')];
-      if (!s || s.value === null || s.value === undefined) { el.textContent = 'XX'; return; }
+      if (!s) return;
+      if (s.value === null || s.value === undefined) { el.textContent = s.prefix + 'XX' + s.suffix; return; }
       el.textContent = s.prefix + s.value.toLocaleString('en-US') + s.suffix;
       el.setAttribute('data-ready', '1');
     });
@@ -753,6 +785,7 @@
   initAddressJump();
   initYear();
   initHeroVideo();
+  initMarquee();
   initStats();
   initCompare();
   initNetSheet();
