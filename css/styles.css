@@ -107,7 +107,7 @@ h3 { font-size: var(--step-2); line-height: 1.25; }
 strong { font-weight: 600; }
 
 :focus-visible { outline: none; box-shadow: var(--focus); border-radius: 4px; }
-.on-navy :focus-visible, .site-footer :focus-visible { --focus: 0 0 0 3px var(--navy), 0 0 0 5px var(--sky); }
+.on-navy :focus-visible { --focus: 0 0 0 3px var(--navy), 0 0 0 5px var(--sky); }
 
 .sr-only {
   position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
@@ -754,9 +754,9 @@ html:not(.js) .faq__a { grid-template-rows: 1fr; visibility: visible; }
 .form-done p { color: var(--ink-muted); }
 
 /* ---------- Footer ----------------------------------------------------- */
-.site-footer { background: var(--navy-900); color: var(--on-navy-muted); padding-block: var(--space-6) var(--space-4); font-size: var(--step--1); }
-.site-footer a { color: var(--white); text-decoration: none; }
-.site-footer a:hover { color: var(--sky); text-decoration: underline; }
+.site-footer { background: var(--white); color: var(--ink-muted); border-top: 1px solid var(--line); padding-block: var(--space-6) var(--space-4); font-size: var(--step--1); }
+.site-footer a { color: var(--navy); text-decoration: none; }
+.site-footer a:hover { color: var(--sky-ink); text-decoration: underline; }
 .footer-grid { display: grid; gap: var(--space-4); }
 @media (min-width: 48em) { .footer-grid { grid-template-columns: repeat(3, 1fr); } .footer-brand { grid-column: 1 / -1; } }
 @media (min-width: 48em) { .footer-grid { grid-template-columns: repeat(4, 1fr); } }
@@ -764,11 +764,11 @@ html:not(.js) .faq__a { grid-template-rows: 1fr; visibility: visible; }
 .footer-brand img { width: 12.5rem; height: auto; margin-bottom: var(--space-3); }
 .footer-brand p + p { margin-top: var(--space-2); }
 .footer-brand .disclaim { font-size: .8125rem; border-left: 2px solid var(--sky); padding-left: var(--space-2); max-width: 26rem; }
-.site-footer h2 { font-family: var(--font-body); font-size: .8125rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--sky); margin-bottom: var(--space-2); }
+.site-footer h2 { font-family: var(--font-body); font-size: .8125rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--sky-ink); margin-bottom: var(--space-2); }
 .site-footer ul { list-style: none; padding: 0; display: grid; gap: .75rem; }
 .footer-contact li { display: flex; gap: var(--space-1); align-items: flex-start; }
-.footer-contact .icon { width: 1.125rem; height: 1.125rem; color: var(--sky); margin-top: .1875rem; }
-.footer-bottom { margin-top: var(--space-5); padding-top: var(--space-3); border-top: 1px solid rgba(255,255,255,.12); display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-2); font-size: .8125rem; }
+.footer-contact .icon { width: 1.125rem; height: 1.125rem; color: var(--sky-ink); margin-top: .1875rem; }
+.footer-bottom { margin-top: var(--space-5); padding-top: var(--space-3); border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-2); font-size: .8125rem; }
 .footer-bottom ul { display: flex; flex-wrap: wrap; gap: var(--space-3); }
 
 /* ---------- Sub-pages -------------------------------------------------- */
@@ -994,6 +994,29 @@ html:not(.js) .faq__a { grid-template-rows: 1fr; visibility: visible; }
 .hero--center .hero__actions { justify-content: center; }
 .hero--center .hero__trust { margin-inline: auto; justify-content: center; }
 @media (max-width: 47.99em) { .hero--center .hero__trust { text-align: left; } }
+
+/* ---------- Team cards: 2 per row on phones ---------------------------- */
+@media (max-width: 47.99em) {
+  #team .grid--4, .people { grid-template-columns: repeat(2, 1fr); gap: var(--space-2); }
+  .team-card__info { flex-direction: column; gap: .375rem; margin-top: var(--space-1); }
+  .team-card__name { font-size: var(--step-1); }
+  .team-card__role { font-size: .75rem; line-height: 1.4; }
+  .team-card__toggle { min-height: 2.25rem; padding: 0 .75rem; font-size: .8125rem; }
+  .team-card__bio { padding: var(--space-2); font-size: .75rem; overflow-y: auto; justify-content: flex-start; }
+  .join-card { min-height: 0; padding: var(--space-2); gap: var(--space-2); }
+  .join-card__mark { width: 2.5rem; height: 2.5rem; }
+  .join-card__text strong { font-size: var(--step-1); }
+  .join-card__text span { font-size: .8125rem; }
+  .person__body { padding: var(--space-1) var(--space-2) var(--space-2); }
+  .person__name { font-size: var(--step-1); }
+  .person__role { font-size: .75rem; }
+  .person__bio { font-size: .75rem; }
+}
+/* Footer on phones: link groups two-up instead of one long column */
+@media (max-width: 47.99em) {
+  .footer-grid { grid-template-columns: 1fr 1fr; gap: var(--space-4) var(--space-3); }
+  .footer-brand, .footer-grid > div:last-child { grid-column: 1 / -1; }
+}
 
 /* ---------- 9. Scroll reveal (subtle, opt-in by JS) --------------------- */
 .js .reveal { opacity: 0; transform: translateY(16px); transition: opacity .6s var(--ease), transform .6s var(--ease); }

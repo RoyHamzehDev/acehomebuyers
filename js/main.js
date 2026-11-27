@@ -158,17 +158,20 @@
       if (t) {
         renderAllSections();
         var aim = function () { requestAnimationFrame(function () { requestAnimationFrame(function () { t.scrollIntoView(); }); }); };
-        if (document.fonts && document.fonts.ready) document.fonts.ready.then(aim, aim); else aim();
-        // Late-loading fonts (e.g. the hero headline font) can nudge the layout after that first aim.
-        // Re-aim once they finish, unless the visitor has already scrolled somewhere else.
+        // Aim right away (don't wait on a slow font server), then re-aim whenever fonts or the
+        // page finish loading and nudge the layout, unless the visitor has already scrolled.
         var userMoved = false, markMoved = function () { userMoved = true; };
-        ['wheel', 'touchstart', 'keydown'].forEach(function (ev) { window.addEventListener(ev, markMoved, { once: true, passive: true }); });
+        ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(function (ev) { window.addEventListener(ev, markMoved, { once: true, passive: true }); });
         var reaim = function () {
           if (userMoved) return;
           var pad = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
           if (Math.abs(t.getBoundingClientRect().top - pad) > 8) aim();
         };
-        if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', reaim);
+        aim();
+        if (document.fonts) {
+          if (document.fonts.ready) document.fonts.ready.then(reaim, reaim);
+          if (document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', reaim);
+        }
         window.addEventListener('load', function () { setTimeout(reaim, 300); });
       }
     }
