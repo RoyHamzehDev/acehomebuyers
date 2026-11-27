@@ -122,7 +122,9 @@
       if (!focusEl && !f.hasAttribute('tabindex')) f.setAttribute('tabindex', '-1');
       f.focus({ preventScroll: true });
     };
+    var started = false;
     var go = function () {
+      if (started) return; started = true;
       requestAnimationFrame(function () {
         requestAnimationFrame(function () {
           if ('onscrollend' in window && !reduceMotion) window.addEventListener('scrollend', finish);
@@ -131,7 +133,10 @@
         });
       });
     };
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(go, go); else go();
+    // Wait for web fonts if they're close (they change text heights), but never more than 300 ms:
+    // the snap in finish() corrects any shift from a font that arrives later.
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(go, go);
+    setTimeout(go, 300);
   }
 
   function initAnchors() {
@@ -154,6 +159,17 @@
         renderAllSections();
         var aim = function () { requestAnimationFrame(function () { requestAnimationFrame(function () { t.scrollIntoView(); }); }); };
         if (document.fonts && document.fonts.ready) document.fonts.ready.then(aim, aim); else aim();
+        // Late-loading fonts (e.g. the hero headline font) can nudge the layout after that first aim.
+        // Re-aim once they finish, unless the visitor has already scrolled somewhere else.
+        var userMoved = false, markMoved = function () { userMoved = true; };
+        ['wheel', 'touchstart', 'keydown'].forEach(function (ev) { window.addEventListener(ev, markMoved, { once: true, passive: true }); });
+        var reaim = function () {
+          if (userMoved) return;
+          var pad = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+          if (Math.abs(t.getBoundingClientRect().top - pad) > 8) aim();
+        };
+        if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', reaim);
+        window.addEventListener('load', function () { setTimeout(reaim, 300); });
       }
     }
   }
