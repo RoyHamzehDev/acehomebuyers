@@ -974,6 +974,7 @@ html:not(.js) .faq__a { grid-template-rows: 1fr; visibility: visible; }
 .statband .stat__label { margin-top: var(--space-1); }
 .subsection { margin-top: var(--space-7); }
 .subsection .section-head h3 { font-size: var(--step-4); }
+.ba-note { margin-top: var(--space-2); text-align: center; }
 
 /* ---------- Centered hero (Nobu style) --------------------------------- */
 .hero--center::before {
