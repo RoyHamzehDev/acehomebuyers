@@ -682,7 +682,13 @@ input[type="range"].range:focus-visible::-moz-range-thumb { box-shadow: 0 0 0 3p
 @media (max-width: 47.99em) { .modal__close { top: auto; bottom: calc(100% + .5rem); right: 0; } }
 
 /* ---------- 12. FAQ ---------------------------------------------------- */
-.faq { max-width: 48rem; margin-inline: auto; border-top: 1px solid var(--line); }
+.faq { max-width: 48rem; margin-inline: auto; display: grid; align-items: start; }
+.faq__col { border-top: 1px solid var(--line); }
+.faq__col + .faq__col { border-top: 0; }
+@media (min-width: 56em) {
+  .faq { max-width: none; grid-template-columns: 1fr 1fr; gap: 0 var(--space-5); }
+  .faq__col + .faq__col { border-top: 1px solid var(--line); }
+}
 .faq__item { border-bottom: 1px solid var(--line); }
 .faq__q { font-size: inherit; }
 .faq__btn {

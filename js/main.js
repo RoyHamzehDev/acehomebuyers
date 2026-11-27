@@ -157,7 +157,11 @@
       var t = document.getElementById(decodeURIComponent(location.hash.slice(1)));
       if (t) {
         renderAllSections();
-        var aim = function () { requestAnimationFrame(function () { requestAnimationFrame(function () { t.scrollIntoView(); }); }); };
+        // Arriving at a section should land instantly (CSS scroll-behavior:smooth would make it glide)
+        var aim = function () { requestAnimationFrame(function () { requestAnimationFrame(function () {
+          var root = document.documentElement, prev = root.style.scrollBehavior;
+          root.style.scrollBehavior = 'auto'; t.scrollIntoView(); root.style.scrollBehavior = prev;
+        }); }); };
         // Aim right away (don't wait on a slow font server), then re-aim whenever fonts or the
         // page finish loading and nudge the layout, unless the visitor has already scrolled.
         var userMoved = false, markMoved = function () { userMoved = true; };
@@ -547,12 +551,18 @@
      FAQ accordion
      ====================================================================== */
   function initFaq() {
-    $$('.faq__btn').forEach(function (btn) {
+    var btns = $$('.faq__btn');
+    var set = function (btn, open) {
+      btn.setAttribute('aria-expanded', String(open));
       var panel = document.getElementById(btn.getAttribute('aria-controls'));
+      if (panel) panel.classList.toggle('is-open', open);
+    };
+    btns.forEach(function (btn) {
       btn.addEventListener('click', function () {
         var open = btn.getAttribute('aria-expanded') !== 'true';
-        btn.setAttribute('aria-expanded', String(open));
-        panel.classList.toggle('is-open', open);
+        // one answer at a time: opening this one closes whichever was open
+        if (open) btns.forEach(function (other) { if (other !== btn && other.getAttribute('aria-expanded') === 'true') set(other, false); });
+        set(btn, open);
       });
     });
   }
