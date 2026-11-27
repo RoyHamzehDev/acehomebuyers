@@ -74,7 +74,11 @@ Real photos are optional: the illustrated site is launch-ready as is.
 | `before-1.jpg` / `after-1.jpg` | Kitchen before/after (same framing) | 4:3, ~1200×900 |
 | `before-2.jpg` / `after-2.jpg` | Bathroom before/after | 4:3 |
 | `property-1.jpg` … `property-3.jpg` | "Latest acquisitions" cards next to the map | square, ~400×400 |
-| `team-1.jpg` … `team-4.jpg` | Team portraits | 4:5, ~600×750 |
+| `team-1.jpg` … `team-6.jpg` | Team portraits (homepage; 1–4 also show as "Meet the partners" on the agent/wholesaler pages) | 4:5, ~600×750 |
+| `team-group.jpg` | Wide team photo (e.g. the team on a job site), homepage team section | 21:9, ~1600×686 |
+| `agent-listing-1.jpg` | Listing photo for the partner-agent card on agents.html (shows an illustration until added) | 3:2 |
+| `wholesaler-story.mp4` + `.jpg` | Wholesaler video testimonial + poster, wholesalers.html | 16:9 |
+| `logos/…` | Brokerage / title-company logos for the strip on agents.html (only ones Ace has closed with); replace each `[Brokerage N]` tile with an `<img>` | transparent PNG/SVG |
 | `testimonial-1.mp4` … `testimonial-6.mp4` | Seller video testimonials (play in the modal) | 16:9 MP4 (H.264) |
 | `testimonial-1.jpg` … `testimonial-6.jpg` | Poster frame for each testimonial card | 16:9, ~1280×720 |
 
@@ -123,6 +127,10 @@ applies rules when no file exists at the path, so real pages are unaffected; the
 page then returns status 200 instead of 404.
 
 **Text placeholders.** Search the project for these. Every one is also next to a `TODO` comment.
+- Copy follows Nobu Holdings' wording (same owner). Every Nobu-specific fact was turned into an Ace
+  placeholder in brackets: `[14]` days, `[3]%` co-op, `[the hour]`, `[100]%` on-time funding,
+  `[Hundreds of]` homeowners, `[60 seconds]`, `[Countless times]`, `[X]+` partner homes. Confirm or edit each one.
+- The Silver / Gold / Platinum partner tiers on agents.html describe a program; confirm Ace runs it.
 - `[X]`: numbers to confirm (days to close, hours to call back, etc.) in FAQ, steps, partner pages
 - `[Town], NJ`, `$XXX,XXX`, `[X] bd · [X] ba`: deals, properties, before/after captions, testimonials
 - `[Name]`, `[Role]`, `[North / Central / South Jersey]`, `[Short bio…]`: team cards in `index.html`
@@ -148,7 +156,7 @@ stats: {                       // "What we do" tiles. null shows "XX"
 },
 counties: ['Atlantic', 'Bergen', … 'Warren'],          // all 21 NJ counties on by default; delete any you don't buy in
 netSheet: { price: 450000, payoff: 200000, agentPct: 5.5, closingPct: 2, prepPct: 1,
-            concessionsPct: 2, carrying: 6000, repairs: 15000, offerPct: 80, ... },
+            concessionsPct: 2, carrying: 6000, repairs: 15000, asIsPct: 20, ... },
 earnings: { agent: {...}, wholesaler: {...} }          // partner estimator defaults
 ```
 

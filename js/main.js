@@ -46,7 +46,7 @@
       concessionsPct: 2,       // % buyer credits / concessions
       carrying: 6000,          // $ mortgage, taxes, insurance, utilities while listed
       repairs: 15000,          // $ repairs a buyer's inspection will ask for
-      offerPct: 80             // % — Ace cash offer as a share of sale price (TODO: your real range)
+      asIsPct: 20              // % — Ace as-is adjustment: the cash offer = sale price minus this % (TODO: your real range)
     },
 
     /* ---- Partner earnings estimator defaults --------------------------- */
@@ -104,22 +104,58 @@
   }
 
   /* Off-screen sections use content-visibility:auto (fast first paint on phones),
-     so their heights are estimates until rendered. Before any in-page jump we
-     render everything once, so the jump lands exactly on its target. */
+     so their heights are estimates until rendered. Every in-page jump goes through
+     jumpTo(): render everything, wait for fonts + two frames so heights are real,
+     smooth-scroll, then snap into place if anything still moved. */
   function renderAllSections() { document.documentElement.classList.add('cv-off'); }
+
+  function jumpTo(target, focusEl) {
+    renderAllSections();
+    var pad = function () { return parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0; };
+    var done = false;
+    var finish = function () {
+      if (done) return; done = true;
+      window.removeEventListener('scrollend', finish);
+      var off = target.getBoundingClientRect().top - pad();
+      if (Math.abs(off) > 8) window.scrollTo(0, window.scrollY + off);
+      // Move keyboard/screen-reader focus to the destination (focusing mid-scroll would cancel it)
+      var f = focusEl || target;
+      if (!focusEl && !f.hasAttribute('tabindex')) f.setAttribute('tabindex', '-1');
+      f.focus({ preventScroll: true });
+    };
+    var go = function () {
+      requestAnimationFrame(function () {
+        requestAnimationFrame(function () {
+          if ('onscrollend' in window && !reduceMotion) window.addEventListener('scrollend', finish);
+          setTimeout(finish, reduceMotion ? 0 : 1800);   // fallback for browsers without scrollend
+          target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' });
+        });
+      });
+    };
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(go, go); else go();
+  }
 
   function initAnchors() {
     document.addEventListener('click', function (e) {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       var a = e.target.closest && e.target.closest('a[href*="#"]');
       if (!a) return;
       var url = new URL(a.href, location.href);
-      if (url.pathname === location.pathname && url.hash) renderAllSections();
-    }, true);
+      if (url.pathname !== location.pathname || url.search !== location.search || url.hash.length < 2) return;
+      var target = document.getElementById(decodeURIComponent(url.hash.slice(1)));
+      if (!target) return;
+      e.preventDefault();
+      if (history.pushState) history.pushState(null, '', url.hash); else location.hash = url.hash;
+      jumpTo(target);
+    });
     // Arrived with a hash (e.g. index.html#offer from another page): re-aim after full render
     if (location.hash.length > 1) {
-      renderAllSections();
-      var target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
-      if (target) requestAnimationFrame(function () { target.scrollIntoView(); });
+      var t = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+      if (t) {
+        renderAllSections();
+        var aim = function () { requestAnimationFrame(function () { requestAnimationFrame(function () { t.scrollIntoView(); }); }); };
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(aim, aim); else aim();
+      }
     }
   }
 
@@ -127,35 +163,12 @@
     $$('[data-address-jump]').forEach(function (form) {
       form.addEventListener('submit', function (e) {
         var target = $('#offer');
-        if (!target) return; // no offer form on this page → GET goes to index.html?address=…#offer
+        if (!target) return; // no offer form on this page: the GET goes to index.html?address=...#offer
         e.preventDefault();
-        renderAllSections();
         var value = form.elements.address.value.trim();
         var field = $('#offer [name="address"]');
         if (field && value) field.value = value;
-        var next = $('#offer [name="name"]') || field;
-        var pad = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
-        // When the scroll ends: snap into place if anything shifted (late font swap, etc.), then focus.
-        // Focusing mid-scroll would cancel a smooth scroll in Chrome, so this waits for the end.
-        var done = false;
-        var finish = function () {
-          if (done) return; done = true;
-          window.removeEventListener('scrollend', finish);
-          if (Math.abs(target.getBoundingClientRect().top - pad) > 8) window.scrollTo(0, window.scrollY + target.getBoundingClientRect().top - pad);
-          if (next) next.focus({ preventScroll: true });
-        };
-        var go = function () {
-          // two frames: lets the newly rendered sections report real heights before the target is computed
-          requestAnimationFrame(function () {
-            requestAnimationFrame(function () {
-              if ('onscrollend' in window && !reduceMotion) window.addEventListener('scrollend', finish);
-              setTimeout(finish, reduceMotion ? 0 : 1800); // fallback for browsers without scrollend
-              target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' });
-            });
-          });
-        };
-        // Don't aim before web fonts have swapped in (they change text heights)
-        if (document.fonts && document.fonts.ready) document.fonts.ready.then(go, go); else go();
+        jumpTo(target, $('#offer [name="name"]') || field);
       });
     });
     var addr = new URLSearchParams(location.search).get('address');
@@ -279,7 +292,7 @@
     price.min = c.priceMin; price.max = c.priceMax; price.step = c.priceStep; price.value = c.price;
     f.payoff.value = c.payoff; f.agentPct.value = c.agentPct; f.closingPct.value = c.closingPct;
     f.prepPct.value = c.prepPct; f.concessionsPct.value = c.concessionsPct; f.carrying.value = c.carrying;
-    f.repairs.value = c.repairs; f.offerPct.value = c.offerPct;
+    f.repairs.value = c.repairs; f.asIsPct.value = c.asIsPct;
     $('#ns-min').textContent = money(c.priceMin).replace('.00', '');
     $('#ns-max').textContent = money(c.priceMax);
 
@@ -291,7 +304,8 @@
       var agent = P * num(f.agentPct) / 100, closing = P * num(f.closingPct) / 100, prep = P * num(f.prepPct) / 100,
           conc = P * num(f.concessionsPct) / 100, carry = num(f.carrying), rep = num(f.repairs);
       var trad = P - agent - closing - prep - conc - carry - rep - pay;
-      var offer = P * num(f.offerPct) / 100;
+      var offer = P * (1 - num(f.asIsPct) / 100);
+      var costs = agent + closing + prep + conc + carry + rep;   // what a traditional sale takes out
       var ace = offer - pay;
 
       $('#ns-price-out').textContent = money(P);
@@ -304,13 +318,13 @@
       var diff = ace - trad, head = $('#ns-diff'), body = $('#ns-diff-note');
       if (Math.abs(diff) < 500) {
         head.textContent = 'About even: within ' + money(500) + ' either way.';
-        body.textContent = 'At these numbers the cash sale costs you nothing extra, and you skip repairs, showings and the wait.';
+        body.textContent = 'And with Ace Home Buyers you skip ' + money(costs) + ' in fees, repairs, and months of waiting.';
       } else if (diff > 0) {
-        head.textContent = 'Ace nets you ' + money(diff) + ' more.';
-        body.textContent = 'Once repairs, carrying costs and fees come out, the cash sale comes out ahead, and it closes on your date.';
+        head.textContent = 'With Ace Home Buyers you keep ' + money(diff) + ' more.';
+        body.textContent = 'And you skip ' + money(costs) + ' in fees, repairs, and months of waiting.';
       } else {
-        head.textContent = 'Listing nets about ' + money(-diff) + ' more, on paper.';
-        body.textContent = 'That gap buys you no repairs, no showings, no buyer financing to fall through, and a date you pick. If you have the time and cash to list, listing may be the right call. We will tell you that.';
+        head.textContent = 'A traditional sale nets about ' + money(-diff) + ' more, on paper.';
+        body.textContent = 'With Ace Home Buyers you skip ' + money(costs) + ' in fees, repairs, and months of waiting, with no buyer financing to fall through and a date you pick.';
       }
     }
     root.addEventListener('input', calc);
