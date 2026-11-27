@@ -975,6 +975,20 @@ html:not(.js) .faq__a { grid-template-rows: 1fr; visibility: visible; }
 .subsection { margin-top: var(--space-7); }
 .subsection .section-head h3 { font-size: var(--step-4); }
 
+/* ---------- Centered hero (Nobu style) --------------------------------- */
+.hero--center::before {
+  background:
+    radial-gradient(ellipse 70% 65% at 50% 48%, rgba(23,26,61,.78) 0%, rgba(23,26,61,.55) 60%, rgba(23,26,61,.35) 100%);
+}
+@media (max-width: 47.99em) { .hero--center::before { background: rgba(23,26,61,.62); } }
+.hero--center .hero__content { max-width: 50rem; margin-inline: auto; text-align: center; }
+.hero--center h1 .accent { display: block; }   /* "Sell your home / for real cash." on two lines, like Nobu */
+.hero--center .hero__sub { margin-inline: auto; max-width: 40rem; }
+.hero--center .address-form { margin-inline: auto; }
+.hero--center .hero__actions { justify-content: center; }
+.hero--center .hero__trust { margin-inline: auto; justify-content: center; }
+@media (max-width: 47.99em) { .hero--center .hero__trust { text-align: left; } }
+
 /* ---------- 9. Scroll reveal (subtle, opt-in by JS) --------------------- */
 .js .reveal { opacity: 0; transform: translateY(16px); transition: opacity .6s var(--ease), transform .6s var(--ease); }
 .js .reveal.is-visible { opacity: 1; transform: none; }
