@@ -1044,7 +1044,55 @@ main > .section:nth-of-type(even)::after { right: auto; left: -3.5rem; transform
 @media (max-width: 47.99em) { .section::after { width: 13rem; right: -3rem; bottom: -2rem; } main > .section:nth-of-type(even)::after { left: -3rem; } }
 
 /* Seller stories row: wider cards for 16:9 video */
-.marquee--stories .marquee__track > li { width: min(84vw, 24rem); }
+
+/* ---------- Deal cards: town + street ---------------------------------- */
+.deal__place { white-space: normal; align-items: flex-start; }
+.deal__place .icon { margin-top: .2rem; }
+.deal__place span { display: grid; line-height: 1.25; }
+.deal__place small { font-weight: 400; font-size: var(--step--1); color: var(--ink-muted); }
+
+/* ---------- Team cards: name/role outside, bio rises over 75% with blur -- */
+.team-grid .team-card__media { --ratio: 4 / 5; border-radius: var(--radius); }
+.team-grid .team-card__media img { transition: transform .5s var(--ease); }
+.team-grid .team-card__bio {
+  position: absolute; inset: auto 0 0 0; height: 75%; z-index: 2;
+  display: flex; align-items: flex-end; padding: var(--space-3);
+  color: var(--white); font-size: var(--step--1); line-height: 1.55;
+  background: linear-gradient(to top, rgba(23,26,61,.88) 0%, rgba(23,26,61,.62) 70%, rgba(23,26,61,.35) 100%);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  border-radius: var(--radius) var(--radius) 0 0;
+  opacity: 1; visibility: hidden; transform: translateY(101%);
+  transition: transform .4s var(--ease), visibility 0s linear .4s;
+}
+.team-grid .team-card.is-open .team-card__bio,
+.team-grid .team-card:focus-within .team-card__bio { visibility: visible; transform: none; transition-delay: 0s; }
+.team-grid .team-card.is-open .team-card__media img,
+.team-grid .team-card:focus-within .team-card__media img { transform: scale(1.04); }
+@media (hover: hover) {
+  .team-grid .team-card:hover .team-card__bio { visibility: visible; transform: none; transition-delay: 0s; }
+  .team-grid .team-card:hover .team-card__media img { transform: scale(1.04); }
+}
+.team-card__hit { position: absolute; inset: 0; z-index: 3; padding: 0; background: transparent; border-radius: var(--radius); cursor: pointer; }
+.team-card__hit:focus-visible { box-shadow: var(--focus); }
+.team-grid .team-card__name { margin-top: var(--space-2); font-family: var(--font-head); font-size: var(--step-2); font-weight: 600; color: var(--navy); line-height: 1.2; }
+.team-grid .team-card__role { font-size: var(--step--1); color: var(--sky-ink); font-weight: 600; }
+@media (max-width: 47.99em) {
+  .team-grid .team-card__bio { padding: .625rem; font-size: .6875rem; line-height: 1.35; overflow-y: auto; height: 100%; align-items: flex-start; border-radius: var(--radius); overscroll-behavior: contain; }
+  /* when open, let taps/scrolls reach the bio (tap the bio again to close) */
+  .team-grid .team-card.is-open .team-card__hit { pointer-events: none; }
+  .team-grid .team-card__name { font-size: var(--step-1); }
+}
+
+/* ---------- Partner pages: three co-founders ---------------------------- */
+@media (min-width: 64em) { .people--3 { grid-template-columns: repeat(3, 1fr); } }
+.people--3 .media { --ratio: 4 / 5; }
+
+/* ---------- Seller stories: portrait (phone) videos -------------------- */
+.marquee--stories .marquee__track > li { width: min(62vw, 16rem); }
+.testimonial--portrait .media { --ratio: 9 / 16; }
+.modal--portrait { width: min(24rem, calc(100% - 2 * var(--gutter))); }
+.modal--portrait .modal__media { aspect-ratio: 9 / 16; max-height: calc(100vh - 9rem); margin-inline: auto; }
+.modal__media video { object-fit: contain; background: #000; }
 
 /* ---------- 9. Scroll reveal (subtle, opt-in by JS) --------------------- */
 .js .reveal { opacity: 0; transform: translateY(16px); transition: opacity .6s var(--ease), transform .6s var(--ease); }

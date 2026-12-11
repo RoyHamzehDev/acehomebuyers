@@ -248,14 +248,21 @@
       var track = $('.marquee__track', box);
       var toggle = box.parentNode.querySelector('.marquee__toggle');
       if (!track || reduceMotion) return;
-      $$(':scope > li', track).forEach(function (li) {
+      var originals = $$(':scope > li', track);
+      var addCopy = function () { originals.forEach(function (li) {
         var c = li.cloneNode(true);
         c.setAttribute('aria-hidden', 'true');
         // clickable rows (seller videos) keep copies mouse-clickable; others are fully inert
         if (box.getAttribute('data-marquee') !== 'clickable') c.setAttribute('inert', '');
         $$('a, button, [tabindex]', c).forEach(function (el) { el.setAttribute('tabindex', '-1'); });
         track.appendChild(c);
-      });
+      }); };
+      // one 'group' must be at least as wide as the screen, then the group is doubled for the -50% loop
+      var groups = 1;
+      var oneGroup = function () { return track.scrollWidth / groups; };
+      while (oneGroup() * groups < box.clientWidth && groups < 6) { addCopy(); groups++; }
+      var groupSize = track.children.length;
+      for (var g = 0; g < groupSize / originals.length; g++) addCopy();
       var setSpeed = function () { box.style.setProperty('--marquee-duration', Math.max(30, (track.scrollWidth / 2) / 40) + 's'); };
       setSpeed();
       window.addEventListener('resize', setSpeed, { passive: true });
@@ -328,9 +335,14 @@
         dragging = true; box.setPointerCapture(e.pointerId); fromEvent(e);
       });
       box.addEventListener('pointermove', function (e) { if (dragging) fromEvent(e); });
-      var stop = function () { dragging = false; };
+      // Always hand the pointer back when a drag ends, so later taps elsewhere register normally
+      var stop = function (e) {
+        dragging = false;
+        if (e && e.pointerId !== undefined && box.hasPointerCapture && box.hasPointerCapture(e.pointerId)) box.releasePointerCapture(e.pointerId);
+      };
       box.addEventListener('pointerup', stop);
       box.addEventListener('pointercancel', stop);
+      box.addEventListener('lostpointercapture', function () { dragging = false; });
       range.addEventListener('input', function () { set(+range.value); });
       set(+range.value || 50);
     });
@@ -537,6 +549,7 @@
      Team bios: hover on pointer devices, tap/click/keyboard everywhere
      ====================================================================== */
   function initTeam() {
+    // Old-style cards (Bio button) keep working; new cards use a full-photo hit area
     $$('.team-card__toggle').forEach(function (btn) {
       var card = btn.closest('.team-card');
       btn.addEventListener('click', function () {
@@ -546,7 +559,24 @@
         card.classList.toggle('is-open', open);
       });
     });
+    var hits = $$('.team-card__hit');
+    hits.forEach(function (btn) {
+      var card = btn.closest('.team-card');
+      btn.addEventListener('click', function () {
+        var open = btn.getAttribute('aria-expanded') !== 'true';
+        hits.forEach(function (o) { if (o !== btn) { o.setAttribute('aria-expanded', 'false'); o.closest('.team-card').classList.remove('is-open'); } });
+        btn.setAttribute('aria-expanded', String(open));
+        card.classList.toggle('is-open', open);
+      });
+      // on touch screens the open bio sits on top: tapping it closes the card
+      var bio = card.querySelector('.team-card__bio');
+      if (bio) bio.addEventListener('click', function () {
+        if (!card.classList.contains('is-open')) return;
+        btn.setAttribute('aria-expanded', 'false'); card.classList.remove('is-open'); btn.focus({ preventScroll: true });
+      });
+    });
   }
+
 
   /* ======================================================================
      FAQ accordion
@@ -582,6 +612,7 @@
     $('.modal__close', dlg).addEventListener('click', close);
     $$('[data-video]').forEach(function (btn) {
       btn.addEventListener('click', function () {
+        dlg.classList.toggle('modal--portrait', btn.hasAttribute('data-portrait'));
         title.textContent = btn.getAttribute('data-name') || '';
         place.textContent = btn.getAttribute('data-place') || '';
         missing.hidden = true;

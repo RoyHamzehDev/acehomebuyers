@@ -70,22 +70,30 @@ Real photos are optional: the illustrated site is launch-ready as is.
 | File | What goes there | Size / ratio |
 |---|---|---|
 | `hero.mp4`, `hero-mobile.mp4`, `hero-poster.jpg` | **Done.** Made from your `ace-bg-vid-1.mp4` (see "Hero video" below) | 720p / 540p / still |
-| `deal-1.jpg` … `deal-6.jpg` | Recent deals photos | 3:2, ~900×600 |
+| `deal-1.jpg` … `deal-6.jpg` | Photos for the six real closings (in order: 72 Stewart St Demarest, 257 10th St Palisades Park, 100 Oak Dr Upper Saddle River, 93 Lambert Pl Paramus, 1022 Anderson Ave Fort Lee, 1051 Harvard Pl Fort Lee). Illustrations show until added | 3:2, ~900×600 |
 | `before-1.jpg` / `after-1.jpg` | Kitchen before/after (same framing) | 4:3, ~1200×900 |
 | `before-2.jpg` / `after-2.jpg` | Bathroom before/after | 4:3 |
-| `property-1.jpg` … `property-3.jpg` | "Latest acquisitions" cards next to the map | square, ~400×400 |
-| `team-1.jpg` … `team-6.jpg` | Team portraits (homepage; 1–4 also show as "Meet the partners" on the agent/wholesaler pages) | 4:5, ~600×750 |
+| `property-1.jpg` … `property-3.jpg` | "Latest acquisitions" cards (1051 Harvard Pl, 1022 Anderson Ave, 93 Lambert Pl) | square, ~400×400 |
+| `team-1.jpg` … `team-3.jpg` | **Done.** Anthony Casamento, Corey Casamento, Elias Halabi (cropped from `assets/Team/`; also used on the agent/wholesaler pages) | 4:5, 600×750 |
 | `team-group.jpg` | Wide team photo (e.g. the team on a job site), homepage team section | 21:9, ~1600×686 |
 | `agent-listing-1.jpg` | Listing photo for the partner-agent card on agents.html (shows an illustration until added) | 3:2 |
 | `wholesaler-story.mp4` + `.jpg` | Wholesaler video testimonial + poster, wholesalers.html | 16:9 |
 | `logos/…` | Brokerage / title-company logos for the strip on agents.html (only ones Ace has closed with); replace each `[Brokerage N]` tile with an `<img>` | transparent PNG/SVG |
-| `testimonial-1.mp4` … `testimonial-6.mp4` | Seller video testimonials (play in the modal) | 16:9 MP4 (H.264) |
-| `testimonial-1.jpg` … `testimonial-6.jpg` | Poster frame for each testimonial card | 16:9, ~1280×720 |
+| `testimonial-1.mp4` … `testimonial-3.mp4` | **Done.** Seller videos (compressed from `assets/Testimonials/`). Still needed: each seller's name, town and a short quote | vertical 9:16 MP4 |
+| `testimonial-1.jpg` … `testimonial-3.jpg` | **Done.** Poster frame for each video | 9:16 |
 
 Already generated from your logo (`ace-logo.jpg` is the untouched original):
 `logo-mark.png` (header), `logo.png` (transparent), `logo-reverse.png` (footer, white text),
 `favicon-32.png`, `apple-touch-icon.png`, `icon-512.png`, `og-image.png` (social share card, built
 from the hero illustration + logo).
+
+### Real content now on the site
+- **Closed deals** (from public records on Redfin/Zillow, Dec 2026): 72 Stewart St, Demarest, $865,000 (Feb 2026);
+  257 10th St, Palisades Park, $965,000 (May 2026); 100 Oak Dr, Upper Saddle River, $915,000 (2026);
+  93 Lambert Pl, Paramus, $907,000 (Sep 2026); 1022 Anderson Ave, Fort Lee, $900,000 (Oct 2026);
+  1051 Harvard Pl, Fort Lee: no sale recorded yet, price shows `[Price]`.
+- The raw folders `assets/Team/`, `assets/Testimonials/` and `assets/Closed Properties/` are kept out of git;
+  the site uses the processed copies.
 
 ### Stock photos currently in use
 Free to use commercially under the [Pexels license](https://www.pexels.com/license/) (no attribution required).
