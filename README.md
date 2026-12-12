@@ -70,10 +70,8 @@ Real photos are optional: the illustrated site is launch-ready as is.
 | File | What goes there | Size / ratio |
 |---|---|---|
 | `hero.mp4`, `hero-mobile.mp4`, `hero-poster.jpg` | **Done.** Made from your `ace-bg-vid-1.mp4` (see "Hero video" below) | 720p / 540p / still |
-| `deal-1.jpg` … `deal-6.jpg` | Photos for the six real closings (in order: 72 Stewart St Demarest, 257 10th St Palisades Park, 100 Oak Dr Upper Saddle River, 93 Lambert Pl Paramus, 1022 Anderson Ave Fort Lee, 1051 Harvard Pl Fort Lee). Illustrations show until added | 3:2, ~900×600 |
 | `before-1.jpg` / `after-1.jpg` | Kitchen before/after (same framing) | 4:3, ~1200×900 |
 | `before-2.jpg` / `after-2.jpg` | Bathroom before/after | 4:3 |
-| `property-1.jpg` … `property-3.jpg` | "Latest acquisitions" cards (1051 Harvard Pl, 1022 Anderson Ave, 93 Lambert Pl) | square, ~400×400 |
 | `team-1.jpg` … `team-3.jpg` | **Done.** Anthony Casamento, Corey Casamento, Elias Halabi (cropped from `assets/Team/`; also used on the agent/wholesaler pages) | 4:5, 600×750 |
 | `team-group.jpg` | Wide team photo (e.g. the team on a job site), homepage team section | 21:9, ~1600×686 |
 | `agent-listing-1.jpg` | Listing photo for the partner-agent card on agents.html (shows an illustration until added) | 3:2 |
@@ -92,6 +90,7 @@ from the hero illustration + logo).
   257 10th St, Palisades Park, $965,000 (May 2026); 100 Oak Dr, Upper Saddle River, $915,000 (2026);
   93 Lambert Pl, Paramus, $907,000 (Sep 2026); 1022 Anderson Ave, Fort Lee, $900,000 (Oct 2026);
   1051 Harvard Pl, Fort Lee: no sale recorded yet, price shows `[Price]`.
+- **Property photos** (`deal-1..6.jpg`, `property-1..3.jpg`): cropped from `assets/Closed Properties`. Five are Google Street View captures and one (1022 Anderson Ave) is an NJMLS listing photo; each card carries a small credit line. Swap in Ace's own photos (same file names) when you have them.
 - The raw folders `assets/Team/`, `assets/Testimonials/` and `assets/Closed Properties/` are kept out of git;
   the site uses the processed copies.
 
