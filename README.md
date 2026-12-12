@@ -86,10 +86,10 @@ Already generated from your logo (`ace-logo.jpg` is the untouched original):
 from the hero illustration + logo).
 
 ### Real content now on the site
-- **Closed deals** (from public records on Redfin/Zillow, Dec 2026): 72 Stewart St, Demarest, $865,000 (Feb 2026);
-  257 10th St, Palisades Park, $965,000 (May 2026); 100 Oak Dr, Upper Saddle River, $915,000 (2026);
-  93 Lambert Pl, Paramus, $907,000 (Sep 2026); 1022 Anderson Ave, Fort Lee, $900,000 (Oct 2026);
-  1051 Harvard Pl, Fort Lee: no sale recorded yet, price shows `[Price]`.
+- **Closed deals** (from public records on Redfin/Zillow, Dec 2026): 72 Stewart St, Demarest (Feb 2026);
+  257 10th St, Palisades Park (May 2026); 100 Oak Dr, Upper Saddle River (2026);
+  93 Lambert Pl, Paramus (Sep 2026); 1022 Anderson Ave, Fort Lee (Oct 2026);
+  1051 Harvard Pl, Fort Lee (just acquired). Prices are deliberately not shown on the site.
 - **Property photos** (`deal-1..6.jpg`, `property-1..3.jpg`): cropped from `assets/Closed Properties`. Five are Google Street View captures and one (1022 Anderson Ave) is an NJMLS listing photo; each card carries a small credit line. Swap in Ace's own photos (same file names) when you have them.
 - The raw folders `assets/Team/`, `assets/Testimonials/` and `assets/Closed Properties/` are kept out of git;
   the site uses the processed copies.

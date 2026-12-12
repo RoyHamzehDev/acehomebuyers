@@ -389,9 +389,6 @@ body.menu-open { overflow: hidden; }
 .deal__body { padding: var(--space-2) var(--space-3) var(--space-3); display: flex; justify-content: space-between; align-items: end; gap: var(--space-2); }
 .deal__place { display: flex; align-items: center; gap: .375rem; font-weight: 600; color: var(--navy); }
 .deal__place .icon { width: 1.125rem; height: 1.125rem; color: var(--sky-ink); }
-.deal__price { text-align: right; }
-.deal__price small { display: block; font-size: .75rem; color: var(--ink-muted); text-transform: uppercase; letter-spacing: .06em; }
-.deal__price strong { font-family: var(--font-head); font-size: var(--step-2); color: var(--navy); }
 .swipe-hint { display: flex; align-items: center; gap: .375rem; margin-top: var(--space-1); font-size: var(--step--1); color: var(--ink-muted); }
 .swipe-hint .icon { width: 1rem; height: 1rem; }
 @media (min-width: 48em) { .swipe-hint { display: none; } }
@@ -817,7 +814,7 @@ html:not(.js) .faq__a { grid-template-rows: 1fr; visibility: visible; }
 .attorney-note { margin-block: var(--space-3) var(--space-4); padding: var(--space-2) var(--space-3); border-radius: var(--radius-sm); background: #fdecea; border: 1px solid #f3c3bd; color: var(--danger); font-weight: 600; }
 
 /* ---------- Small-screen refinements ----------------------------------- */
-.deal__place, .deal__price small, .deal__price strong { white-space: nowrap; }
+.deal__place { white-space: nowrap; }
 .breakdown td { white-space: nowrap; }
 .result-col__net { overflow-wrap: normal; white-space: nowrap; }
 @media (max-width: 29.99em) {
