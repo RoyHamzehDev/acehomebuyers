@@ -59,8 +59,8 @@ const closed = CLOSED.map(c => ({ ...c, p: pt(c.ll) })).sort((a, b) => a.p[1] - 
 const spots = closed.map(c => `<circle class="njmap__spot" cx="${c.p[0]}" cy="${c.p[1]}" r="2.6"/>`).join('');
 const pins = closed.map((c, i) => {
   const len = r1(Math.hypot(c.h, c.dx)), ang = deg(Math.atan2(c.dx, c.h));
-  const label = `${c.street}, ${c.town}: ${c.status.toLowerCase()}`;
-  return `<button class="njpin" type="button" style="--x:${r1(c.p[0] / W * 100)}%;--y:${r1(c.p[1] / H * 100)}%;--h:${len};--a:${ang}deg;--i:${i}" data-title="${c.street}, ${c.town}" data-status="${c.status}" aria-label="${label}"><span class="njpin__stem"><span class="njpin__head"><img src="assets/${c.img}.jpg" alt="" width="900" height="600" loading="lazy" decoding="async"></span></span></button>`;
+  const label = `${c.town}: ${c.status.toLowerCase()}`;   // town only on the site (street kept here for reference)
+  return `<button class="njpin" type="button" style="--x:${r1(c.p[0] / W * 100)}%;--y:${r1(c.p[1] / H * 100)}%;--h:${len};--a:${ang}deg;--i:${i}" data-title="${c.town}, NJ" data-status="${c.status}" aria-label="${label}"><span class="njpin__stem"><span class="njpin__head"><img src="assets/${c.img}.jpg" alt="" width="900" height="600" loading="lazy" decoding="async"></span></span></button>`;
 }).join('\n  ');
 
 const extrude =[12, 10, 8, 6, 4, 2].map(y => `<use href="#nj-outline" y="${y}"/>`).join('');

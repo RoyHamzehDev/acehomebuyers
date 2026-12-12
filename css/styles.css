@@ -1105,7 +1105,7 @@ main > .section:nth-of-type(even)::after { right: auto; left: -3.5rem; transform
 }
 
 /* Street View photo credit (required attribution) */
-.media__credit { position: absolute; right: .375rem; bottom: .25rem; z-index: 1; font-size: .625rem; line-height: 1.2; color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,.7); pointer-events: none; }
+.media__credit { position: absolute; right: .375rem; bottom: .25rem; z-index: 1; font-size: .5625rem; line-height: 1.2; letter-spacing: .02em; color: rgba(255,255,255,.72); text-shadow: 0 1px 1px rgba(0,0,0,.45); pointer-events: none; }
 
 /* ---------- NJ map: closed-home pins ----------------------------------- */
 /* Pins live inside the tilted stage and counter-rotate by --rx, so they stand upright
