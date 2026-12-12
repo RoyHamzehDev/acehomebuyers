@@ -1048,16 +1048,18 @@ main > .section:nth-of-type(even)::after { right: auto; left: -3.5rem; transform
 .deal__place span { display: grid; line-height: 1.25; }
 .deal__place small { font-weight: 400; font-size: var(--step--1); color: var(--ink-muted); }
 
-/* ---------- Team cards: name/role outside, bio rises over 75% with blur -- */
+/* ---------- Team cards: name/role outside, bio rises over the photo ------ */
 .team-grid .team-card__media { --ratio: 4 / 5; border-radius: var(--radius); }
 .team-grid .team-card__media img { transition: transform .5s var(--ease); }
 .team-grid .team-card__bio {
-  position: absolute; inset: auto 0 0 0; height: 75%; z-index: 2;
-  display: flex; align-items: flex-end; padding: var(--space-3);
-  color: var(--white); font-size: var(--step--1); line-height: 1.55;
-  background: linear-gradient(to top, rgba(23,26,61,.88) 0%, rgba(23,26,61,.62) 70%, rgba(23,26,61,.35) 100%);
-  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
-  border-radius: var(--radius) var(--radius) 0 0;
+  /* only as tall as the text needs; the top edge fades into the photo instead of a hard line */
+  position: absolute; inset: auto 0 0 0; max-height: 100%; z-index: 2;
+  display: flex; align-items: flex-end; padding: calc(var(--space-3) + 1.25rem) var(--space-3) var(--space-3);
+  color: var(--white); font-size: var(--step--1); line-height: 1.55; text-shadow: 0 1px 2px rgba(23,26,61,.35);
+  background: linear-gradient(to top, rgba(23,26,61,.86) 0%, rgba(23,26,61,.7) 60%, rgba(23,26,61,0) 100%);
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 2.25rem); mask-image: linear-gradient(to bottom, transparent 0, #000 2.25rem);
+  border-radius: 0 0 var(--radius) var(--radius);
   opacity: 1; visibility: hidden; transform: translateY(101%);
   transition: transform .4s var(--ease), visibility 0s linear .4s;
 }
@@ -1074,7 +1076,7 @@ main > .section:nth-of-type(even)::after { right: auto; left: -3.5rem; transform
 .team-grid .team-card__name { margin-top: var(--space-2); font-family: var(--font-head); font-size: var(--step-2); font-weight: 600; color: var(--navy); line-height: 1.2; }
 .team-grid .team-card__role { font-size: var(--step--1); color: var(--sky-ink); font-weight: 600; }
 @media (max-width: 47.99em) {
-  .team-grid .team-card__bio { padding: .625rem; font-size: .6875rem; line-height: 1.35; overflow-y: auto; height: 100%; align-items: flex-start; border-radius: var(--radius); overscroll-behavior: contain; }
+  .team-grid .team-card__bio { padding: 1.5rem .625rem .625rem; font-size: .6875rem; line-height: 1.4; overflow-y: auto; align-items: flex-start; overscroll-behavior: contain; -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 1.25rem); mask-image: linear-gradient(to bottom, transparent 0, #000 1.25rem); }
   /* when open, let taps/scrolls reach the bio (tap the bio again to close) */
   .team-grid .team-card.is-open .team-card__hit { pointer-events: none; }
   .team-grid .team-card__name { font-size: var(--step-1); }
@@ -1104,3 +1106,40 @@ main > .section:nth-of-type(even)::after { right: auto; left: -3.5rem; transform
 
 /* Street View photo credit (required attribution) */
 .media__credit { position: absolute; right: .375rem; bottom: .25rem; z-index: 1; font-size: .625rem; line-height: 1.2; color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,.7); pointer-events: none; }
+
+/* ---------- NJ map: closed-home pins ----------------------------------- */
+/* Pins live inside the tilted stage and counter-rotate by --rx, so they stand upright
+   and follow the mouse tilt. Sizes use container units so they scale with the map. */
+.nj3d { container-type: inline-size; }
+.nj3d__stage { transform-style: preserve-3d; }
+.njmap__spot { fill: var(--navy); stroke: #fff; stroke-width: 1; }
+.njpins { position: absolute; inset: 0; transform-style: preserve-3d; pointer-events: none; }
+.njpin {
+  --u: calc(100cqw / 440);
+  position: absolute; left: var(--x); top: var(--y); width: 0; height: 0; padding: 0; border: 0; background: none;
+  transform-style: preserve-3d; transform: rotateX(calc(-1 * var(--rx, 40deg))); transform-origin: 0 0;
+  pointer-events: none; z-index: var(--i);
+}
+.njpin__stem {
+  position: absolute; left: -1px; bottom: 0; width: 2px; height: calc(var(--h) * var(--u));
+  background: linear-gradient(var(--navy), #4a4f9a); border-radius: 1px;
+  transform-origin: 50% 100%; transform: rotate(var(--a));
+}
+.njpin__head {
+  position: absolute; left: 50%; top: 0; width: calc(24 * var(--u)); height: calc(24 * var(--u));
+  transform: translate(-50%, -88%) rotate(calc(-1 * var(--a)));
+  border-radius: 50%; overflow: hidden; background: var(--navy);
+  border: 2px solid #fff; box-shadow: 0 3px 8px rgba(23,26,61,.35);
+  pointer-events: auto; cursor: pointer; transition: transform .2s var(--ease), box-shadow .2s var(--ease);
+}
+.njpin__head img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.njpin:hover .njpin__head, .njpin:focus-visible .njpin__head, .njpin.is-on .njpin__head {
+  transform: translate(-50%, -88%) rotate(calc(-1 * var(--a))) scale(1.35); box-shadow: 0 0 0 2px var(--sky), 0 6px 14px rgba(23,26,61,.4);
+}
+.njpin:focus-visible { outline: none; }
+.njpin:hover, .njpin:focus-visible, .njpin.is-on { z-index: 20; }
+/* drop in when the map scrolls into view */
+.js .map-card:not(.is-visible) .njpin__stem { transform: rotate(var(--a)) scaleY(0); }
+.js .map-card .njpin__stem { transition: transform .5s cubic-bezier(.3,1.5,.5,1) calc(.35s + var(--i) * .09s); }
+.map-legend .pin-key { width: .875rem; height: .875rem; border-radius: 50%; background: var(--navy); border: 2px solid #fff; box-shadow: 0 0 0 1px var(--navy); }
+@media (prefers-reduced-motion: reduce) { .js .map-card .njpin__stem { transition: none; } .js .map-card:not(.is-visible) .njpin__stem { transform: rotate(var(--a)); } }

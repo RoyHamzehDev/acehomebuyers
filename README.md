@@ -91,6 +91,8 @@ from the hero illustration + logo).
   93 Lambert Pl, Paramus (Sep 2026); 1022 Anderson Ave, Fort Lee (Oct 2026);
   1051 Harvard Pl, Fort Lee (just acquired). Prices are deliberately not shown on the site.
 - **Property photos** (`deal-1..6.jpg`, `property-1..3.jpg`): cropped from `assets/Closed Properties`. Five are Google Street View captures and one (1022 Anderson Ave) is an NJMLS listing photo; each card carries a small credit line. Swap in Ace's own photos (same file names) when you have them.
+- **Map pins**: the six closed homes stand as photo pins on the 3D NJ map (coordinates from the US Census geocoder). To add one, put it in the CLOSED list in `scripts/build-nj-map.mjs` and run `npm run map` in `/scripts`; h/dx set the stem height and lean so nearby pins fan out.
+- **Seller videos** play without a name or quote. To caption one, add `data-name` and `data-place` to its button.
 - The raw folders `assets/Team/`, `assets/Testimonials/` and `assets/Closed Properties/` are kept out of git;
   the site uses the processed copies.
 

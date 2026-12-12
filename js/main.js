@@ -524,6 +524,29 @@
       }
     });
 
+    // Closed-home pins: label on hover/focus; tap toggles on touch
+    var pins = $$('.njpin', host);
+    function showPin(pin) {
+      pins.forEach(function (x) { x.classList.toggle('is-on', x === pin); });
+      lift.innerHTML = '';
+      tip.innerHTML = pin.getAttribute('data-title') + ' <small>· ' + pin.getAttribute('data-status') + '</small>';
+      var r = $('.njpin__head', pin).getBoundingClientRect(), h = host.getBoundingClientRect();
+      tip.style.left = (r.left + r.width / 2 - h.left) + 'px';
+      tip.style.top = (r.top - h.top - 4) + 'px';
+      tip.hidden = false;
+    }
+    function hidePin() { pins.forEach(function (x) { x.classList.remove('is-on'); }); tip.hidden = true; }
+    pins.forEach(function (pin) {
+      pin.addEventListener('pointerenter', function (e) { if (e.pointerType !== 'touch') showPin(pin); });
+      pin.addEventListener('pointerleave', function (e) { if (e.pointerType !== 'touch' && document.activeElement !== pin) hidePin(); });
+      pin.addEventListener('focus', function () { showPin(pin); });
+      pin.addEventListener('blur', hidePin);
+      // second tap on the same pin closes it (state read before focus opens it)
+      var wasOn = false;
+      pin.addEventListener('pointerdown', function (e) { wasOn = e.pointerType === 'touch' && pin.classList.contains('is-on'); });
+      pin.addEventListener('click', function (e) { if (e.detail && wasOn) { hidePin(); pin.blur(); } else showPin(pin); });
+    });
+
     // Desktop only: tilt follows the mouse a few degrees
     var fine = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
     var card = host.closest('.map-card') || host;
@@ -613,8 +636,10 @@
     $$('[data-video]').forEach(function (btn) {
       btn.addEventListener('click', function () {
         dlg.classList.toggle('modal--portrait', btn.hasAttribute('data-portrait'));
-        title.textContent = btn.getAttribute('data-name') || '';
+        var who = btn.getAttribute('data-name');
+        title.textContent = who || 'Seller story';            // still labels the dialog for screen readers
         place.textContent = btn.getAttribute('data-place') || '';
+        title.parentNode.hidden = !who;                       // no name → no caption bar
         missing.hidden = true;
         var v = document.createElement('video');
         v.controls = true; v.playsInline = true; v.preload = 'metadata';

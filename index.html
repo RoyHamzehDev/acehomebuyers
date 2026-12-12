@@ -449,7 +449,7 @@
   <!-- NJ-MAP:START -->
   <svg class="njmap" viewBox="0 0 440 640" role="group" aria-labelledby="njmap-title njmap-desc">
     <title id="njmap-title">New Jersey county map</title>
-    <desc id="njmap-desc">Counties shaded sky blue are where Ace Home Buyers is buying now. Use arrow keys to move between counties; press Enter to highlight one in the list.</desc>
+    <desc id="njmap-desc">Counties shaded sky blue are where Ace Home Buyers is buying now. Use arrow keys to move between counties; press Enter to highlight one in the list. Pins mark homes Ace has closed on.</desc>
     <defs>
       <path id="nj-outline" d="M103,400.6L113.6,392.2L128.4,390.2L138.2,386.7L150.6,381.6L152.5,365.8L164.2,358.6L179,345.8L198.7,338.2L206.1,328.5L212.2,330L222,323.3L214.1,308.9L201.8,301L197.6,291L184.8,280.6L180.6,267.6L165.3,263.9L162.9,255.2L164.2,237L158.2,229.9L147.8,230.8L143,224.6L141.8,220.7L141.3,212.1L145.6,206.4L140.7,202.1L146.3,183L153,184L167.1,162.4L159.3,150.4L155.7,140.4L153.3,135.8L171.5,124.6L181.2,112.4L177,112.9L189.1,102.6L195.8,93.2L204.3,69.5L217.6,56.3L227.2,53.8L282,88.1L304.4,101.6L308.6,103.7L360.2,133.7L362,133.9L358.5,151.6L355.5,159.7L347.2,178.1L343,185.8L340.6,198.3L337,202.6L332.8,209.1L317.6,212.8L310.3,215.9L310.4,224.4L308,232.1L302.5,235.2L300.7,244.8L300.8,253L306.9,255.7L322.1,254.8L336.8,263.2L345.4,264.9L347.7,256.4L350.3,273.6L348.6,294.2L340.3,329.2L340.3,334.1L332.6,376.6L329.7,409.8L305.2,456.1L292.9,468.7L294.8,473.3L288.6,483.8L267.6,503.2L253.4,513.2L236.6,530.9L223.5,553.5L209.8,582.1L197.3,593.6L185.5,596.2L178.6,593.5L182.4,576.6L191.8,558L193.7,544.8L188.8,540.6L169.5,536.9L165.8,532L154.6,532.6L150.2,539.4L144.7,534.8L143.5,525.8L132.4,518.6L130.6,512.8L124.3,515.1L115.1,502L110.8,503.5L104,494.4L99.7,492.2L93.6,481.4L81.9,476.5L85.9,449.7L78.6,444.1L78,438.7L86.8,426.3L92.4,420.2L95.6,408.6L103.6,402.3Z"/>
       <filter id="nj-soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="9"/></filter>
@@ -486,13 +486,22 @@
       <text class="njmap__label njmap__label--water" x="338.1" y="444.5" transform="rotate(-63.2 338.1 444.5)">ATLANTIC OCEAN</text>
       <text class="njmap__label" x="104.5" y="182.1">PA</text>
     </g>
+    <g class="njmap__spots" aria-hidden="true"><circle class="njmap__spot" cx="330.6" cy="121.4" r="2.6"/><circle class="njmap__spot" cx="331.9" cy="138.7" r="2.6"/><circle class="njmap__spot" cx="349.2" cy="142.3" r="2.6"/><circle class="njmap__spot" cx="346.2" cy="168.5" r="2.6"/><circle class="njmap__spot" cx="346.9" cy="169.8" r="2.6"/><circle class="njmap__spot" cx="347.3" cy="170.3" r="2.6"/></g>
   </svg>
+  <div class="njpins" role="group" aria-label="Homes Ace has closed on">
+  <button class="njpin" type="button" style="--x:75.1%;--y:19%;--h:59.1;--a:-18.7deg;--i:0" data-title="100 Oak Dr, Upper Saddle River" data-status="Closed 2026" aria-label="100 Oak Dr, Upper Saddle River: closed 2026"><span class="njpin__stem"><span class="njpin__head"><img src="assets/deal-3.jpg" alt="" width="900" height="600" loading="lazy" decoding="async"></span></span></button>
+  <button class="njpin" type="button" style="--x:75.4%;--y:21.7%;--h:43.3;--a:-40.3deg;--i:1" data-title="93 Lambert Pl, Paramus" data-status="Closed Sep 2026" aria-label="93 Lambert Pl, Paramus: closed sep 2026"><span class="njpin__stem"><span class="njpin__head"><img src="assets/deal-4.jpg" alt="" width="900" height="600" loading="lazy" decoding="async"></span></span></button>
+  <button class="njpin" type="button" style="--x:79.4%;--y:22.2%;--h:78.5;--a:-6.6deg;--i:2" data-title="72 Stewart St, Demarest" data-status="Closed Feb 2026" aria-label="72 Stewart St, Demarest: closed feb 2026"><span class="njpin__stem"><span class="njpin__head"><img src="assets/deal-1.jpg" alt="" width="900" height="600" loading="lazy" decoding="async"></span></span></button>
+  <button class="njpin" type="button" style="--x:78.7%;--y:26.3%;--h:93.4;--a:13deg;--i:3" data-title="257 10th St, Palisades Park" data-status="Closed May 2026" aria-label="257 10th St, Palisades Park: closed may 2026"><span class="njpin__stem"><span class="njpin__head"><img src="assets/deal-2.jpg" alt="" width="900" height="600" loading="lazy" decoding="async"></span></span></button>
+  <button class="njpin" type="button" style="--x:78.8%;--y:26.5%;--h:65.8;--a:28.1deg;--i:4" data-title="1051 Harvard Pl, Fort Lee" data-status="Just acquired" aria-label="1051 Harvard Pl, Fort Lee: just acquired"><span class="njpin__stem"><span class="njpin__head"><img src="assets/deal-6.jpg" alt="" width="900" height="600" loading="lazy" decoding="async"></span></span></button>
+  <button class="njpin" type="button" style="--x:78.9%;--y:26.6%;--h:48;--a:2.4deg;--i:5" data-title="1022 Anderson Ave, Fort Lee" data-status="Closed Oct 2026" aria-label="1022 Anderson Ave, Fort Lee: closed oct 2026"><span class="njpin__stem"><span class="njpin__head"><img src="assets/deal-5.jpg" alt="" width="900" height="600" loading="lazy" decoding="async"></span></span></button>
+  </div>
   <!-- NJ-MAP:END -->
             </div>
             <div class="nj3d__tip" aria-hidden="true" hidden></div>
           </div>
           <p class="sr-only" id="county-status" role="status" aria-live="polite"></p>
-          <div class="map-legend" aria-hidden="true"><span><i></i>Buying now</span><span><i class="off"></i>Call us</span></div>
+          <div class="map-legend" aria-hidden="true"><span><i></i>Buying now</span><span><i class="off"></i>Call us</span><span><b class="pin-key"></b>Homes we've closed</span></div>
           <div class="county-list" id="county-list"></div>
         </div>
         <div class="reveal">
@@ -620,7 +629,7 @@
   </section>
 
   <!-- ===== 11. VIDEO TESTIMONIALS ====================================== -->
-  <!-- Seller videos: assets/testimonial-1..3.mp4 (from assets/Testimonials, compressed) + posters. TODO: seller names, towns and a short quote for each. -->
+  <!-- Seller videos: assets/testimonial-1..3.mp4 (from assets/Testimonials, compressed) + posters. Names and quotes left off on purpose; add data-name/data-place to a button to caption its video. -->
   <section class="section" id="reviews" aria-labelledby="reviews-title">
     <div class="container">
       <div class="section-head section-head--center reveal">
@@ -633,18 +642,15 @@
          data-marquee="clickable": looped copies stay mouse-clickable (they open the same video). -->
     <div class="marquee marquee--stories reveal" data-marquee="clickable">
       <ul class="marquee__track" aria-label="Seller video stories">
-        <li><button class="testimonial testimonial--portrait" type="button" data-video="assets/testimonial-1.mp4" data-poster="assets/testimonial-1.jpg" data-portrait data-name="[Seller name]" data-place="[Town], NJ">
+        <li><button class="testimonial testimonial--portrait" type="button" data-video="assets/testimonial-1.mp4" data-poster="assets/testimonial-1.jpg" data-portrait>
           <span class="media media--dark"><img src="assets/testimonial-1.jpg" alt="" width="576" height="1024" loading="lazy"><span class="play" aria-hidden="true"><svg><use href="#i-play"/></svg></span></span>
-          <span class="testimonial__meta"><span class="testimonial__quote">"[Testimonial quote]"</span><span class="testimonial__who"><strong>[Seller name]</strong> · [Town], NJ</span></span>
-          <span class="sr-only">Play video</span></button></li>
-        <li><button class="testimonial testimonial--portrait" type="button" data-video="assets/testimonial-2.mp4" data-poster="assets/testimonial-2.jpg" data-portrait data-name="[Seller name]" data-place="[Town], NJ">
+          <span class="sr-only">Play seller story 1</span></button></li>
+        <li><button class="testimonial testimonial--portrait" type="button" data-video="assets/testimonial-2.mp4" data-poster="assets/testimonial-2.jpg" data-portrait>
           <span class="media media--dark"><img src="assets/testimonial-2.jpg" alt="" width="576" height="1024" loading="lazy"><span class="play" aria-hidden="true"><svg><use href="#i-play"/></svg></span></span>
-          <span class="testimonial__meta"><span class="testimonial__quote">"[Testimonial quote]"</span><span class="testimonial__who"><strong>[Seller name]</strong> · [Town], NJ</span></span>
-          <span class="sr-only">Play video</span></button></li>
-        <li><button class="testimonial testimonial--portrait" type="button" data-video="assets/testimonial-3.mp4" data-poster="assets/testimonial-3.jpg" data-portrait data-name="[Seller name]" data-place="[Town], NJ">
+          <span class="sr-only">Play seller story 2</span></button></li>
+        <li><button class="testimonial testimonial--portrait" type="button" data-video="assets/testimonial-3.mp4" data-poster="assets/testimonial-3.jpg" data-portrait>
           <span class="media media--dark"><img src="assets/testimonial-3.jpg" alt="" width="576" height="1024" loading="lazy"><span class="play" aria-hidden="true"><svg><use href="#i-play"/></svg></span></span>
-          <span class="testimonial__meta"><span class="testimonial__quote">"[Testimonial quote]"</span><span class="testimonial__who"><strong>[Seller name]</strong> · [Town], NJ</span></span>
-          <span class="sr-only">Play video</span></button></li>
+          <span class="sr-only">Play seller story 3</span></button></li>
       </ul>
     </div>
     <div class="container marquee__controls">
@@ -659,7 +665,7 @@
       <div class="modal__media">
         <div class="modal__missing" hidden><svg class="icon" aria-hidden="true"><use href="#i-video"/></svg><p>This video hasn't been added yet.</p></div>
       </div>
-      <div class="modal__caption"><h2 id="video-modal-title">[Seller name]</h2><p id="video-modal-place">[Town], NJ</p></div>
+      <div class="modal__caption"><h2 id="video-modal-title">Seller story</h2><p id="video-modal-place"></p></div>
     </dialog>
   </section>
 
