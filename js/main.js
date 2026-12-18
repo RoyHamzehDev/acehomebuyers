@@ -16,7 +16,7 @@
        anything. All four forms (seller, agent, wholesaler, contact) use it. */
     WEB3FORMS_ACCESS_KEY: '8423baf0-d574-4f84-aa54-c4b9a386eaa3',
     WEB3FORMS_ENDPOINT: 'https://api.web3forms.com/submit',
-    FROM_NAME: 'Ace Home Buyers website',
+    FROM_NAME: 'ACE Home Buyers website',
 
     /* ---- Stat tiles ("What we do") --------------------------------------
        Numbers count up when scrolled into view (instantly with reduced motion).
@@ -401,13 +401,13 @@
       var diff = ace - trad, head = $('#ns-diff'), body = $('#ns-diff-note');
       if (Math.abs(diff) < 500) {
         head.textContent = 'About even: within ' + money(500) + ' either way.';
-        body.textContent = 'And with Ace Home Buyers you skip ' + money(costs) + ' in fees, repairs, and months of waiting.';
+        body.textContent = 'And with ACE Home Buyers you skip ' + money(costs) + ' in fees, repairs, and months of waiting.';
       } else if (diff > 0) {
-        head.textContent = 'With Ace Home Buyers you keep ' + money(diff) + ' more.';
+        head.textContent = 'With ACE Home Buyers you keep ' + money(diff) + ' more.';
         body.textContent = 'And you skip ' + money(costs) + ' in fees, repairs, and months of waiting.';
       } else {
         head.textContent = 'A traditional sale nets about ' + money(-diff) + ' more, on paper.';
-        body.textContent = 'With Ace Home Buyers you skip ' + money(costs) + ' in fees, repairs, and months of waiting, with no buyer financing to fall through and a date you pick.';
+        body.textContent = 'With ACE Home Buyers you skip ' + money(costs) + ' in fees, repairs, and months of waiting, with no buyer financing to fall through and a date you pick.';
       }
     }
     root.addEventListener('input', calc);
