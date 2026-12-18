@@ -574,24 +574,20 @@ input[type="range"].range:focus-visible::-moz-range-thumb { box-shadow: 0 0 0 3p
 .county.is-selected { background: var(--sky); color: var(--navy); font-weight: 600; }
 .markets h3 { margin-bottom: var(--space-2); }
 .property-list { list-style: none; padding: 0; display: grid; gap: var(--space-2); }
-/* Wide screens: the list matches the map's height and scrolls once more
-   closings are added, instead of stretching the page. height: 0 keeps the
-   cards from defining the row; min-height: 100% then fills the map column. */
+/* Wide screens: show a full column of cards beside the map and scroll the
+   rest. Cards keep their natural height (a fixed column height was squeezing
+   them, because .card uses overflow:hidden). */
 @media (min-width: 64em) {
-  .markets { align-items: stretch; }
-  .acquisitions {
-    display: flex; flex-direction: column;
-    height: 0; min-height: 100%;
-  }
   .acquisitions .property-list {
-    flex: 1 1 auto;
-    min-height: 0;
+    max-height: 46rem;
     overflow-y: auto;
     overscroll-behavior: contain;
-    padding: .2rem .4rem .35rem .15rem;
+    grid-auto-rows: max-content;
+    padding: .15rem .4rem .35rem .1rem;
     scrollbar-width: thin;
     scrollbar-color: var(--line-strong) transparent;
   }
+  .acquisitions .property { min-height: 6.5rem; }
   .acquisitions .property-list::-webkit-scrollbar { width: .5rem; }
   .acquisitions .property-list::-webkit-scrollbar-thumb { background: var(--line-strong); border-radius: var(--radius-pill); }
 }
@@ -1163,7 +1159,7 @@ main > .section:nth-of-type(even)::after { right: auto; left: -3.5rem; transform
   transform-origin: 50% 100%; transform: rotate(var(--a));
 }
 .njpin__head {
-  position: absolute; left: 50%; top: 0; width: calc(24 * var(--u)); height: calc(24 * var(--u));
+  position: absolute; left: 50%; top: 0; width: calc(16 * var(--u)); height: calc(16 * var(--u));
   transform: translate(-50%, -88%) rotate(calc(-1 * var(--a)));
   border-radius: 50%; overflow: hidden; background: var(--navy);
   border: 2px solid #fff; box-shadow: 0 3px 8px rgba(23,26,61,.35);
@@ -1177,6 +1173,6 @@ main > .section:nth-of-type(even)::after { right: auto; left: -3.5rem; transform
 .njpin:hover, .njpin:focus-visible, .njpin.is-on { z-index: 80; }
 /* drop in when the map scrolls into view */
 .js .map-card:not(.is-visible) .njpin__stem { transform: rotate(var(--a)) scaleY(0); }
-.js .map-card .njpin__stem { transition: transform .5s cubic-bezier(.3,1.5,.5,1) calc(.35s + var(--i) * .09s); }
+.js .map-card .njpin__stem { transition: transform .5s cubic-bezier(.3,1.5,.5,1) calc(.25s + min(var(--i), 12) * .05s); }
 .map-legend .pin-key { width: .875rem; height: .875rem; border-radius: 50%; background: var(--navy); border: 2px solid #fff; box-shadow: 0 0 0 1px var(--navy); }
 @media (prefers-reduced-motion: reduce) { .js .map-card .njpin__stem { transition: none; } .js .map-card:not(.is-visible) .njpin__stem { transform: rotate(var(--a)); } }
