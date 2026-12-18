@@ -929,6 +929,28 @@ html:not(.js) .faq__a { grid-template-rows: 1fr; visibility: visible; }
 .agent-card dl { display: flex; gap: var(--space-4); margin: 0; }
 .agent-card dt { font-size: .75rem; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-muted); }
 .agent-card dd { margin: 0; font-family: var(--font-head); font-size: var(--step-2); font-weight: 700; color: var(--navy); }
+.agent-zillow {
+  display: grid; grid-template-columns: 4.75rem minmax(0, 1fr); gap: .875rem; align-items: center;
+  margin: .25rem 0; padding: .75rem .875rem; border-radius: var(--radius-sm); background: var(--sky-50);
+}
+.agent-zillow__photo {
+  width: 4.75rem; height: 4.75rem; border-radius: 50%; object-fit: cover; object-position: center 18%;
+  border: 2px solid var(--white); box-shadow: 0 0 0 1px var(--line);
+}
+.agent-zillow__eyebrow {
+  margin: 0; font-size: .6875rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--sky-ink);
+}
+.agent-zillow__rating {
+  display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .45rem; margin: .2rem 0 0;
+  color: var(--navy); font-size: var(--step--1);
+}
+.agent-zillow__rating strong { font-family: var(--font-head); font-weight: 700; }
+.agent-zillow__star { width: 1rem; height: 1rem; color: var(--sky); flex: none; }
+.agent-zillow__profile {
+  display: inline-flex; align-items: center; gap: .25rem; margin-top: .3rem;
+  font-size: var(--step--1); font-weight: 600; color: var(--navy); text-decoration: none;
+}
+.agent-zillow__profile:hover { color: var(--sky-ink); text-decoration: underline; }
 .tiers__title { margin-top: var(--space-6); margin-bottom: var(--space-3); font-size: var(--step-3); }
 .tiers { list-style: none; padding: 0; display: grid; gap: var(--space-2); }
 @media (min-width: 48em) { .tiers { grid-template-columns: repeat(3, 1fr); gap: var(--space-3); } }
