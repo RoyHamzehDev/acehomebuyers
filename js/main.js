@@ -19,11 +19,11 @@
     FROM_NAME: 'Ace Home Buyers website',
 
     /* ---- Stat tiles ("What we do") --------------------------------------
-       TODO: put real numbers here. While value is null the tile shows "XX".
-       Numbers count up when scrolled into view (instantly with reduced motion). */
+       Numbers count up when scrolled into view (instantly with reduced motion).
+       While value is null the tile shows "XX". */
     stats: {
-      homes:  { value: null, prefix: '',  suffix: '+' },  // homes purchased
-      days:   { value: null, prefix: '',  suffix: ' days' },  // average time to close
+      homes:  { value: 150, prefix: '',  suffix: '+' },  // homes purchased
+      days:   { value: 30,  prefix: '',  suffix: ' days' },  // average time to close
       fees:   { value: 0,    prefix: '$', suffix: ''  },  // fees/commissions charged to sellers ($0)
     },
 
@@ -45,7 +45,7 @@
       concessionsPct: 2,       // % buyer credits / concessions
       carrying: 6000,          // $ mortgage, taxes, insurance, utilities while listed
       repairs: 15000,          // $ repairs a buyer's inspection will ask for
-      asIsPct: 20              // % — Ace as-is adjustment: the cash offer = sale price minus this % (TODO: your real range)
+      asIsPct: 20              // % taken off the sale price for an as-is cash offer
     },
 
     /* ---- Partner earnings estimator defaults --------------------------- */

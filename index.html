@@ -54,7 +54,7 @@
       "@type": "OpeningHoursSpecification",
       "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
       "opens": "08:00",
-      "closes": "20:00"
+      "closes": "21:00"
     }]
   }
   </script>
@@ -261,10 +261,9 @@
         <h2 id="about-title">Selling your home, <span class="draw-underline">handled</span>.</h2>
         <p>We handle the entire process for you: comps, paperwork, repairs, and closing. You skip the listing, the showings, and the long wait on a buyer's mortgage. Our operators carry the load.</p>
       </div>
-      <!-- TODO: real numbers go in CONFIG.stats in js/main.js. Until then the number shows "XX". -->
       <ul class="statband reveal" aria-label="Ace Home Buyers by the numbers">
-        <li><span class="stat__value" data-stat="homes">XX+</span><span class="stat__label">homes purchased</span></li>
-        <li><span class="stat__value" data-stat="days">XX days</span><span class="stat__label">average time to close</span></li>
+        <li><span class="stat__value" data-stat="homes">150+</span><span class="stat__label">homes purchased</span></li>
+        <li><span class="stat__value" data-stat="days">30 days</span><span class="stat__label">average time to close</span></li>
         <li><span class="stat__value" data-stat="fees">$0</span><span class="stat__label">in fees or commissions</span></li>
       </ul>
 
@@ -358,9 +357,9 @@
             <legend>Ace Home Buyers cash offer</legend>
             <div class="calc-grid">
               <div class="calc-field"><label for="ns-offer">Ace Home Buyers as-is adjustment</label>
-                <div class="affix affix--pct"><input id="ns-offer" name="asIsPct" type="number" inputmode="decimal" min="0" max="60" step="1"><span class="post">%</span></div></div>
+                <div class="affix affix--pct"><input id="ns-offer" name="asIsPct" type="number" inputmode="decimal" min="0" max="60" step="1" value="20"><span class="post">%</span></div></div>
             </div>
-            <p class="note" style="margin-top:var(--space-2)">We buy as-is, so our cash offer reflects the home's current condition. Your real number comes after a quick local walkthrough.</p>
+            <p class="note" style="margin-top:var(--space-2)">For as-is condition, the cash offer takes 20% off the sale price. Your real number comes after a quick local walkthrough.</p>
           </fieldset>
         </form>
 
@@ -504,7 +503,7 @@
           <div class="map-legend" aria-hidden="true"><span><i></i>Buying now</span><span><i class="off"></i>Call us</span><span><b class="pin-key"></b>Homes we've closed</span></div>
           <div class="county-list" id="county-list"></div>
         </div>
-        <div class="reveal">
+        <div class="acquisitions reveal">
           <h3>Latest acquisitions</h3>
           <ul class="property-list">
             <li class="card property">
@@ -609,7 +608,7 @@
             <div><small>Per deal</small><output id="earn-per">$0</output></div>
             <div><small>You could earn / yr</small><output id="earn-year">$0</output></div>
           </div>
-          <p class="disclaimer"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><span>Estimate only · [X]+ homes bought with partners like you. Actual fees are agreed in writing on each deal.</span></p>
+          <p class="disclaimer"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><span>Estimate only · 30+ homes bought with partners like you. Actual fees are agreed in writing on each deal.</span></p>
         </form>
 
         <div class="partner-cards reveal">
@@ -621,7 +620,7 @@
           <a class="partner-card" href="wholesalers.html">
             <h3>Assign us the contract and we fund it. <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></h3>
             <p>We're a cash buyer that closes on time, every time. There's no retrading at the table and no last-minute surprises, just a clean assignment.</p>
-            <ul class="spade-list"><li>[100]% on-time funding</li><li>No retrade</li><li>Repeat-buyer relationships</li></ul>
+            <ul class="spade-list"><li>[100]% on-time funding</li><li>Proof of funds</li><li>Repeat-buyer relationships</li></ul>
           </a>
         </div>
       </div>
@@ -634,7 +633,7 @@
     <div class="container">
       <div class="section-head section-head--center reveal">
         <p class="eyebrow"><svg class="spade" aria-hidden="true"><use href="#i-spade"/></svg>Seller stories</p>
-        <h2 id="reviews-title">[Hundreds of] homeowners, in their own words.</h2>
+        <h2 id="reviews-title">Homeowners, in their own words.</h2>
         <p>These are sellers we bought from, telling you how it went.</p>
       </div>
     </div>
@@ -699,7 +698,7 @@
           <div class="faq__item"><h3 class="faq__q"><button class="faq__btn" type="button" aria-expanded="false" aria-controls="faq-8" id="faq-8-btn">What if I have a mortgage, liens or tenants?<span class="faq__icon" aria-hidden="true"><svg class="icon"><use href="#i-chevron-down"/></svg></span></button></h3>
           <div class="faq__a" id="faq-8" role="region" aria-labelledby="faq-8-btn"><div><p>That's common, and it's fine. The title company pays off your mortgage and any liens from the sale at closing. Behind on payments or facing a foreclosure date? Tell us early so we can close before it. Tenants can stay. We'll take over the lease or work out a move-out plan with you.</p></div></div></div>
           <div class="faq__item"><h3 class="faq__q"><button class="faq__btn" type="button" aria-expanded="false" aria-controls="faq-9" id="faq-9-btn">What happens after I submit the form?<span class="faq__icon" aria-hidden="true"><svg class="icon"><use href="#i-chevron-down"/></svg></span></button></h3>
-          <div class="faq__a" id="faq-9" role="region" aria-labelledby="faq-9-btn"><div><p>We call within [X] business hours to ask a few questions about the house. Then we book one walkthrough, and you get a written offer within [X] hours of it. You're under no obligation at any point.</p></div></div></div>
+          <div class="faq__a" id="faq-9" role="region" aria-labelledby="faq-9-btn"><div><p>We call within 60 minutes to ask a few questions about the house. Then we book one walkthrough, and you get a written offer within 60 minutes of it. You're under no obligation at any point.</p></div></div></div>
         </div>
       </div>
     </div>
@@ -763,7 +762,7 @@
         </form>
         <div class="form-done" hidden tabindex="-1"><img class="form-done__art" src="assets/illustrations/success-mailbox.svg" alt="" width="240" height="180" loading="lazy">
           <h3>Got it. Thank you.</h3>
-          <p>We'll call you within [X] business hours. Want to talk sooner? Call <a href="tel:+12016949663">(201) 694-9663</a>.</p>
+          <p>We'll call you within 60 minutes. Want to talk sooner? Call <a href="tel:+12016949663">(201) 694-9663</a>.</p>
         </div>
       </div>
     </div>
@@ -813,7 +812,7 @@
         <ul class="footer-contact">
           <li><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg><a href="tel:+12016949663">(201) 694-9663</a></li>
           <li><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg><a href="mailto:info@AceHomeBuyersUSA.com">info@AceHomeBuyersUSA.com</a></li>
-          <li><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg><span>SMS replies Mon–Sat, [8am–9pm] ET</span></li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg><span>SMS replies Mon–Sat, 8am–9pm ET</span></li>
         </ul>
       </div>
     </div>
