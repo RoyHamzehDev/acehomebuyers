@@ -47,12 +47,18 @@ const countyPaths = counties.map((f, i) => {
 // (CSS counter-rotation); h = stem height and dx = sideways lean, both in viewBox units, hand-tuned
 // so pins on the same few blocks fan out instead of stacking.
 const CLOSED = [
-  { img: 'deal-3', street: '100 Oak Dr',        town: 'Upper Saddle River', status: 'Closed 2026',     ll: [-74.08076, 41.05380], h: 56, dx: -19 },
-  { img: 'deal-4', street: '93 Lambert Pl',     town: 'Paramus',            status: 'Closed Sep 2026', ll: [-74.07363, 40.97606], h: 33, dx: -28 },
-  { img: 'deal-1', street: '72 Stewart St',     town: 'Demarest',           status: 'Closed Feb 2026', ll: [-73.97135, 40.95942], h: 78, dx: -9 },
-  { img: 'deal-2', street: '257 10th St',       town: 'Palisades Park',     status: 'Closed May 2026', ll: [-73.98977, 40.84224], h: 91, dx: 21 },
-  { img: 'deal-6', street: '1051 Harvard Pl',   town: 'Fort Lee',           status: 'Just acquired',   ll: [-73.98591, 40.83635], h: 58, dx: 31 },
-  { img: 'deal-5', street: '1022 Anderson Ave', town: 'Fort Lee',           status: 'Closed Oct 2026', ll: [-73.98370, 40.83439], h: 48, dx: 2 },
+  { img: 'deal-3',  street: '100 Oak Dr',          town: 'Upper Saddle River', status: 'Closed 2026',     ll: [-74.08076, 41.05380], h: 56, dx: -19 },
+  { img: 'deal-4',  street: '93 Lambert Pl',       town: 'Paramus',            status: 'Closed Sep 2026', ll: [-74.07363, 40.97606], h: 33, dx: -28 },
+  { img: 'deal-1',  street: '72 Stewart St',       town: 'Demarest',           status: 'Closed Feb 2026', ll: [-73.97135, 40.95942], h: 78, dx: -9 },
+  { img: 'deal-9',  street: '253 Intervale Rd',    town: 'Teaneck',            status: 'Closed',          ll: [-73.9901433, 40.90636], h: 62, dx: 18 },
+  { img: 'deal-11', street: '94 Irving Pl',        town: 'Garfield',           status: 'Closed',          ll: [-74.0998462, 40.8765566], h: 50, dx: -22 },
+  { img: 'deal-8',  street: '62 Runyon Rd',        town: 'Clifton',            status: 'Closed',          ll: [-74.1598468, 40.8624678], h: 70, dx: 14 },
+  { img: 'deal-2',  street: '257 10th St',         town: 'Palisades Park',     status: 'Closed May 2026', ll: [-73.98977, 40.84224], h: 91, dx: 21 },
+  { img: 'deal-6',  street: '1051 Harvard Pl',     town: 'Fort Lee',           status: 'Just acquired',   ll: [-73.98591, 40.83635], h: 58, dx: 31 },
+  { img: 'deal-5',  street: '1022 Anderson Ave',   town: 'Fort Lee',           status: 'Closed Oct 2026', ll: [-73.98370, 40.83439], h: 48, dx: 2 },
+  { img: 'deal-7',  street: '473 Oakdene Ave',     town: 'Cliffside Park',     status: 'Closed',          ll: [-73.9933193, 40.8270715], h: 84, dx: -34 },
+  { img: 'deal-12', street: '110 Canterbury Ave',  town: 'North Arlington',    status: 'Closed',          ll: [-74.1216274, 40.7963559], h: 46, dx: -16 },
+  { img: 'deal-10', street: '209 Hamilton St',     town: 'Harrison',           status: 'Closed',          ll: [-74.1603285, 40.7473061], h: 64, dx: 20 },
 ];
 const deg = r => Math.round(r * 1800 / Math.PI) / 10;
 const closed = CLOSED.map(c => ({ ...c, p: pt(c.ll) })).sort((a, b) => a.p[1] - b.p[1]);   // back to front

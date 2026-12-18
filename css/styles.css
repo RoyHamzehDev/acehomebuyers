@@ -574,14 +574,21 @@ input[type="range"].range:focus-visible::-moz-range-thumb { box-shadow: 0 0 0 3p
 .county.is-selected { background: var(--sky); color: var(--navy); font-weight: 600; }
 .markets h3 { margin-bottom: var(--space-2); }
 .property-list { list-style: none; padding: 0; display: grid; gap: var(--space-2); }
-/* Wide screens: the list scrolls beside the map once more closings are added,
-   instead of stretching the page. Three cards stay fully visible (no scrollbar). */
+/* Wide screens: the list matches the map's height and scrolls once more
+   closings are added, instead of stretching the page. height: 0 keeps the
+   cards from defining the row; min-height: 100% then fills the map column. */
 @media (min-width: 64em) {
+  .markets { align-items: stretch; }
+  .acquisitions {
+    display: flex; flex-direction: column;
+    height: 0; min-height: 100%;
+  }
   .acquisitions .property-list {
-    max-height: 48rem;
+    flex: 1 1 auto;
+    min-height: 0;
     overflow-y: auto;
     overscroll-behavior: contain;
-    padding: .2rem .4rem .2rem .15rem;
+    padding: .2rem .4rem .35rem .15rem;
     scrollbar-width: thin;
     scrollbar-color: var(--line-strong) transparent;
   }
