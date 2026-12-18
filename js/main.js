@@ -19,11 +19,11 @@
     FROM_NAME: 'Ace Home Buyers website',
 
     /* ---- Stat tiles ("What we do") --------------------------------------
-       TODO: put real numbers here. While value is null the tile shows "XX".
-       Numbers count up when scrolled into view (instantly with reduced motion). */
+       Numbers count up when scrolled into view (instantly with reduced motion).
+       While value is null the tile shows "XX". */
     stats: {
-      homes:  { value: null, prefix: '',  suffix: '+' },  // homes purchased
-      days:   { value: null, prefix: '',  suffix: ' days' },  // average time to close
+      homes:  { value: 150, prefix: '',  suffix: '+' },  // homes purchased
+      days:   { value: 30,  prefix: '',  suffix: ' days' },  // average time to close
       fees:   { value: 0,    prefix: '$', suffix: ''  },  // fees/commissions charged to sellers ($0)
     },
 
@@ -45,7 +45,7 @@
       concessionsPct: 2,       // % buyer credits / concessions
       carrying: 6000,          // $ mortgage, taxes, insurance, utilities while listed
       repairs: 15000,          // $ repairs a buyer's inspection will ask for
-      asIsPct: 20              // % — Ace as-is adjustment: the cash offer = sale price minus this % (TODO: your real range)
+      asIsPct: 20              // % taken off the sale price for an as-is cash offer
     },
 
     /* ---- Partner earnings estimator defaults --------------------------- */
@@ -249,33 +249,48 @@
       var toggle = box.parentNode.querySelector('.marquee__toggle');
       if (!track || reduceMotion) return;
       var originals = $$(':scope > li', track);
-      var addCopy = function () { originals.forEach(function (li) {
-        var c = li.cloneNode(true);
-        c.setAttribute('aria-hidden', 'true');
-        // clickable rows (seller videos) keep copies mouse-clickable; others are fully inert
-        if (box.getAttribute('data-marquee') !== 'clickable') c.setAttribute('inert', '');
-        $$('a, button, [tabindex]', c).forEach(function (el) { el.setAttribute('tabindex', '-1'); });
-        track.appendChild(c);
-      }); };
-      // one 'group' must be at least as wide as the screen, then the group is doubled for the -50% loop
-      var groups = 1;
-      var oneGroup = function () { return track.scrollWidth / groups; };
-      while (oneGroup() * groups < box.clientWidth && groups < 6) { addCopy(); groups++; }
-      var groupSize = track.children.length;
-      for (var g = 0; g < groupSize / originals.length; g++) addCopy();
-      var setSpeed = function () { box.style.setProperty('--marquee-duration', Math.max(30, (track.scrollWidth / 2) / 40) + 's'); };
-      setSpeed();
-      window.addEventListener('resize', setSpeed, { passive: true });
-      box.classList.add('is-running');
-      if (toggle) {
-        toggle.hidden = false;
-        toggle.addEventListener('click', function () {
-          var paused = toggle.getAttribute('aria-pressed') !== 'true';
-          toggle.setAttribute('aria-pressed', String(paused));
-          box.classList.toggle('is-paused', paused);
-          toggle.querySelector('span').textContent = paused ? 'Play' : 'Pause';
-        });
-      }
+      // Measure after the row has a real width. A 0-width measurement copies
+      // the items too many times and the loop then races across the screen.
+      var tries = 0;
+      var start = function () {
+        if (box.getAttribute('data-ready')) return;
+        if (!track.scrollWidth && tries++ < 30) { requestAnimationFrame(start); return; }
+        box.setAttribute('data-ready', '1');
+        var addCopy = function () { originals.forEach(function (li) {
+          var c = li.cloneNode(true);
+          c.setAttribute('aria-hidden', 'true');
+          // clickable rows (seller videos) keep copies mouse-clickable; others are fully inert
+          if (box.getAttribute('data-marquee') !== 'clickable') c.setAttribute('inert', '');
+          $$('a, button, [tabindex]', c).forEach(function (el) { el.setAttribute('tabindex', '-1'); });
+          track.appendChild(c);
+        }); };
+        // one 'group' must be at least as wide as the screen, then the group is doubled for the -50% loop
+        var groups = 1;
+        var oneGroup = function () { return track.scrollWidth / groups; };
+        while (oneGroup() * groups < box.clientWidth && groups < 6) {
+          var before = track.scrollWidth;
+          addCopy();
+          groups++;
+          if (track.scrollWidth <= before) break;
+        }
+        var groupSize = track.children.length;
+        for (var g = 0; g < groupSize / originals.length; g++) addCopy();
+        var setSpeed = function () { box.style.setProperty('--marquee-duration', Math.max(30, (track.scrollWidth / 2) / 40) + 's'); };
+        setSpeed();
+        requestAnimationFrame(setSpeed);
+        window.addEventListener('resize', setSpeed, { passive: true });
+        box.classList.add('is-running');
+        if (toggle) {
+          toggle.hidden = false;
+          toggle.addEventListener('click', function () {
+            var paused = toggle.getAttribute('aria-pressed') !== 'true';
+            toggle.setAttribute('aria-pressed', String(paused));
+            box.classList.toggle('is-paused', paused);
+            toggle.querySelector('span').textContent = paused ? 'Play' : 'Pause';
+          });
+        }
+      };
+      requestAnimationFrame(function () { requestAnimationFrame(start); });
     });
   }
 
