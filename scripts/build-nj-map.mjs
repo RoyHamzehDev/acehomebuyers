@@ -84,6 +84,17 @@ const CLOSED = [
   { img: 'deal-36', street: "133 Phelps Ave", town: "Bergenfield", status: "Closed", ll: [-73.9878766, 40.9342484] },
   { img: 'deal-37', street: "15 Tuttle St", town: "Wallington", status: "Closed", ll: [-74.1095881, 40.8535348] },
   { img: 'deal-6', street: "1051 Harvard Pl", town: "Fort Lee", status: "Just acquired", ll: [-73.98591, 40.83635] },
+  { img: 'deal-38', street: "62 Selvage Ave", town: "Teaneck", status: "Closed Apr 2025", ll: [-74.0047795, 40.8928111] },
+  { img: 'deal-39', street: "795 Old Mill Rd", town: "Franklin Lakes", status: "Closed Apr 2025", ll: [-74.1882667, 41.0209403] },
+  { img: 'deal-40', street: "196 Midwood Rd", town: "Paramus", status: "Closed May 2025", ll: [-74.0864227, 40.9551236] },
+  { img: null, street: "26 William St", town: "Saddle Brook", status: "Closed Jun 2025", ll: [-74.0856831, 40.8950353] },
+  { img: 'deal-42', street: "58 Yantecaw Ave", town: "Bloomfield", status: "Closed Jul 2025", ll: [-74.1913894, 40.8258651] },
+  { img: 'deal-43', street: "109 Bogert St", town: "Teaneck", status: "Closed Sep 2025", ll: [-74.0041682, 40.8986541] },
+  { img: null, street: "44 Old Stone Church Rd", town: "Upper Saddle River", status: "Closed Oct 2025", ll: [-74.0943594, 41.0724723] },
+  { img: 'deal-45', street: "220 Vassar Ave", town: "Newark", status: "Closed Oct 2025", ll: [-74.2171684, 40.7082242] },
+  { img: 'deal-46', street: "112 University Pl", town: "Irvington", status: "Closed Nov 2025", ll: [-74.2253622, 40.7371744] },
+  { img: null, street: "5 Pinehill Rd", town: "Closter", status: "Closed Dec 2025", ll: [-73.9452231, 40.9577071] },
+  { img: 'deal-48', street: "11 Maplewood Dr", town: "Livingston", status: "Closed Dec 2025", ll: [-74.3099923, 40.7989464] },
 ];
 const deg = r => Math.round(r * 1800 / Math.PI) / 10;
 const closed = CLOSED.map(c => ({ ...c, p: pt(c.ll) })).sort((a, b) => a.p[1] - b.p[1]);   // back to front
@@ -115,14 +126,17 @@ const spots = closed.map(c => `<circle class="njmap__spot" cx="${c.p[0]}" cy="${
 const pins = closed.map((c, i) => {
   const len = r1(Math.hypot(c.h, c.dx)), ang = deg(Math.atan2(c.dx, c.h));
   const label = `${c.town}: ${c.status.toLowerCase()}`;   // town only on the site (street kept here for reference)
-  return `<button class="njpin" type="button" style="--x:${r1(c.p[0] / W * 100)}%;--y:${r1(c.p[1] / H * 100)}%;--h:${len};--a:${ang}deg;--i:${i}" data-title="${c.town}, NJ" data-status="${c.status}" aria-label="${label}"><span class="njpin__stem"><span class="njpin__head"><img src="assets/${c.img}.jpg" alt="" width="900" height="600" loading="lazy" decoding="async"></span></span></button>`;
+  const photo = c.img
+    ? `<img src="assets/${c.img}.jpg" alt="" width="900" height="600" loading="lazy" decoding="async">`
+    : '';
+  return `<button class="njpin" type="button" style="--x:${r1(c.p[0] / W * 100)}%;--y:${r1(c.p[1] / H * 100)}%;--h:${len};--a:${ang}deg;--i:${i}" data-title="${c.town}, NJ" data-status="${c.status}" aria-label="${label}"><span class="njpin__stem"><span class="njpin__head">${photo}</span></span></button>`;
 }).join('\n  ');
 
 const extrude =[12, 10, 8, 6, 4, 2].map(y => `<use href="#nj-outline" y="${y}"/>`).join('');
 
 const svg = `<svg class="njmap" viewBox="0 0 ${W} ${H}" role="group" aria-labelledby="njmap-title njmap-desc">
     <title id="njmap-title">New Jersey county map</title>
-    <desc id="njmap-desc">Counties shaded sky blue are where Ace Home Buyers is buying now. Use arrow keys to move between counties; press Enter to highlight one in the list. Pins mark homes Ace has closed on.</desc>
+    <desc id="njmap-desc">Counties shaded sky blue are where ACE Home Buyers is buying now. Use arrow keys to move between counties; press Enter to highlight one in the list. Pins mark homes ACE has closed on.</desc>
     <defs>
       <path id="nj-outline" d="${path(state)}"/>
       <filter id="nj-soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="9"/></filter>
@@ -141,7 +155,7 @@ const svg = `<svg class="njmap" viewBox="0 0 ${W} ${H}" role="group" aria-labell
     </g>
     <g class="njmap__spots" aria-hidden="true">${spots}</g>
   </svg>
-  <div class="njpins" role="group" aria-label="Homes Ace has closed on">
+  <div class="njpins" role="group" aria-label="Homes ACE has closed on">
   ${pins}
   </div>`;
 
