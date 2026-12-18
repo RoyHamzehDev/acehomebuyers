@@ -921,6 +921,8 @@ html:not(.js) .faq__a { grid-template-rows: 1fr; visibility: visible; }
 .agent-card { display: grid; background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow-sm); }
 @media (min-width: 36em) { .agent-card { grid-template-columns: 1fr 1fr; } }
 .agent-card .media { --ratio: auto; min-height: 12rem; height: 100%; }
+/* Pre-knockdown photo: the house sits in the upper left, so cover keeps the facade and crops lawn and trees. */
+.agent-card .media > img.partner-photo { object-fit: cover; object-position: 22% 32%; }
 .agent-card__body { padding: var(--space-3); display: grid; gap: var(--space-1); align-content: center; }
 .agent-card__place { display: flex; gap: .375rem; align-items: center; font-size: var(--step--1); color: var(--ink-muted); }
 .agent-card__place .icon { width: 1rem; height: 1rem; color: var(--sky-ink); }
