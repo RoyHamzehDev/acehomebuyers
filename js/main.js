@@ -249,33 +249,48 @@
       var toggle = box.parentNode.querySelector('.marquee__toggle');
       if (!track || reduceMotion) return;
       var originals = $$(':scope > li', track);
-      var addCopy = function () { originals.forEach(function (li) {
-        var c = li.cloneNode(true);
-        c.setAttribute('aria-hidden', 'true');
-        // clickable rows (seller videos) keep copies mouse-clickable; others are fully inert
-        if (box.getAttribute('data-marquee') !== 'clickable') c.setAttribute('inert', '');
-        $$('a, button, [tabindex]', c).forEach(function (el) { el.setAttribute('tabindex', '-1'); });
-        track.appendChild(c);
-      }); };
-      // one 'group' must be at least as wide as the screen, then the group is doubled for the -50% loop
-      var groups = 1;
-      var oneGroup = function () { return track.scrollWidth / groups; };
-      while (oneGroup() * groups < box.clientWidth && groups < 6) { addCopy(); groups++; }
-      var groupSize = track.children.length;
-      for (var g = 0; g < groupSize / originals.length; g++) addCopy();
-      var setSpeed = function () { box.style.setProperty('--marquee-duration', Math.max(30, (track.scrollWidth / 2) / 40) + 's'); };
-      setSpeed();
-      window.addEventListener('resize', setSpeed, { passive: true });
-      box.classList.add('is-running');
-      if (toggle) {
-        toggle.hidden = false;
-        toggle.addEventListener('click', function () {
-          var paused = toggle.getAttribute('aria-pressed') !== 'true';
-          toggle.setAttribute('aria-pressed', String(paused));
-          box.classList.toggle('is-paused', paused);
-          toggle.querySelector('span').textContent = paused ? 'Play' : 'Pause';
-        });
-      }
+      // Measure after the row has a real width. A 0-width measurement copies
+      // the items too many times and the loop then races across the screen.
+      var tries = 0;
+      var start = function () {
+        if (box.getAttribute('data-ready')) return;
+        if (!track.scrollWidth && tries++ < 30) { requestAnimationFrame(start); return; }
+        box.setAttribute('data-ready', '1');
+        var addCopy = function () { originals.forEach(function (li) {
+          var c = li.cloneNode(true);
+          c.setAttribute('aria-hidden', 'true');
+          // clickable rows (seller videos) keep copies mouse-clickable; others are fully inert
+          if (box.getAttribute('data-marquee') !== 'clickable') c.setAttribute('inert', '');
+          $$('a, button, [tabindex]', c).forEach(function (el) { el.setAttribute('tabindex', '-1'); });
+          track.appendChild(c);
+        }); };
+        // one 'group' must be at least as wide as the screen, then the group is doubled for the -50% loop
+        var groups = 1;
+        var oneGroup = function () { return track.scrollWidth / groups; };
+        while (oneGroup() * groups < box.clientWidth && groups < 6) {
+          var before = track.scrollWidth;
+          addCopy();
+          groups++;
+          if (track.scrollWidth <= before) break;
+        }
+        var groupSize = track.children.length;
+        for (var g = 0; g < groupSize / originals.length; g++) addCopy();
+        var setSpeed = function () { box.style.setProperty('--marquee-duration', Math.max(30, (track.scrollWidth / 2) / 40) + 's'); };
+        setSpeed();
+        requestAnimationFrame(setSpeed);
+        window.addEventListener('resize', setSpeed, { passive: true });
+        box.classList.add('is-running');
+        if (toggle) {
+          toggle.hidden = false;
+          toggle.addEventListener('click', function () {
+            var paused = toggle.getAttribute('aria-pressed') !== 'true';
+            toggle.setAttribute('aria-pressed', String(paused));
+            box.classList.toggle('is-paused', paused);
+            toggle.querySelector('span').textContent = paused ? 'Play' : 'Pause';
+          });
+        }
+      };
+      requestAnimationFrame(function () { requestAnimationFrame(start); });
     });
   }
 
