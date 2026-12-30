@@ -9,8 +9,7 @@ Open `index.html` directly in a browser, or deploy the folder as-is to any stati
 index.html          Home (sellers): hero, deals, stats, before/after, net sheet, how it works,
                     where we buy, team, partners, video testimonials, FAQ, offer form
 agents.html         Agent page + deal submission form
-wholesalers.html    Wholesaler page + deal submission form
-contact.html        General contact form (reads ?as=seller|agent|wholesaler)
+contact.html        General contact form (reads ?as=seller|agent)
 privacy.html        Privacy policy template (SMS section)  — [REVIEW WITH ATTORNEY]
 terms.html          Terms template (SMS terms)             — [REVIEW WITH ATTORNEY]
 css/styles.css      All styles. Design tokens (colors, type scale, spacing) at the top in :root
@@ -25,7 +24,7 @@ All paths are relative, so the site works from `file://`, on the Render URL, and
 
 ## 1. Connect the forms (Web3Forms — same setup as Sofi Home Buyers)
 
-All four forms (seller offer, agent, wholesaler, contact) post to **Web3Forms**, which emails each
+All three forms (seller offer, agent, contact) post to **Web3Forms**, which emails each
 submission to you. There is no backend and no secret: a Web3Forms access key only tells Web3Forms which
 inbox to email, and it is designed to sit in public page code (Sofi's does too). That's why there is no `.env`.
 
@@ -46,9 +45,9 @@ WEB3FORMS_ACCESS_KEY: 'YOUR-ACE-WEB3FORMS-ACCESS-KEY',   // ← replace
 Until it's set, forms validate normally but show "This form is not connected yet" instead of sending.
 
 **What every submission contains**
-- `form_type`: `seller` | `agent` | `wholesaler` | `contact`
+- `form_type`: `seller` | `agent` | `contact`
 - `source_page`: page + form id, e.g. `index.html#offer-form`, plus `Page URL`
-- Every visible field, labeled (e.g. "Property address", "Condition", "Assignment fee")
+- Every visible field, labeled (e.g. "Property address", "Condition")
 - `email` (Web3Forms uses it as Reply-To, so you can reply straight to the lead)
 - `SMS/call consent`: "Yes, checked at <ISO timestamp>" and `Consent wording shown`: the exact
   text the person agreed to. Keep these emails; they are your TCPA consent record.
@@ -72,10 +71,9 @@ Real photos are optional: the illustrated site is launch-ready as is.
 | `hero.mp4`, `hero-mobile.mp4`, `hero-poster.jpg` | **Done.** Made from your `ace-bg-vid-1.mp4` (see "Hero video" below) | 720p / 540p / still |
 | `before-1.jpg` / `after-1.jpg` | Kitchen before/after (same framing) | 4:3, ~1200×900 |
 | `before-2.jpg` / `after-2.jpg` | Bathroom before/after | 4:3 |
-| `team-1.jpg` … `team-3.jpg` | **Done.** Anthony Casamento, Corey Casamento, Elias Halabi (cropped from `assets/Team/`; also used on the agent/wholesaler pages) | 4:5, 600×750 |
+| `team-1.jpg` … `team-3.jpg` | **Done.** Anthony Casamento, Corey Casamento, Elias Halabi (cropped from `assets/Team/`; also used on the agent page) | 4:5, 600×750 |
 | `team-group.jpg` | Wide team photo (e.g. the team on a job site), homepage team section | 21:9, ~1600×686 |
 | `agent-listing-1.jpg` | Listing photo for the partner-agent card on agents.html (shows an illustration until added) | 3:2 |
-| `wholesaler-story.mp4` + `.jpg` | Wholesaler video testimonial + poster, wholesalers.html | 16:9 |
 | `logos/…` | Brokerage / title-company logos for the strip on agents.html (only ones Ace has closed with); replace each `[Brokerage N]` tile with an `<img>` | transparent PNG/SVG |
 | `testimonial-1.mp4` … `testimonial-3.mp4` | **Done.** Seller videos (compressed from `assets/Testimonials/`). Still needed: each seller's name, town and a short quote | vertical 9:16 MP4 |
 | `testimonial-1.jpg` … `testimonial-3.jpg` | **Done.** Poster frame for each video | 9:16 |
@@ -156,11 +154,11 @@ page then returns status 200 instead of 404.
 - `[Seller name]`, `[Testimonial quote]`: testimonial cards (also the `data-name` / `data-place` attributes)
 - `Mon–Sat, [8am–8pm] ET`: hours (footer, contact page, and `openingHoursSpecification` in the JSON-LD).
   Phone (201) 694-9663 and email info@AceHomeBuyersUSA.com are already filled in on every page and in the JSON-LD.
-- Buy box tables on `agents.html` and `wholesalers.html` ("New Jersey only: [counties you cover]")
+- Buy box table on `agents.html` ("New Jersey only: [counties you cover]")
 - `[REVIEW WITH ATTORNEY]`, `[Month DD, YYYY]`, `[Mailing address]`: privacy + terms (Terms are governed by NJ law; the privacy page flags the NJ Data Privacy Act for your attorney)
 - JSON-LD in `index.html` and `contact.html`: `telephone`, hours, and a street address/town/ZIP if you have a public office (`areaServed` is already New Jersey)
 
-Header and footer are repeated in each HTML page, so update the phone/hours in all six.
+Header and footer are repeated in each HTML page, so update the phone/hours in all five.
 
 ---
 
@@ -176,7 +174,7 @@ stats: {                       // "What we do" tiles. null shows "XX"
 counties: ['Atlantic', 'Bergen', … 'Warren'],          // all 21 NJ counties on by default; delete any you don't buy in
 netSheet: { price: 450000, payoff: 200000, agentPct: 5.5, closingPct: 2, prepPct: 1,
             concessionsPct: 2, carrying: 6000, repairs: 15000, asIsPct: 20, ... },
-earnings: { agent: {...}, wholesaler: {...} }          // partner estimator defaults
+earnings: { agent: {...} }                             // partner estimator defaults
 ```
 
 Stat numbers render immediately (they never show 0) and count up when scrolled into view
@@ -206,7 +204,7 @@ of the same blue, used only for sky-colored text on white (the logo sky fails AA
 ## 5. Before launch checklist
 - [ ] **Unblock search engines** (the site is hidden from Google while it's being built):
       remove the `<meta name="robots" content="noindex, nofollow">` line (marked `TODO (LAUNCH)`) from
-      index, agents, wholesalers, contact, privacy and terms; then in `robots.txt` delete the
+      index, agents, contact, privacy and terms; then in `robots.txt` delete the
       `Disallow: /` block and uncomment the real rules. Keep the noindex on `404.html`.
 - [ ] Web3Forms key pasted; one test submission from each form arrives in the inbox
 - [ ] All `[X]`, phone, hours and buy-box placeholders replaced

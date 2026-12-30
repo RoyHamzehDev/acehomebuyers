@@ -13,7 +13,7 @@
     /* ---- Forms (Web3Forms — same service as Sofi Home Buyers) ----------
        Ace's own access key (set up at https://web3forms.com). The key is
        public by design: it only says which inbox to email; it can't read
-       anything. All four forms (seller, agent, wholesaler, contact) use it. */
+       anything. All three forms (seller, agent, contact) use it. */
     WEB3FORMS_ACCESS_KEY: '8423baf0-d574-4f84-aa54-c4b9a386eaa3',
     WEB3FORMS_ENDPOINT: 'https://api.web3forms.com/submit',
     FROM_NAME: 'ACE Home Buyers website',
@@ -51,7 +51,6 @@
     /* ---- Partner earnings estimator defaults --------------------------- */
     earnings: {
       agent:      { value: 450000, deals: 6, pct: 2.5, pctLabel: 'Your commission' },
-      wholesaler: { value: 350000, deals: 6, pct: 4,   pctLabel: 'Your assignment fee' },
       valueMin: 75000, valueMax: 1500000, valueStep: 5000
     }
   };
@@ -678,7 +677,7 @@
      - Honeypot: Web3Forms "botcheck" checkbox
      - Every submission carries form_type + source_page
      ====================================================================== */
-  var TYPE_LABEL = { seller: 'Seller', agent: 'Agent', wholesaler: 'Wholesaler', contact: 'Contact' };
+  var TYPE_LABEL = { seller: 'Seller', agent: 'Agent', contact: 'Contact' };
   var ICON = function (id) { return '<svg class="icon" aria-hidden="true"><use href="#' + id + '"/></svg>'; };
 
   function formatPhone(v) {
@@ -868,7 +867,7 @@
     var sent = new URLSearchParams(location.search).get('sent');
     if (sent) { var f = $('form[data-lead-form="' + sent + '"]'); if (f) showDone(f); }
 
-    // contact.html?as=seller|agent|wholesaler → preselect "I am a…"
+    // contact.html?as=seller|agent → preselect "I am a…"
     var as = new URLSearchParams(location.search).get('as');
     var asSel = $('select[name="as"]');
     if (as && asSel) {
